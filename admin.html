@@ -51,11 +51,11 @@ function isSubvolumeUnlocked(volumeNumber,subNumber){
 function refreshMangaSelectors(){
  const book=$('mangaBook'),vol=$('mangaVolume'),sub=$('mangaSubvolume');
  if(!book||!vol||!sub)return;
- const previousVolume=vol.value,previousSub=sub.value;
+ const previousBook=book.value||'Mahabharat',previousVolume=vol.value,previousSub=sub.value;
  book.innerHTML='';
  const mah=document.createElement('option');mah.value='Mahabharat';mah.textContent='Mahabharat';book.append(mah);
  const future=document.createElement('option');future.value='future-manga';future.textContent='🔒 Future Manga — Coming Soon';book.append(future);
- if(book.value!=='Mahabharat'&&book.value!=='future-manga')book.value='Mahabharat';
+ book.value=previousBook;
  if(book.value==='future-manga'){addNAOption(vol);addNAOption(sub);vol.disabled=true;sub.disabled=true;return}
  vol.disabled=false;sub.disabled=false;vol.innerHTML='';
  names.forEach((n,i)=>{const o=document.createElement('option');o.value=String(i+1);o.textContent=(isVolumeUnlocked(i)?'':'🔒 ')+(i+1)+'. '+n+(isVolumeUnlocked(i)?'':' — Locked');vol.append(o)});
