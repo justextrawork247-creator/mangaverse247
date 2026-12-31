@@ -125,14 +125,15 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 }
 
 
-/* Locked manga books: tall 1:2 covers, Om only, with the generic title below. */
-.book-shelf-item .feature-book.coming-book{box-sizing:border-box;flex:0 0 clamp(125px,15vw,170px)!important;width:clamp(125px,15vw,170px)!important;height:auto!important;aspect-ratio:1/2!important;max-width:none!important;display:flex;align-items:center;justify-content:center}
-.book-shelf-item .feature-book.coming-book .feature-book-art{display:block!important;font:700 clamp(42px,6vw,64px) Georgia,serif!important;color:#f2d18a!important;text-shadow:0 3px 14px #000!important;width:auto!important;height:auto!important;flex:0 0 auto!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+/* Locked manga covers: exact 1:2 proportion (2 wide x 4 high), Om only. */
+.book-shelf-item .feature-book.coming-book{box-sizing:border-box!important;flex:0 0 clamp(130px,16vw,160px)!important;width:clamp(130px,16vw,160px)!important;height:clamp(260px,32vw,320px)!important;min-height:0!important;max-width:none!important;padding:0!important;aspect-ratio:1/2!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important}
+.book-shelf-item .feature-book.coming-book:before,.book-shelf-item .feature-book.coming-book:after{display:none!important}
+.book-shelf-item .feature-book.coming-book .feature-book-art{display:block!important;font:700 54px Georgia,serif!important;color:#f2d18a!important;text-shadow:0 3px 14px #000!important;width:auto!important;height:auto!important;flex:0 0 auto!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
 .book-shelf-item .feature-book.coming-book .feature-book-art:before,.book-shelf-item .feature-book.coming-book .feature-book-art:after{display:none!important}
 .book-shelf-item .feature-book.coming-book .book-ribbon,.book-shelf-item .feature-book.coming-book strong,.book-shelf-item .feature-book.coming-book small,.book-shelf-item .feature-book.coming-book .book-open-hint{display:none!important}
 .book-shelf-item .feature-book.coming-book+.feature-book-caption{font-size:clamp(16px,1.8vw,20px)!important;font-weight:700!important;letter-spacing:.12em!important;margin-top:10px!important}
 .book-shelf-item .feature-book.coming-book~.character-entry button{font-size:10px!important;padding:10px 12px!important}
-@media(max-width:600px){.book-shelf-item .feature-book.coming-book{flex-basis:min(145px,calc((100vw - 130px)/2))!important;width:min(145px,calc((100vw - 130px)/2))!important;aspect-ratio:1/2!important}.book-shelf-item .feature-book.coming-book .feature-book-art{font-size:46px!important}}
+@media(max-width:600px){.book-shelf-item .feature-book.coming-book{flex-basis:120px!important;width:120px!important;height:240px!important;min-height:240px!important;aspect-ratio:1/2!important}.book-shelf-item .feature-book.coming-book .feature-book-art{font-size:46px!important}}
 
 </style>
 </head>
