@@ -159,7 +159,26 @@ $('publishNow').onclick=async()=>{
   if(bytes.length>950000)throw new Error('Settings are still over GitHub’s 1 MB file limit after moving images. Remove unused large images and retry.');
   $('status').textContent='Saving website settings ('+(bytes.length/1024).toFixed(0)+' KB)…';
   let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+0x8000,bytes.length)));
-  await putFile('site-config.json',btoa(binary),'Publish Mangaverse 247 website settings');
+  // Use Git Database API for the settings JSON. Contents API has a small-file
+  // restriction; Git blobs/trees/commits support larger text files.
+  $('status').textContent='Publishing settings file ('+(bytes.length/1024).toFixed(0)+' KB)…';
+  const refRes=await fetch('https://api.github.com/repos/justextrawork247-creator/mangaverse247/git/ref/heads/main',{headers,cache:'no-store'});
+  if(!refRes.ok){const e=await refRes.json().catch(()=>({}));throw new Error('Cannot read main branch ('+refRes.status+'): '+(e.message||''))}
+  const headSha=(await refRes.json()).object.sha;
+  const commitRes=await fetch('https://api.github.com/repos/justextrawork247-creator/mangaverse247/git/commits/'+headSha,{headers,cache:'no-store'});
+  if(!commitRes.ok){const e=await commitRes.json().catch(()=>({}));throw new Error('Cannot read latest commit ('+commitRes.status+'): '+(e.message||''))}
+  const baseTree=(await commitRes.json()).tree.sha;
+  const blobRes=await fetch('https://api.github.com/repos/justextrawork247-creator/mangaverse247/git/blobs',{method:'POST',headers,body:JSON.stringify({content:json,encoding:'utf-8'})});
+  if(!blobRes.ok){const e=await blobRes.json().catch(()=>({}));throw new Error('Cannot create settings file ('+blobRes.status+'): '+(e.message||''))}
+  const blobSha=(await blobRes.json()).sha;
+  const treeRes=await fetch('https://api.github.com/repos/justextrawork247-creator/mangaverse247/git/trees',{method:'POST',headers,body:JSON.stringify({base_tree:baseTree,tree:[{path:'site-config.json',mode:'100644',type:'blob',sha:blobSha}]})});
+  if(!treeRes.ok){const e=await treeRes.json().catch(()=>({}));throw new Error('Cannot prepare settings commit ('+treeRes.status+'): '+(e.message||''))}
+  const treeSha=(await treeRes.json()).sha;
+  const newCommitRes=await fetch('https://api.github.com/repos/justextrawork247-creator/mangaverse247/git/commits',{method:'POST',headers,body:JSON.stringify({message:'Publish Mangaverse 247 website settings',tree:treeSha,parents:[headSha]})});
+  if(!newCommitRes.ok){const e=await newCommitRes.json().catch(()=>({}));throw new Error('Cannot create settings commit ('+newCommitRes.status+'): '+(e.message||''))}
+  const newCommitSha=(await newCommitRes.json()).sha;
+  const updateRefRes=await fetch('https://api.github.com/repos/justextrawork247-creator/mangaverse247/git/refs/heads/main',{method:'PATCH',headers,body:JSON.stringify({sha:newCommitSha})});
+  if(!updateRefRes.ok){const e=await updateRefRes.json().catch(()=>({}));throw new Error('Cannot publish settings to main ('+updateRefRes.status+'): '+(e.message||''))}
   $('status').textContent='✓ Saved successfully. Image files and website settings are committed to GitHub. Wait 1–2 minutes, then refresh the website.';
   $('githubToken').value='';
  }catch(err){$('status').textContent='Save failed: '+(err&&err.message?err.message:String(err))+' Your token is kept so you can retry.'}
