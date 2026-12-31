@@ -12,11 +12,11 @@
 @media(max-width:760px){.grid,.subgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:155px;padding:18px}.tile h3{font-size:20px}.book{min-height:320px;padding:20px}.top:before{inset:10px}.top:after{inset:18px}}
 @media(max-width:440px){.grid,.subgrid{grid-template-columns:1fr}.tile{min-height:130px}.hero{padding:30px 12px}.primary{width:100%;padding:0 14px;font-size:12px}.book{min-height:270px}}
 
-.book-mount{width:min(850px,100%);margin:0 auto;min-height:420px;display:flex;align-items:center;justify-content:center;padding:12px}
+.book-mount{width:min(940px,100%);margin:0 auto;min-height:420px;display:flex;align-items:center;justify-content:center;padding:12px;overflow:visible}#bookMount .stf__parent{margin:0 auto!important;max-width:100%}#bookMount .stf__wrapper{max-width:100%}#bookMount .stf__block{max-width:100%}
 .book-loading{width:100%;min-height:390px;border:1px solid #9a7446;border-radius:5px;background:linear-gradient(135deg,#eadcbb,#b99a6b);color:#38291b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;box-shadow:0 20px 50px #0009}
 .book-loading strong{font-size:25px}.book-loading span{font:13px Arial,sans-serif}
 #bookMount .stf__parent{margin:0 auto!important}.page{background:#eee8d9;overflow:hidden}.page img{width:100%;height:100%;object-fit:contain;display:block;background:#eee8d9}.coming-page{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#5b3b20;background:radial-gradient(circle,#f8edcf,#d9c49b)}.coming-page .ornament{font-size:36px;color:#9b6a2c;margin-bottom:22px}.coming-page h2{font-size:clamp(24px,4vw,38px);letter-spacing:.12em;margin:0 0 12px}.coming-page p{font:12px Arial,sans-serif;letter-spacing:.12em}.reader-controls button:disabled{opacity:.4;cursor:not-allowed}
-@media(max-width:600px){.book-mount{min-height:300px;padding:0}.book-loading{min-height:300px}.reader-controls{gap:8px}.reader-controls button{padding:10px 12px}}
+@media(max-width:700px){.book-mount{width:100%;min-height:300px;padding:0;overflow:hidden}#bookMount .stf__parent{max-width:100vw!important}#bookMount .stf__wrapper{max-width:100vw!important}}@media(max-width:600px){.book-mount{min-height:300px;padding:0}.book-loading{min-height:300px}.reader-controls{gap:8px}.reader-controls button{padding:10px 12px}}
 
 /* Manga x Bharatiya visual refresh */
 body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%,#8b3e1c22 0 2px,transparent 3px),radial-gradient(circle at 82% 72%,#d7a84c18 0 1px,transparent 2px),linear-gradient(135deg,#100b09,#21120d 48%,#0c0908)}
@@ -105,19 +105,69 @@ let pageFlip=null,readerStarted=false;
 async function loadReader(){
  if(readerStarted)return;readerStarted=true;
  const mount=document.getElementById('bookMount'),counter=document.getElementById('pageCount');
- try{const response=await fetch('mangaverse247-subvolume-1-1-pages.zip');if(!response.ok)throw new Error('The manga page ZIP is not uploaded yet.');
- const zip=await JSZip.loadAsync(await response.arrayBuffer());
- const names=Object.keys(zip.files).filter(n=>/^page-\d{2}\.jpg$/i.test(n)).sort();
- if(names.length!==10)throw new Error('Expected 10 JPG pages at ZIP root; found '+names.length+'.');
- const pages=[];for(const name of names){pages.push(URL.createObjectURL(await zip.files[name].async('blob')))}
- const elements=pages.map((src,i)=>{const d=document.createElement('div');d.className='page';const im=document.createElement('img');im.src=src;im.alt='Mahabharata manga page '+(i+1);d.appendChild(im);return d});
- const last=document.createElement('div');last.className='page';last.innerHTML='<div class="coming-page"><div class="ornament">✦</div><h2>COMING SOON</h2><p>THE STORY CONTINUES</p><p>MORE PAGES WILL BE RELEASED SOON</p></div>';elements.push(last);
- mount.innerHTML='';elements.forEach(el=>mount.appendChild(el));
- pageFlip=new St.PageFlip(mount,{width:420,height:590,size:'stretch',minWidth:260,maxWidth:560,minHeight:360,maxHeight:790,showCover:false,usePortrait:true,drawShadow:true,maxShadowOpacity:.45,flippingTime:850,autoSize:true,mobileScrollSupport:true});
- pageFlip.loadFromHTML(mount.querySelectorAll('.page'));
- const update=()=>{const n=Math.min(pageFlip.getCurrentPageIndex()+1,11);counter.textContent=n<=10?'Page '+n+' of 10':'COMING SOON';document.getElementById('prevPage').disabled=n===1;document.getElementById('nextPage').disabled=n===11};
- pageFlip.on('flip',update);document.getElementById('prevPage').onclick=()=>pageFlip.flipPrev();document.getElementById('nextPage').onclick=()=>pageFlip.flipNext();update();
- }catch(err){readerStarted=false;mount.innerHTML='<div class="book-loading"><strong>Pages not connected yet</strong><span>'+err.message+'<br><br>Upload mangaverse247-subvolume-1-1-pages.zip to the repository root.</span></div>';counter.textContent='Waiting for page archive'}
+ try{
+  const response=await fetch('mangaverse247-subvolume-1-1-pages.zip');
+  if(!response.ok)throw new Error('The manga page ZIP is not uploaded yet.');
+  const zip=await JSZip.loadAsync(await response.arrayBuffer());
+  const pageNames=Object.keys(zip.files).filter(n=>/^page-\\d{2}\\.jpg$/i.test(n)).sort();
+  if(pageNames.length!==10)throw new Error('Expected 10 JPG pages at ZIP root; found '+pageNames.length+'.');
+  const pages=[];
+  for(const name of pageNames)pages.push(URL.createObjectURL(await zip.files[name].async('blob')));
+  const elements=pages.map((src,i)=>{
+   const d=document.createElement('div');d.className='page';
+   const im=document.createElement('img');im.src=src;im.alt='Mahabharata manga page '+(i+1);im.loading='eager';im.draggable=false;
+   d.appendChild(im);return d;
+  });
+  const last=document.createElement('div');last.className='page';
+  last.innerHTML='<div class="coming-page"><div class="ornament">✦</div><h2>COMING SOON</h2><p>THE STORY CONTINUES</p><p>MORE PAGES WILL BE RELEASED SOON</p></div>';
+  elements.push(last);
+  mount.innerHTML='';elements.forEach(el=>mount.appendChild(el));
+  let currentIndex=0,portraitMode=null,resizeTimer=null;
+  const prev=document.getElementById('prevPage'),next=document.getElementById('nextPage');
+  const update=()=>{
+   if(!pageFlip)return;
+   const idx=pageFlip.getCurrentPageIndex();currentIndex=idx;
+   const n=Math.min(idx+1,11);
+   counter.textContent=n<=10?'Page '+n+' of 10':'COMING SOON';
+   prev.disabled=idx<=0;next.disabled=idx>=10;
+  };
+  const buildBook=(force=false)=>{
+   const phone=window.matchMedia('(max-width: 700px)').matches;
+   if(!force&&portraitMode===phone)return;
+   if(pageFlip){currentIndex=pageFlip.getCurrentPageIndex();pageFlip.destroy();pageFlip=null}
+   portraitMode=phone;
+   mount.innerHTML='';elements.forEach(el=>mount.appendChild(el));
+   const w=phone?330:420,h=phone?465:590;
+   pageFlip=new St.PageFlip(mount,{
+    width:w,height:h,size:'stretch',
+    minWidth:phone?260:340,maxWidth:phone?390:460,
+    minHeight:phone?365:470,maxHeight:phone?550:650,
+    showCover:false,usePortrait:phone,
+    drawShadow:true,maxShadowOpacity:.32,
+    flippingTime:1050,
+    autoSize:true,mobileScrollSupport:false,
+    startPage:Math.min(currentIndex,10),
+    clickEventForward:true,
+    useMouseEvents:true,
+    swipeDistance:25,
+    showPageCorners:true
+   });
+   pageFlip.loadFromHTML(mount.querySelectorAll('.page'));
+   pageFlip.on('flip',update);
+   update();
+  };
+  prev.onclick=()=>{if(pageFlip)pageFlip.flipPrev()};
+  next.onclick=()=>{if(pageFlip)pageFlip.flipNext()};
+  buildBook(true);
+  window.addEventListener('resize',()=>{
+   clearTimeout(resizeTimer);
+   resizeTimer=setTimeout(()=>buildBook(false),180);
+  },{passive:true});
+ }catch(err){
+  readerStarted=false;
+  mount.innerHTML='<div class="book-loading"><strong>Pages not connected yet</strong><span>'+err.message+'<br><br>Upload mangaverse247-subvolume-1-1-pages.zip to the repository root.</span></div>';
+  counter.textContent='Waiting for page archive';
+ }
 }
 loadArtwork().then(loadConfig).then(checkArchiveAndUnlock);
 </script>
