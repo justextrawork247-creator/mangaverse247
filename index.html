@@ -109,7 +109,7 @@ async function loadReader(){
   const response=await fetch('mangaverse247-subvolume-1-1-pages.zip');
   if(!response.ok)throw new Error('The manga page ZIP is not uploaded yet.');
   const zip=await JSZip.loadAsync(await response.arrayBuffer());
-  const pageNames=Object.keys(zip.files).filter(n=>/^page-\\d{2}\\.jpg$/i.test(n)).sort();
+  const pageNames=Object.keys(zip.files).filter(n=>/^page-\d{2}\.jpg$/i.test(n)).sort();
   if(pageNames.length!==10)throw new Error('Expected 10 JPG pages at ZIP root; found '+pageNames.length+'.');
   const pages=[];
   for(const name of pageNames)pages.push(URL.createObjectURL(await zip.files[name].async('blob')));
