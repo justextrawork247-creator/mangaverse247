@@ -87,7 +87,7 @@ d.addEventListener('dblclick',e=>{
    const z=+$p('mvZoom').value,x=+$p('mvX').value,y=+$p('mvY').value;
    const rule='#cinematicBanner{background-size:'+z+'% auto!important;background-position:'+x+'% '+y+'%!important}';
    const field=parent.document.getElementById('customCss');
-   if(field){const lines=field.value.split('\\n').filter(line=>!line.trim().startsWith('#cinematicBanner{'));field.value=[lines.join('\\n').trim(),rule].filter(Boolean).join('\\n')}
+   if(field){const lines=field.value.split('\n').filter(line=>!line.trim().startsWith('#cinematicBanner{'));field.value=[lines.join('\n').trim(),rule].filter(Boolean).join('\n')}
    let live=d.getElementById('mv-banner-frame-saved');if(!live){live=d.createElement('style');live.id='mv-banner-frame-saved';d.head.appendChild(live)}live.textContent=rule;
    panel.remove();
    const toast=d.createElement('div');toast.textContent='✓ POSITION SAVED';toast.style.cssText='position:absolute;z-index:100000;left:50%;top:18px;transform:translateX(-50%);padding:11px 18px;background:#173b28;color:#fff;border:1px solid #77c895;border-radius:7px;font:bold 13px Arial,sans-serif;box-shadow:0 5px 20px #0008;pointer-events:none';
