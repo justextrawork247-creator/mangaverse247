@@ -117,7 +117,7 @@ $('publishNow').onclick=async()=>{
   let sha;
   if(existing.ok){const data=await existing.json();sha=data.sha}
   else if(existing.status!==404){const e=await existing.json().catch(()=>({}));throw new Error(e.message||('GitHub read failed ('+existing.status+'). Check token permissions and repository access.'))}
-  if(pendingPagesZip){if(pendingPagesZip.size>20*1024*1024)throw new Error('ZIP is larger than 20 MB. Compress the pages and try again.');$('status').textContent='Uploading manga page ZIP…';const fileBytes=new Uint8Array(await pendingPagesZip.arrayBuffer());let zipBinary='';for(let i=0;i<fileBytes.length;i++)zipBinary+=String.fromCharCode(fileBytes[i]);const zipApi='https://api.github.com/repos/justextrawork247-creator/mangaverse247/contents/mangaverse247-subvolume-1-1-pages.zip';const oldZip=await fetch(zipApi+'?ref=main',{headers,cache:'no-store'});let zipSha;if(oldZip.ok)zipSha=(await oldZip.json()).sha;else if(oldZip.status!==404)throw new Error('Could not check existing manga ZIP.');const zipBody={message:'Upload Subvolume 1.1 manga pages',content:btoa(zipBinary),branch:'main'};if(zipSha)zipBody.sha=zipSha;const zipSaved=await fetch(zipApi,{method:'PUT',headers,body:JSON.stringify(zipBody)});if(!zipSaved.ok){const ze=await zipSaved.json().catch(()=>({}));throw new Error(ze.message||'Manga ZIP upload failed.')}pendingPagesZip=null;$('zipStatus').textContent='Page archive uploaded to GitHub.'}
+
   const json=JSON.stringify(values());
   const bytes=new TextEncoder().encode(json);let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
   const body={message:'Update Mangaverse 247 website settings',content:btoa(binary),branch:'main'};
