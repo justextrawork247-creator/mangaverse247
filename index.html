@@ -43,6 +43,17 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 .wordmark{font-size:14px;letter-spacing:.2em}
 @media(max-width:600px){.hero{padding:28px 14px}.masthead{margin-bottom:28px;padding:11px 14px}.masthead-name{letter-spacing:.1em}.hero .sigil{width:88px;height:88px;font-size:42px}.primary{min-width:90%;min-height:68px;font-size:12px;letter-spacing:.12em}}
 
+
+/* Original supplied artwork layers */
+#home{background-size:cover;background-position:center;background-repeat:no-repeat}
+#home:before{z-index:0}
+#home:after{z-index:0}
+#home .hero{z-index:1}
+.tile.art-tile{background-size:cover;background-position:center;isolation:isolate}
+.tile.art-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100906ed 0%,#160d09d9 48%,#160d09a8 100%);z-index:-1}
+.tile.art-tile h3,.tile.art-tile p,.tile.art-tile .num,.tile.art-tile .status{position:relative;z-index:1}
+.tile.art-tile:before{z-index:0;border:1px solid #e5bd6c99}
+
 </style>
 </head>
 <body>
@@ -72,6 +83,23 @@ async function checkArchiveAndUnlock(){
  }catch(e){console.log('Manga archive not published yet; all volumes remain locked.')}
 }
 checkArchiveAndUnlock();
+
+async function loadArtwork(){
+ try{
+  const res=await fetch('mangaverse247-artwork-assets.zip',{cache:'no-store'});
+  if(!res.ok)return;
+  const art=await JSZip.loadAsync(await res.arrayBuffer());
+  const get=async(name)=>{const f=art.file('assets/'+name);if(!f)return null;return URL.createObjectURL(await f.async('blob'))};
+  const home=await get('mahabharata-roadmap.jpg');
+  const volume=await get('volume-1-adi-parva.jpg');
+  const cover=await get('subvolume-1-1-cover.jpg');
+  if(home)document.getElementById('home').style.backgroundImage="linear-gradient(180deg,#100906b8,#100906d9),url('"+home+"')";
+  if(volume){volumeButtons[0].classList.add('art-tile');volumeButtons[0].style.backgroundImage="url('"+volume+"')"}
+  if(cover){subButtons[0].classList.add('art-tile');subButtons[0].style.backgroundImage="url('"+cover+"')"}
+ }catch(e){console.log('Artwork pack not uploaded yet.')}
+}
+loadArtwork();
+
 let pageFlip=null,readerStarted=false;
 async function loadReader(){
  if(readerStarted)return;readerStarted=true;
