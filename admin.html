@@ -82,16 +82,19 @@ d.addEventListener('dblclick',e=>{
  const paint=()=>{const z=+$p('mvZoom').value,x=+$p('mvX').value,y=+$p('mvY').value;banner.style.backgroundSize=z+'% auto';banner.style.backgroundPosition=x+'% '+y+'%';$p('mvZoomVal').textContent=z+'%';$p('mvXVal').textContent=x+'%';$p('mvYVal').textContent=y+'%'};
  ['mvZoom','mvX','mvY'].forEach(id=>$p(id).addEventListener('input',paint));
  $p('mvFrameClose').onclick=()=>{banner.style.backgroundSize=initialSize+'% auto';banner.style.backgroundPosition=initialX+'% '+initialY+'%';panel.remove()};
- $p('mvFrameApply').onclick=()=>{
-  const z=+$p('mvZoom').value,x=+$p('mvX').value,y=+$p('mvY').value;
-  const rule='#cinematicBanner{background-size:'+z+'% auto!important;background-position:'+x+'% '+y+'%!important}';
-  const field=parent.document.getElementById('customCss');
-  if(field){const lines=field.value.split('\\n').filter(line=>!line.trim().startsWith('#cinematicBanner{'));field.value=[lines.join('\\n').trim(),rule].filter(Boolean).join('\\n')}
-  let live=d.getElementById('mv-banner-frame-saved');if(!live){live=d.createElement('style');live.id='mv-banner-frame-saved';d.head.appendChild(live)}live.textContent=rule;
-  panel.remove();
-  const tip=parent.document.getElementById('editTip');if(tip)tip.textContent='Banner image framing saved in Custom CSS. Tap Save & Publish Website to keep this crop.';
- };
- paint();
+ $p('mvFrameApply').addEventListener('click',e=>{
+   e.preventDefault();e.stopPropagation();
+   const z=+$p('mvZoom').value,x=+$p('mvX').value,y=+$p('mvY').value;
+   const rule='#cinematicBanner{background-size:'+z+'% auto!important;background-position:'+x+'% '+y+'%!important}';
+   const field=parent.document.getElementById('customCss');
+   if(field){const lines=field.value.split('\\n').filter(line=>!line.trim().startsWith('#cinematicBanner{'));field.value=[lines.join('\\n').trim(),rule].filter(Boolean).join('\\n')}
+   let live=d.getElementById('mv-banner-frame-saved');if(!live){live=d.createElement('style');live.id='mv-banner-frame-saved';d.head.appendChild(live)}live.textContent=rule;
+   panel.remove();
+   const toast=d.createElement('div');toast.textContent='✓ POSITION SAVED';toast.style.cssText='position:absolute;z-index:100000;left:50%;top:18px;transform:translateX(-50%);padding:11px 18px;background:#173b28;color:#fff;border:1px solid #77c895;border-radius:7px;font:bold 13px Arial,sans-serif;box-shadow:0 5px 20px #0008;pointer-events:none';
+   banner.appendChild(toast);d.defaultView.setTimeout(()=>toast.remove(),2600);
+   const tip=parent.document.getElementById('editTip');if(tip)tip.textContent='✓ Banner position saved in Custom CSS. Tap Save & Publish Website to keep this crop permanently.';
+  },{once:true});
+  paint();
 },{capture:true});
 /* Keep native two-finger pinch zoom and Ctrl+wheel browser zoom available while editing. */
 d.body.classList.toggle('mv-edit-mode',moveMode);
