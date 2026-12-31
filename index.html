@@ -86,7 +86,7 @@ function applyConfig(cfg){
  if(cfg.hint)document.querySelector('#home .hint').textContent=cfg.hint;
  if(cfg.buttonText){const btn=document.querySelector('#home .primary');btn.querySelectorAll('span').forEach(s=>s.remove());btn.textContent=cfg.buttonText}
  if(cfg.logo){const mark=document.querySelector('.masthead-mark');mark.innerHTML='';const im=document.createElement('img');im.src=cfg.logo;im.alt=cfg.brandName||'Logo';im.style.cssText='width:100%;height:100%;object-fit:contain;border-radius:50%';mark.style.cssText='width:58px;height:58px;border:0;border-radius:0;background:transparent';mark.append(im);document.querySelector('.hero .sigil').style.display='none'}
- if(cfg.heroBackground)setImage(document.getElementById('home'),cfg.heroBackground);
+ if(cfg.heroBackground)document.getElementById('home').style.backgroundImage='linear-gradient(180deg,#100906b8,#100906d9),url("'+cfg.heroBackground+'")';
  if(cfg.buttonBackground)setImage(document.querySelector('#home .primary'),cfg.buttonBackground,'cover');
  if(cfg.buttonBackground){const b=document.querySelector('#home .primary');b.style.backgroundColor='#452316';b.style.backgroundBlendMode='multiply'}
  if(cfg.volumeCover){setImage(volumeButtons[0],cfg.volumeCover);volumeButtons[0].classList.add('art-tile')}
