@@ -112,6 +112,11 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 /* Keep the illustrated book emblem on each cover; the title remains below the book. */
 @media(max-width:600px){.book-carousel{gap:4px;padding:0 2px}.carousel-track{width:calc(100vw - 88px);max-width:calc(100vw - 88px);padding:10px 0 16px}.feature-book{flex-basis:min(215px,calc(100vw - 116px));width:min(215px,calc(100vw - 116px));height:clamp(230px,68vw,280px);padding:12px 8px}.feature-book-caption{font-size:11px;margin:0 auto 8px}.carousel-arrow{width:32px;height:32px;flex-basis:32px;font-size:21px}}
 .book-shelf-item{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;min-width:0}.book-shelf-item .feature-book-caption{margin:9px auto 0}.book-shelf-item .character-entry{margin:7px auto 0}.book-shelf-item .character-entry button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Consistent portrait book proportions on desktop and phones. */
+.book-shelf-item .feature-book{box-sizing:border-box;flex:0 0 clamp(190px,22vw,240px)!important;width:clamp(190px,22vw,240px)!important;height:auto!important;aspect-ratio:2/3;max-width:none!important}
+@media(max-width:600px){.book-shelf-item .feature-book{flex-basis:min(200px,calc(100vw - 120px))!important;width:min(200px,calc(100vw - 120px))!important;height:auto!important;aspect-ratio:2/3}}
+
 </style>
 </head>
 <body>
