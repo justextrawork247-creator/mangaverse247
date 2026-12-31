@@ -100,6 +100,10 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 #bookMount .stf__parent{margin:0 auto!important;transform:translateZ(0);backface-visibility:hidden}#bookMount .stf__wrapper{margin:0 auto!important;overflow:hidden!important}#bookMount .stf__block{overflow:hidden!important}
 @media(max-width:700px){.book-mount{width:100%;height:490px;min-height:0;padding:0}#bookMount .stf__parent{max-width:100%!important}}
 @media(max-width:430px){.carousel-track{width:68vw;gap:12px}.feature-book{flex-basis:68vw;height:clamp(245px,72vw,300px)}.carousel-arrow{width:34px;height:34px;flex-basis:34px;font-size:23px}.book-mount{height:470px}}
+
+/* Mobile-first bookshelf sizing: keep the selected book fully inside the viewport. */
+@media(max-width:600px){.book-carousel{gap:6px;padding:0 4px}.carousel-track{width:calc(100vw - 104px);max-width:calc(100vw - 104px);min-width:0;gap:0;padding:12px 4px 18px;justify-content:center}.feature-book{flex:0 0 min(245px,calc(100vw - 124px));width:min(245px,calc(100vw - 124px));max-width:100%;height:clamp(245px,72vw,310px);padding:14px 10px}.feature-book:not(.current){display:none!important}.feature-book.current{display:flex!important}.carousel-arrow{width:34px;height:34px;flex:0 0 34px}.carousel-dots{margin-top:2px}}
+@media(min-width:601px){.feature-book.current{z-index:2}}
 </style>
 </head>
 <body>
@@ -226,7 +230,7 @@ async function loadReader(){
  }
 }
 
-(()=>{const track=document.getElementById('bookTrack'),dots=[...document.querySelectorAll('.carousel-dots span')];if(!track)return;let idx=0;const paint=()=>{dots.forEach((d,i)=>d.classList.toggle('active',i===idx));document.getElementById('bookPrev').disabled=idx===0;document.getElementById('bookNext').disabled=idx===2};const go=n=>{idx=Math.max(0,Math.min(2,n));[...track.children].forEach((b,i)=>{b.style.display=Math.abs(i-idx)>1?'none':'flex';b.style.transform=i===idx?'scale(1)':'scale(.88)';b.style.opacity=i===idx?'1':'.5'});paint()};document.getElementById('bookPrev').onclick=()=>go(idx-1);document.getElementById('bookNext').onclick=()=>go(idx+1);let sx=0;track.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});track.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>35)go(idx+(dx<0?1:-1))},{passive:true});go(0)})();
+(()=>{const track=document.getElementById('bookTrack'),dots=[...document.querySelectorAll('.carousel-dots span')];if(!track)return;let idx=0;const paint=()=>{dots.forEach((d,i)=>d.classList.toggle('active',i===idx));document.getElementById('bookPrev').disabled=idx===0;document.getElementById('bookNext').disabled=idx===2};const go=n=>{idx=Math.max(0,Math.min(2,n));[...track.children].forEach((b,i)=>{b.classList.toggle('current',i===idx);b.style.display=Math.abs(i-idx)>1?'none':'flex';b.style.transform=i===idx?'scale(1)':'scale(.88)';b.style.opacity=i===idx?'1':'.5'});paint()};document.getElementById('bookPrev').onclick=()=>go(idx-1);document.getElementById('bookNext').onclick=()=>go(idx+1);let sx=0;track.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});track.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>35)go(idx+(dx<0?1:-1))},{passive:true});go(0)})();
 loadArtwork().then(loadConfig).then(checkArchiveAndUnlock);
 </script>
 </body></html>
