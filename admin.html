@@ -59,6 +59,36 @@ d.addEventListener('pointermove',e=>{if(!moveMode||!dragNode||!dragStart)return;
 const finish=e=>{if(!moveMode||!dragNode||!dragStart)return;e.preventDefault();e.stopPropagation();const dx=Math.round(e.clientX-dragStart.x),dy=Math.round(e.clientY-dragStart.y);if(dragMoved&&Math.abs(dx)+Math.abs(dy)>=4){const sel=safeSelector(dragNode);const rule=sel+'{transform:translate('+dx+'px,'+dy+'px)!important}';liveCssRules=liveCssRules.filter(x=>!x.startsWith(sel+'{'));liveCssRules.push(rule);const existing=$('customCss').value.trim();$('customCss').value=[existing,rule].filter(Boolean).join('\\n');updatePreview();$('editTip').textContent='Moved '+sel+'. You can keep moving other items; publish to save the layout.'}else if(dragNode)dragNode.style.transform='';dragStart=null;dragNode=null;dragMoved=false};
 d.addEventListener('pointerup',finish,{capture:true});d.addEventListener('pointercancel',finish,{capture:true});
 d.addEventListener('click',e=>{if(!moveMode)return;e.preventDefault();e.stopPropagation()},{capture:true});
+/* Double-click the cinematic banner in Move Elements mode to frame its background artwork. */
+d.addEventListener('dblclick',e=>{
+ if(!moveMode)return;
+ const banner=e.target.closest('#cinematicBanner');
+ if(!banner)return;
+ e.preventDefault();e.stopPropagation();
+ d.getElementById('mv-banner-frame-panel')?.remove();
+ const computed=d.defaultView.getComputedStyle(banner);
+ const initialSize=parseFloat(computed.backgroundSize)||100;
+ const pos=(computed.backgroundPosition||'50% 50%').split(' ');
+ const initialX=parseFloat(pos[0])||50,initialY=parseFloat(pos[1])||50;
+ const panel=d.createElement('div');panel.id='mv-banner-frame-panel';
+ panel.style.cssText='position:absolute;z-index:99999;right:12px;top:12px;width:min(290px,calc(100% - 24px));padding:14px;background:#170e0bf2;border:1px solid #d7a84c;border-radius:8px;color:#f7ead4;box-shadow:0 12px 35px #000b;font:12px Arial,sans-serif;text-align:left';
+ panel.innerHTML='<strong style="color:#f1d18a;letter-spacing:.08em">ADJUST BANNER IMAGE</strong><p style="margin:7px 0 12px;color:#d4bd99">Move the artwork and zoom it inside the banner frame.</p><label style="display:block;margin:8px 0">Zoom <output id="mvZoomVal"></output><input id="mvZoom" type="range" min="100" max="240" value="'+Math.max(100,Math.min(240,initialSize))+'" style="width:100%"></label><label style="display:block;margin:8px 0">Horizontal position <output id="mvXVal"></output><input id="mvX" type="range" min="0" max="100" value="'+initialX+'" style="width:100%"></label><label style="display:block;margin:8px 0">Vertical position <output id="mvYVal"></output><input id="mvY" type="range" min="0" max="100" value="'+initialY+'" style="width:100%"></label><div style="display:flex;gap:8px;margin-top:12px"><button type="button" id="mvFrameApply" style="flex:1;padding:9px;background:#9b5729;color:#fff;border:1px solid #e2b96c;border-radius:4px">SAVE POSITION</button><button type="button" id="mvFrameClose" style="padding:9px;background:#332219;color:#f7ead4;border:1px solid #805b34;border-radius:4px">CLOSE</button></div>';
+ banner.style.position='relative';banner.appendChild(panel);
+ const $p=id=>panel.querySelector('#'+id);
+ const paint=()=>{const z=+$p('mvZoom').value,x=+$p('mvX').value,y=+$p('mvY').value;banner.style.backgroundSize=z+'% auto';banner.style.backgroundPosition=x+'% '+y+'%';$p('mvZoomVal').textContent=z+'%';$p('mvXVal').textContent=x+'%';$p('mvYVal').textContent=y+'%'};
+ ['mvZoom','mvX','mvY'].forEach(id=>$p(id).addEventListener('input',paint));
+ $p('mvFrameClose').onclick=()=>{panel.remove()};
+ $p('mvFrameApply').onclick=()=>{
+  const z=+$p('mvZoom').value,x=+$p('mvX').value,y=+$p('mvY').value;
+  const rule='#cinematicBanner{background-size:'+z+'% auto!important;background-position:'+x+'% '+y+'%!important}';
+  const field=parent.document.getElementById('customCss');
+  if(field){const lines=field.value.split('\\n').filter(line=>!line.trim().startsWith('#cinematicBanner{'));field.value=[lines.join('\\n').trim(),rule].filter(Boolean).join('\\n')}
+  let live=d.getElementById('mv-banner-frame-saved');if(!live){live=d.createElement('style');live.id='mv-banner-frame-saved';d.head.appendChild(live)}live.textContent=rule;
+  panel.remove();
+  const tip=parent.document.getElementById('editTip');if(tip)tip.textContent='Banner image framing saved in Custom CSS. Tap Save & Publish Website to keep this crop.';
+ };
+ paint();
+},{capture:true});
 /* Keep native two-finger pinch zoom and Ctrl+wheel browser zoom available while editing. */
 d.body.classList.toggle('mv-edit-mode',moveMode);
 }catch(e){$('editTip').textContent='Live editor could not connect to the preview. Tap Refresh and try again.'}}
