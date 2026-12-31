@@ -186,6 +186,28 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 .ad-placeholder span{font:9px Arial,sans-serif;letter-spacing:.22em;}.ad-placeholder strong{font:18px Georgia,serif;color:#e5c58e}.ad-placeholder small{font:10px Arial,sans-serif;}
 @media(max-width:650px){.community-panel{grid-template-columns:1fr;padding:14px 0 32px}.community-card{padding:18px 14px}.social-links{flex-direction:column}.social-links a{width:100%}.ad-placeholder{min-height:90px}}
 @media(prefers-reduced-motion:reduce){#bookTrack{transition:none!important}}
+
+/* Keep every upcoming book frame identical to the Mahabharat cover frame. */
+#bookTrack .book-shelf-item .feature-book,
+#bookTrack .book-shelf-item .feature-book.coming-book{
+  box-sizing:border-box!important;
+  aspect-ratio:9/13!important;
+  height:auto!important;
+  flex:0 0 min(72%,260px)!important;
+  width:min(72%,260px)!important;
+  max-width:260px!important;
+  min-width:0!important;
+  padding:0!important;
+}
+@media(max-width:600px){
+  #bookTrack .book-shelf-item .feature-book,
+  #bookTrack .book-shelf-item .feature-book.coming-book{
+    flex-basis:min(72%,230px)!important;
+    width:min(72%,230px)!important;
+    max-width:230px!important;
+    aspect-ratio:9/13!important;
+  }
+}
 </style>
 </head>
 <body>
