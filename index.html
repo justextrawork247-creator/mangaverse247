@@ -17,10 +17,36 @@
 .book-loading strong{font-size:25px}.book-loading span{font:13px Arial,sans-serif}
 #bookMount .stf__parent{margin:0 auto!important}.page{background:#eee8d9;overflow:hidden}.page img{width:100%;height:100%;object-fit:contain;display:block;background:#eee8d9}.coming-page{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#5b3b20;background:radial-gradient(circle,#f8edcf,#d9c49b)}.coming-page .ornament{font-size:36px;color:#9b6a2c;margin-bottom:22px}.coming-page h2{font-size:clamp(24px,4vw,38px);letter-spacing:.12em;margin:0 0 12px}.coming-page p{font:12px Arial,sans-serif;letter-spacing:.12em}.reader-controls button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:600px){.book-mount{min-height:300px;padding:0}.book-loading{min-height:300px}.reader-controls{gap:8px}.reader-controls button{padding:10px 12px}}
+
+/* Manga x Bharatiya visual refresh */
+body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%,#8b3e1c22 0 2px,transparent 3px),radial-gradient(circle at 82% 72%,#d7a84c18 0 1px,transparent 2px),linear-gradient(135deg,#100b09,#21120d 48%,#0c0908)}
+.top{min-height:100svh;background:linear-gradient(180deg,#120c09dd,#120c09a8),repeating-linear-gradient(135deg,transparent 0 18px,#d7a84c08 19px 20px)}
+.top:before{border:2px solid #c88a3d88;outline:1px solid #c88a3d33;outline-offset:7px}
+.top:after{inset:34px;border:1px dashed #e4bd7255}
+.hero{max-width:850px;padding:42px 22px}
+.masthead{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 auto 34px;padding:13px 22px;width:max-content;max-width:100%;border-top:1px solid #d7a84c88;border-bottom:1px solid #d7a84c88;background:#120b09a8;box-shadow:0 8px 24px #0005}
+.masthead-mark{width:34px;height:34px;border:1px solid #d7a84c;border-radius:50%;display:grid;place-items:center;color:#f1d18a;font-size:19px}
+.masthead-name{font:800 clamp(16px,3vw,23px) Arial,sans-serif;letter-spacing:.16em;color:#ffe5b0;text-transform:uppercase}
+.masthead-tag{font:10px Arial,sans-serif;letter-spacing:.24em;color:#d8a45a;text-transform:uppercase;margin-top:5px}
+.hero .sigil{width:112px;height:112px;border:2px solid #d7a84c;background:radial-gradient(circle,#59301c,#170e0a 70%);font-size:52px;box-shadow:0 0 0 7px #d7a84c12,0 0 48px #d7a84c35,inset 0 0 24px #d7a84c22}
+.hero .eyebrow{letter-spacing:.5em;color:#e5b65f}
+.hero h1{font-size:clamp(44px,10vw,100px);font-weight:900;letter-spacing:.1em;color:#fff0d2;text-shadow:3px 3px 0 #7a321b,6px 7px 0 #000,0 0 30px #d7a84c33}
+.brand{font-size:14px;letter-spacing:.45em;color:#e8c17c}
+.primary{position:relative;min-width:min(390px,90vw);min-height:76px;border:2px solid #f0ca7c;border-radius:3px;background:linear-gradient(110deg,#6f2818,#a64d20 48%,#5b2418);clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);font-size:15px;letter-spacing:.18em;box-shadow:0 0 0 5px #d7a84c18,0 15px 35px #000a,inset 0 1px #ffe1a7}
+.primary:after{content:"";position:absolute;inset:6px;border:1px solid #f5dca077;pointer-events:none}
+.primary:hover{transform:scale(1.035);box-shadow:0 0 0 7px #d7a84c20,0 18px 45px #000b,0 0 30px #d7a84c55}
+.hint{letter-spacing:.2em;color:#d2b58a}
+.heading h2{font-weight:800;text-shadow:2px 3px 0 #4b2415}
+.tile{border-radius:3px;background:linear-gradient(145deg,#382216,#1a100c 68%,#2d1b12);border:1px solid #b17a3e}
+.tile:before{border-radius:1px;border:1px dashed #d7a84c55}
+.nav{border-bottom:1px solid #d7a84c44;padding-bottom:15px}
+.wordmark{font-size:14px;letter-spacing:.2em}
+@media(max-width:600px){.hero{padding:28px 14px}.masthead{margin-bottom:28px;padding:11px 14px}.masthead-name{letter-spacing:.1em}.hero .sigil{width:88px;height:88px;font-size:42px}.primary{min-width:90%;min-height:68px;font-size:12px;letter-spacing:.12em}}
+
 </style>
 </head>
 <body>
-<main id="home" class="top view active"><div class="hero"><div class="sigil" aria-hidden="true">ॐ</div><div class="eyebrow">The Eternal Epic</div><h1>MAHABHARAT</h1><p class="brand">Mangaverse 247</p><button class="primary" onclick="showView('volumes')"><span class="arrow">✦</span> Mahabharata Manga <span class="arrow">›</span></button><div class="hint">A timeless story · Reimagined as manga</div></div></main>
+<main id="home" class="top view active"><div class="hero"><div class="masthead"><div class="masthead-mark">ॐ</div><div><div class="masthead-name">Mangaverse 247</div><div class="masthead-tag">Bharat ki kahani · Manga ki duniya</div></div></div><div class="sigil" aria-hidden="true">ॐ</div><div class="eyebrow">The Eternal Epic</div><h1>MAHABHARAT</h1><p class="brand">Mangaverse 247</p><button class="primary" onclick="showView('volumes')"><span class="arrow">✦</span> Mahabharata Manga <span class="arrow">›</span></button><div class="hint">A timeless story · Reimagined as manga</div></div></main>
 <section id="volumes" class="view"><div class="shell"><div class="nav"><div class="wordmark">Mangaverse 247</div><button class="back" onclick="showView('home')">← Home</button></div><div class="heading"><div class="eyebrow">The Great Epic</div><h2>Choose a Parva</h2><p>Explore the eighteen books of the Mahabharata.</p></div><div id="volumeGrid" class="grid"></div><div class="footer">MANGAVERSE 247 · THE ETERNAL EPIC</div></div></section>
 <section id="subvolumes" class="view"><div class="shell"><div class="nav"><div class="wordmark">Mangaverse 247</div><button class="back" onclick="showView('volumes')">← All volumes</button></div><div class="heading"><div class="eyebrow">Volume 1</div><h2>Adi Parva</h2><p>Select a subvolume to begin reading.</p></div><div id="subGrid" class="grid subgrid"></div><div class="footer">MANGAVERSE 247 · ADI PARVA</div></div></section>
 <section id="reader" class="view"><div class="shell"><div class="nav"><div class="wordmark">Mangaverse 247</div><button class="back" onclick="showView('subvolumes')">← Subvolumes</button></div><div class="heading"><div class="eyebrow">Adi Parva · Subvolume 1.1</div><h2>The Manga Reader</h2><p>Your supplied manga pages will appear here.</p></div><div class="reader-wrap">
