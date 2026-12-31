@@ -6,7 +6,7 @@
 <header class="bar"><div class="shell barin"><div class="brand">ॐ MANGAVERSE 247 · CREATOR STUDIO</div><a href="./">VIEW LIVE WEBSITE ↗</a></div></header>
 <main class="shell"><section class="intro"><h1>Website Creator Studio</h1><p>Edit the look of your website visually. Add your own logo, background artwork, button image and cover images. Watch the preview change as you edit.</p></section>
 <div class="preview"><div class="previewHero" id="pvHero"><div class="previewContent"><img id="pvLogo" class="previewLogo" alt="Logo preview" hidden><div class="previewBrand" id="pvBrand">MANGAVERSE 247</div><div class="previewTag" id="pvTag">Bharat ki kahani · Manga ki duniya</div><h2 id="pvTitle">MAHABHARAT</h2><button class="previewButton" id="pvButton" type="button">✦ &nbsp; MAHABHARATA MANGA &nbsp; ›</button><div class="previewHint" id="pvHint">A timeless story · Reimagined as manga</div></div></div><div class="previewFoot">LIVE DESIGN PREVIEW · YOUR WEBSITE</div></div>
-<div class="notice"><b>Publishing note:</b> GitHub Pages is static hosting. This editor creates a <b>site-config.json</b> file; it cannot directly publish edits. After downloading, upload that file to the root of your GitHub repository and commit it. Uploaded images are compressed and stored inside that settings file. Do not upload private information here.</div>
+<div class="notice"><b>Publishing:</b> Connect a narrowly scoped GitHub token in the Save &amp; Publish tab. Your token is used only in this browser session and is not saved in the settings file. Anyone can view this admin page, so only enter your own token on the official Mangaverse 247 website.</div>
 <div class="layout"><nav class="side">
 <button class="tab active" data-tab="home">✦ Homepage & text</button><button class="tab" data-tab="images">▧ Logo & images</button><button class="tab" data-tab="button">▰ Main button</button><button class="tab" data-tab="volumes">▤ Volumes</button><button class="tab" data-tab="subs">▣ Subvolumes</button><button class="tab" data-tab="publish">⬇ Save & publish</button>
 </nav><div>
@@ -15,7 +15,7 @@
 <section class="section" id="button"><div class="panel"><h3>Main button design</h3><div class="field"><label>Button text</label><input id="buttonText" value="MAHABHARATA MANGA"></div><div class="upload"><label>IMAGE BEHIND BUTTON TEXT</label><p class="help">This image becomes the button background, with the button text displayed over it.</p><input type="file" accept="image/*" id="buttonFile"><img class="thumb" id="buttonThumb" alt="Button background preview" hidden></div></div></section>
 <section class="section" id="volumes"><div class="panel"><h3>18 Mahabharata volumes</h3><p class="help">Edit each volume title, description and optional card background image.</p><div class="itemgrid" id="volumeItems"></div></div></section>
 <section class="section" id="subs"><div class="panel"><h3>Adi Parva · 12 subvolumes</h3><p class="help">Edit each subvolume title, description and optional card background image.</p><div class="itemgrid" id="subItems"></div></div></section>
-<section class="section" id="publish"><div class="panel"><h3>Save your website design</h3><p class="help">Download the settings file and upload it to your GitHub repository's main/root folder. Keep the exact filename site-config.json.</p><div class="actions"><button class="btn" id="download">DOWNLOAD SETTINGS FILE</button><button class="btn alt" id="reset">RESET EDITOR</button></div><div class="status" id="status">Your edits are previewed above. Download to prepare the website settings.</div><p class="small">Large photos are automatically resized and compressed in your browser before saving.</p></div></section>
+<section class="section" id="publish"><div class="panel"><h3>Connect GitHub publishing</h3><p class="help">Create a Fine-grained Personal Access Token in GitHub. Choose only this repository (<b>mangaverse247</b>) and give <b>Contents: Read and write</b> permission. No other permissions are needed.</p><div class="actions"><button class="btn alt" id="createToken" type="button">CREATE GITHUB TOKEN ↗</button></div><div class="field"><label>YOUR GITHUB TOKEN (used only for this publish)</label><input id="githubToken" type="password" autocomplete="off" placeholder="Paste your fine-grained token here"></div><div class="actions"><button class="btn" id="publishNow">SAVE &amp; PUBLISH WEBSITE</button><button class="btn alt" id="download">DOWNLOAD SETTINGS FILE</button><button class="btn alt" id="reset">RESET EDITOR</button></div><div class="status" id="status">Enter your token, then tap Save &amp; Publish. Your token is cleared after the attempt.</div><p class="small">Your token is not stored in localStorage, sessionStorage or site-config.json. Images are compressed in your browser. If the settings file is too large for GitHub, use smaller images or the download option.</p></div></section>
 </div></div></main>
 <script>
 const names=['Adi Parva','Sabha Parva','Vana Parva','Virata Parva','Udyoga Parva','Bhishma Parva','Drona Parva','Karna Parva','Shalya Parva','Sauptika Parva','Stri Parva','Shanti Parva','Anushasana Parva','Ashvamedhika Parva','Ashramavasika Parva','Mausala Parva','Mahaprasthanika Parva','Svargarohana Parva'];
@@ -33,6 +33,28 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelect
 bindImage('logoFile','logo','logoThumb');bindImage('heroFile','heroBackground','heroThumb');bindImage('buttonFile','buttonBackground','buttonThumb');bindImage('volumeCoverFile','volumeCover','volumeThumb');bindImage('subCoverFile','subvolumeCover','subThumb');
 $('download').onclick=()=>{const data=JSON.stringify(values());const blob=new Blob([data],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='site-config.json';a.click();URL.revokeObjectURL(url);$('status').textContent='Settings file downloaded. Upload site-config.json to your GitHub repository root and commit it to publish.'};
 $('reset').onclick=()=>{if(!confirm('Reset all editor fields and selected images?'))return;location.reload()};
+$('createToken').onclick=()=>window.open('https://github.com/settings/personal-access-tokens/new','_blank','noopener');
+$('publishNow').onclick=async()=>{
+ const token=$('githubToken').value.trim();
+ if(!token){$('status').textContent='Please paste your GitHub token first.';return}
+ const btn=$('publishNow');btn.disabled=true;btn.textContent='PUBLISHING…';$('status').textContent='Connecting to GitHub…';
+ try{
+  const api='https://api.github.com/repos/justextrawork247-creator/mangaverse247/contents/site-config.json';
+  const headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};
+  const existing=await fetch(api+'?ref=main',{headers,cache:'no-store'});
+  let sha;
+  if(existing.ok){const data=await existing.json();sha=data.sha}
+  else if(existing.status!==404){const e=await existing.json().catch(()=>({}));throw new Error(e.message||('GitHub read failed ('+existing.status+'). Check token permissions and repository access.'))}
+  const json=JSON.stringify(values());
+  const bytes=new TextEncoder().encode(json);let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
+  const body={message:'Update Mangaverse 247 website settings',content:btoa(binary),branch:'main'};
+  if(sha)body.sha=sha;
+  const saved=await fetch(api,{method:'PUT',headers,body:JSON.stringify(body)});
+  if(!saved.ok){const e=await saved.json().catch(()=>({}));throw new Error(e.message||('GitHub publish failed ('+saved.status+'). The settings/images may be too large, or the token lacks Contents write permission.'))}
+  $('status').textContent='✓ Settings committed to GitHub. GitHub Pages is now publishing your changes. Wait a minute, then refresh your live website.';
+ }catch(err){$('status').textContent='Could not publish: '+err.message+' You can still download site-config.json and upload it manually.'}
+ finally{$('githubToken').value='';btn.disabled=false;btn.textContent='SAVE & PUBLISH WEBSITE'}
+};
 buildItems('volumeItems',names,'VOLUME',false);buildItems('subItems',subNames,'SUBVOLUME',true);
 (async()=>{try{const r=await fetch('site-config.json',{cache:'no-store'});if(r.ok)fillFromConfig(await r.json());else updatePreview()}catch(e){updatePreview()}})();
 </script></body></html>
