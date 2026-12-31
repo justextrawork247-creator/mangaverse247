@@ -41,19 +41,27 @@ function values(){return {bannerBackground:images.bannerBackground,mangaPages,ba
 function updateCharacterPreview(){const root=$('characterPreview');root.innerHTML='';characterImages.forEach(item=>{const im=document.createElement('img');im.src=item.image;im.alt=item.name||'Character photo';root.append(im)});$('characterCount').textContent=characterImages.length+' character photos saved · '+Math.ceil(characterImages.length/18)+' page(s) on website'}
 
 function addNAOption(select,label='N/A — Coming Soon'){select.innerHTML='';const o=document.createElement('option');o.value='na';o.textContent=label;select.append(o)}
+function isVolumeUnlocked(i){return volumeUnlocks[i]??(i===0)}
+function isSubvolumeUnlocked(volumeNumber,subNumber){
+ const keyed=subvolumeUnlocks[volumeNumber+'-'+subNumber];
+ if(keyed!==undefined)return !!keyed;
+ if(volumeNumber===1)return subvolumeUnlocks[subNumber-1]??(subNumber===1);
+ return false;
+}
 function refreshMangaSelectors(){
  const book=$('mangaBook'),vol=$('mangaVolume'),sub=$('mangaSubvolume');
  if(!book||!vol||!sub)return;
  const previousVolume=vol.value,previousSub=sub.value;
- if(![...book.options].some(o=>o.value==='na')){const o=document.createElement('option');o.value='na';o.textContent='Future Manga — N/A (Coming Soon)';book.append(o)}
- vol.innerHTML='';
- if(book.value!=='Mahabharat'){addNAOption(vol);addNAOption(sub);vol.disabled=true;sub.disabled=true;return}
- vol.disabled=false;sub.disabled=false;
- names.forEach((n,i)=>{const o=document.createElement('option');o.value=String(i+1);o.textContent='Volume '+(i+1)+' — '+n;vol.append(o)});
+ book.innerHTML='';
+ const mah=document.createElement('option');mah.value='Mahabharat';mah.textContent='Mahabharat';book.append(mah);
+ const future=document.createElement('option');future.value='future-manga';future.textContent='🔒 Future Manga — Coming Soon';book.append(future);
+ if(book.value!=='Mahabharat'&&book.value!=='future-manga')book.value='Mahabharat';
+ if(book.value==='future-manga'){addNAOption(vol);addNAOption(sub);vol.disabled=true;sub.disabled=true;return}
+ vol.disabled=false;sub.disabled=false;vol.innerHTML='';
+ names.forEach((n,i)=>{const o=document.createElement('option');o.value=String(i+1);o.textContent=(isVolumeUnlocked(i)?'':'🔒 ')+(i+1)+'. '+n+(isVolumeUnlocked(i)?'':' — Locked');vol.append(o)});
  if(previousVolume&&[...vol.options].some(o=>o.value===previousVolume))vol.value=previousVolume;
+ else vol.value='1';
  refreshSubSelector(previousSub);
- book.onchange=()=>refreshMangaSelectors();
- vol.onchange=()=>refreshSubSelector();
 }
 function refreshSubSelector(previousSub){
  const book=$('mangaBook'),vol=$('mangaVolume'),sub=$('mangaSubvolume');
@@ -62,9 +70,17 @@ function refreshSubSelector(previousSub){
  if(book.value!=='Mahabharat'||vol.value==='na'){addNAOption(sub);sub.disabled=true;return}
  sub.disabled=false;
  const volumeNumber=Number(vol.value);
- for(let i=1;i<=12;i++){const o=document.createElement('option');o.value=String(i);o.textContent='Subvolume '+volumeNumber+'.'+i;sub.append(o)}
+ for(let i=1;i<=12;i++){
+  const o=document.createElement('option');o.value=String(i);
+  const unlocked=isSubvolumeUnlocked(volumeNumber,i);
+  const configured=volumeNumber===1?(($('subName'+(i-1))?.value||'').trim()||('Subvolume '+volumeNumber+'.'+i)):('Subvolume '+volumeNumber+'.'+i);
+  o.textContent=(unlocked?'':'🔒 ')+i+'. '+configured+(unlocked?'':' — Locked');sub.append(o);
+ }
  if(previousSub&&[...sub.options].some(o=>o.value===previousSub))sub.value=previousSub;
+ else sub.value='1';
 }
+$('mangaBook').addEventListener('change',()=>refreshMangaSelectors());
+$('mangaVolume').addEventListener('change',()=>refreshSubSelector(''));
 $('mangaPageFiles').onchange=()=>{const files=[...$('mangaPageFiles').files];$('mangaPageStatus').textContent=files.length+' photo(s) selected. Files will be added after the current last page.';$('mangaPagePreview').innerHTML='';files.slice(0,18).forEach(f=>{const im=document.createElement('img');im.src=URL.createObjectURL(f);$('mangaPagePreview').append(im)})};
 $('uploadMangaPages').onclick=async()=>{const files=[...$('mangaPageFiles').files];if(!files.length){$('mangaPageStatus').textContent='Choose at least one page photo first.';return}const token=$('githubToken').value.trim();if(!token){$('mangaPageStatus').textContent='Open Save & Publish, enter your GitHub token, then return here. The token is needed to upload page images.';return}const book=$('mangaBook').value,vol=$('mangaVolume').value,sub=$('mangaSubvolume').value;if(book!=='Mahabharat'||vol==='na'||sub==='na'){$('mangaPageStatus').textContent='This book is coming soon. Page upload is currently available for Mahabharat only.';return}const prefix='manga-pages/'+book.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/volume-'+vol+'/subvolume-'+vol+'-'+sub+'/';const existingCount=mangaPages.filter(p=>p.book===book&&p.volume===Number(vol)&&p.subvolume===Number(sub)).length;const headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};const status=$('mangaPageStatus');try{for(let i=0;i<files.length;i++){const file=files[i];const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';const pageNo=existingCount+i+1;const path=prefix+'page-'+String(pageNo).padStart(3,'0')+'.'+ext;const bytes=new Uint8Array(await file.arrayBuffer());let bin='';for(let j=0;j<bytes.length;j++)bin+=String.fromCharCode(bytes[j]);status.textContent='Uploading photo '+(i+1)+' of '+files.length+'…';const url='https://api.github.com/repos/justextrawork247-creator/mangaverse247/contents/'+path;const old=await fetch(url+'?ref=main',{headers,cache:'no-store'});let sha;if(old.ok)sha=(await old.json()).sha;const body={message:'Add manga page '+pageNo+' to '+book+' volume '+vol+' subvolume '+sub,content:btoa(bin),branch:'main'};if(sha)body.sha=sha;const res=await fetch(url,{method:'PUT',headers,body:JSON.stringify(body)});if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.message||'GitHub upload failed for '+file.name)}mangaPages.push({book,volume:Number(vol),subvolume:Number(sub),page:pageNo,path:'/'+path})}status.textContent='✓ Uploaded '+files.length+' individual page photo(s). Tap Save & Publish Website to publish the page list.';$('mangaPageFiles').value='';$('mangaPagePreview').innerHTML='';}catch(e){status.textContent='Upload stopped: '+e.message+' Any earlier photos in this batch may already be uploaded.'}};
 function updatePreview(){/* The actual website iframe is the single live preview. */}
@@ -136,24 +152,32 @@ $('createToken').onclick=()=>window.open('https://github.com/settings/personal-a
 $('publishNow').onclick=async()=>{
  const token=$('githubToken').value.trim();
  if(!token){$('status').textContent='Please paste your GitHub token first.';return}
- const btn=$('publishNow');btn.disabled=true;btn.textContent='PUBLISHING…';$('status').textContent='Connecting to GitHub…';
+ const btn=$('publishNow');btn.disabled=true;btn.textContent='PUBLISHING…';$('status').textContent='Preparing settings…';
  try{
+  const payload=values();
+  const json=JSON.stringify(payload);
+  if(!json||!json.startsWith('{'))throw new Error('Settings could not be prepared. Please refresh the editor and try again.');
+  $('status').textContent='Connecting to GitHub · '+(new TextEncoder().encode(json).length/1024/1024).toFixed(2)+' MB settings…';
   const api='https://api.github.com/repos/justextrawork247-creator/mangaverse247/contents/site-config.json';
   const headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};
-  const existing=await fetch(api+'?ref=main',{headers,cache:'no-store'});
-  let sha;
-  if(existing.ok){const data=await existing.json();sha=data.sha}
-  else if(existing.status!==404){const e=await existing.json().catch(()=>({}));throw new Error(e.message||('GitHub read failed ('+existing.status+'). Check token permissions and repository access.'))}
-
-  const json=JSON.stringify(values());
-  const bytes=new TextEncoder().encode(json);let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
-  const body={message:'Update Mangaverse 247 website settings',content:btoa(binary),branch:'main'};
-  if(sha)body.sha=sha;
-  const saved=await fetch(api,{method:'PUT',headers,body:JSON.stringify(body)});
-  if(!saved.ok){const e=await saved.json().catch(()=>({}));throw new Error(e.message||('GitHub publish failed ('+saved.status+'). The settings/images may be too large, or the token lacks Contents write permission.'))}
-  $('status').textContent='✓ Settings committed to GitHub. GitHub Pages is now publishing your changes. Wait a minute, then refresh your live website.';
- }catch(err){$('status').textContent='Could not publish: '+err.message+' You can still download site-config.json and upload it manually.'}
- finally{$('githubToken').value='';btn.disabled=false;btn.textContent='SAVE & PUBLISH WEBSITE'}
+  const readCurrent=async()=>{const r=await fetch(api+'?ref=main&cacheBust='+Date.now(),{headers,cache:'no-store'});if(r.ok)return (await r.json()).sha;if(r.status===404)return null;const e=await r.json().catch(()=>({}));throw new Error('GitHub read failed ('+r.status+'): '+(e.message||'Check token access.'))};
+  const bytes=new TextEncoder().encode(json);let binary='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+chunk,bytes.length)));
+  const content=btoa(binary);
+  let sha=await readCurrent();
+  let saved;
+  for(let attempt=0;attempt<2;attempt++){
+   const body={message:'Update Mangaverse 247 website settings',content,branch:'main'};if(sha)body.sha=sha;
+   saved=await fetch(api,{method:'PUT',headers,body:JSON.stringify(body)});
+   if(saved.ok)break;
+   const e=await saved.json().catch(()=>({}));
+   if(saved.status===409&&attempt===0){$('status').textContent='Settings changed during save. Refreshing GitHub version and retrying…';sha=await readCurrent();continue}
+   throw new Error('GitHub publish failed ('+saved.status+'): '+(e.message||'Check token Contents read/write access and repository selection.')+(e.documentation_url?' · '+e.documentation_url:''));
+  }
+  if(!saved||!saved.ok)throw new Error('GitHub did not confirm the settings save.');
+  $('status').textContent='✓ Saved to GitHub successfully. The website is publishing now; wait about a minute, then refresh the live site.';
+  $('githubToken').value='';
+ }catch(err){$('status').textContent='Could not publish: '+(err&&err.message?err.message:String(err))+' Your token is kept in the box so you can retry after fixing the issue.'}
+ finally{btn.disabled=false;btn.textContent='SAVE & PUBLISH WEBSITE'}
 };
 $('logoPosition').addEventListener('change',updatePreview);$('heroAlignment').addEventListener('change',updatePreview);
 buildItems('volumeItems',names,'VOLUME',false);buildItems('subItems',subNames,'SUBVOLUME',true);refreshMangaSelectors();
