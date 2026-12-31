@@ -62,7 +62,7 @@ d.addEventListener('pointerdown',e=>{if(!moveMode||e.button!==0||e.target.closes
 d.addEventListener('pointermove',e=>{if(!moveMode||!dragNode||!dragStart)return;e.preventDefault();e.stopPropagation();const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;if(Math.abs(dx)+Math.abs(dy)>2)dragMoved=true;dragNode.style.transform='translate('+dx+'px,'+dy+'px)';},{capture:true});
 const finish=e=>{if(!moveMode||!dragNode||!dragStart)return;e.preventDefault();e.stopPropagation();const dx=Math.round(e.clientX-dragStart.x),dy=Math.round(e.clientY-dragStart.y);if(dragMoved&&Math.abs(dx)+Math.abs(dy)>=4){const sel=safeSelector(dragNode);const rule=sel+'{transform:translate('+dx+'px,'+dy+'px)!important}';liveCssRules=liveCssRules.filter(x=>!x.startsWith(sel+'{'));liveCssRules.push(rule);const existing=$('customCss').value.trim();$('customCss').value=[existing,rule].filter(Boolean).join('\\n');updatePreview();$('editTip').textContent='Moved '+sel+'. You can keep moving other items; publish to save the layout.'}else if(dragNode)dragNode.style.transform='';dragStart=null;dragNode=null;dragMoved=false};
 d.addEventListener('pointerup',finish,{capture:true});d.addEventListener('pointercancel',finish,{capture:true});
-d.addEventListener('click',e=>{if(!moveMode)return;e.preventDefault();e.stopPropagation()},{capture:true});
+d.addEventListener('click',e=>{if(!moveMode||e.target.closest('#mv-banner-frame-panel'))return;e.preventDefault();e.stopPropagation()},{capture:true});
 /* Double-click the cinematic banner in Move Elements mode to frame its background artwork. */
 d.addEventListener('dblclick',e=>{
  if(!moveMode)return;
@@ -81,7 +81,7 @@ d.addEventListener('dblclick',e=>{
  const $p=id=>panel.querySelector('#'+id);
  const paint=()=>{const z=+$p('mvZoom').value,x=+$p('mvX').value,y=+$p('mvY').value;banner.style.backgroundSize=z+'% auto';banner.style.backgroundPosition=x+'% '+y+'%';$p('mvZoomVal').textContent=z+'%';$p('mvXVal').textContent=x+'%';$p('mvYVal').textContent=y+'%'};
  ['mvZoom','mvX','mvY'].forEach(id=>$p(id).addEventListener('input',paint));
- $p('mvFrameClose').onclick=()=>{panel.remove()};
+ $p('mvFrameClose').onclick=()=>{banner.style.backgroundSize=initialSize+'% auto';banner.style.backgroundPosition=initialX+'% '+initialY+'%';panel.remove()};
  $p('mvFrameApply').onclick=()=>{
   const z=+$p('mvZoom').value,x=+$p('mvX').value,y=+$p('mvY').value;
   const rule='#cinematicBanner{background-size:'+z+'% auto!important;background-position:'+x+'% '+y+'%!important}';
