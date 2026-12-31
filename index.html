@@ -139,13 +139,15 @@ async function loadReader(){
   const blobs=await Promise.all(pageNames.map(name=>zip.files[name].async('blob')));for(const blob of blobs)pages.push(URL.createObjectURL(blob));
   const elements=pages.map((src,i)=>{
    const d=document.createElement('div');d.className='page';
-   const im=document.createElement('img');im.src=src;im.alt='Mahabharata manga page '+(i+1);im.loading='eager';im.draggable=false;
+   const im=document.createElement('img');im.src=src;im.alt='Mahabharata manga page '+(i+1);im.loading='eager';im.decoding='async';im.draggable=false;
    d.appendChild(im);return d;
   });
   const last=document.createElement('div');last.className='page';
   last.innerHTML='<div class="coming-page"><div class="ornament">✦</div><h2>COMING SOON</h2><p>THE STORY CONTINUES</p><p>MORE PAGES WILL BE RELEASED SOON</p></div>';
   elements.push(last);
   mount.innerHTML='';elements.forEach(el=>mount.appendChild(el));
+  counter.textContent='Preparing pages for smooth reading…';
+  await Promise.all(Array.from(mount.querySelectorAll('.page img')).map(im=>im.decode().catch(()=>{})));
   let currentIndex=0,portraitMode=null,resizeTimer=null;
   const prev=document.getElementById('prevPage'),next=document.getElementById('nextPage');
   const update=()=>{
@@ -167,7 +169,7 @@ async function loadReader(){
     minWidth:phone?260:340,maxWidth:phone?390:460,
     minHeight:phone?365:470,maxHeight:phone?550:650,
     showCover:false,usePortrait:phone,
-    drawShadow:true,maxShadowOpacity:.32,
+    drawShadow:true,maxShadowOpacity:.22,
     flippingTime:620,
     autoSize:true,mobileScrollSupport:false,
     startPage:Math.min(currentIndex,10),
