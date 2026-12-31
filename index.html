@@ -57,7 +57,8 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 </style>
 </head>
 <body>
-<main id="home" class="top view active"><div class="hero"><div class="masthead"><div class="masthead-mark">ॐ</div><div><div class="masthead-name">Mangaverse 247</div><div class="masthead-tag">Bharat ki kahani · Manga ki duniya</div></div></div><div class="sigil" aria-hidden="true">ॐ</div><div class="eyebrow">The Eternal Epic</div><h1>MAHABHARAT</h1><p class="brand">Mangaverse 247</p><button class="primary" onclick="showView('volumes')"><span class="arrow">✦</span> Mahabharata Manga <span class="arrow">›</span></button><div class="hint">A timeless story · Reimagined as manga</div></div></main>
+<main id="home" class="top view active"><div class="hero"><div class="masthead"><div class="masthead-mark">ॐ</div><div><div class="masthead-name">Mangaverse 247</div><div class="masthead-tag">Bharat ki kahani · Manga ki duniya</div></div></div><div class="sigil" aria-hidden="true">ॐ</div><div class="eyebrow">The Eternal Epic</div><h1>MAHABHARAT</h1><p class="brand">Mangaverse 247</p><button class="primary" onclick="document.getElementById('homeShelf').scrollIntoView({behavior:'smooth'})"><span class="arrow">✦</span> Mahabharata Manga <span class="arrow">›</span></button><div class="hint">A timeless story · Reimagined as manga</div></div></main>
+<section id="homeShelf" class="home-shelf"><div class="shell"><div class="heading"><div class="eyebrow">The Great Epic</div><h2>Explore the Bookshelf</h2><p>Choose an available book. The remaining volumes will unlock as they are released.</p></div><div id="homeShelfGrid"></div><div class="footer">MANGAVERSE 247 · 18 PARVAS · ONE ETERNAL EPIC</div></div></section>
 <section id="volumes" class="view"><div class="shell"><div class="nav"><div class="wordmark">Mangaverse 247</div><button class="back" onclick="showView('home')">← Home</button></div><div class="heading"><div class="eyebrow">The Great Epic</div><h2>Choose a Parva</h2><p>Explore the eighteen books of the Mahabharata.</p></div><div id="volumeGrid" class="grid"></div><div class="footer">MANGAVERSE 247 · THE ETERNAL EPIC</div></div></section>
 <section id="subvolumes" class="view"><div class="shell"><div class="nav"><div class="wordmark">Mangaverse 247</div><button class="back" onclick="showView('volumes')">← All volumes</button></div><div class="heading"><div class="eyebrow">Volume 1</div><h2>Adi Parva</h2><p>Select a subvolume to begin reading.</p></div><div id="subGrid" class="grid subgrid"></div><div class="footer">MANGAVERSE 247 · ADI PARVA</div></div></section>
 <section id="reader" class="view"><div class="shell"><div class="nav"><div class="wordmark">Mangaverse 247</div><button class="back" onclick="showView('subvolumes')">← Subvolumes</button></div><div class="heading"><div class="eyebrow">Adi Parva · Subvolume 1.1</div><h2>The Manga Reader</h2><p>Your supplied manga pages will appear here.</p></div><div class="reader-wrap">
@@ -71,7 +72,7 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 const defaultParvas=['Adi Parva','Sabha Parva','Vana Parva','Virata Parva','Udyoga Parva','Bhishma Parva','Drona Parva','Karna Parva','Shalya Parva','Sauptika Parva','Stri Parva','Shanti Parva','Anushasana Parva','Ashvamedhika Parva','Ashramavasika Parva','Mausala Parva','Mahaprasthanika Parva','Svargarohana Parva'];
 let siteConfig={};
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-const vg=document.getElementById('volumeGrid'),volumeButtons=[];
+const vg=document.getElementById('volumeGrid'),volumeButtons=[];document.getElementById('homeShelfGrid').appendChild(vg);
 defaultParvas.forEach((name,i)=>{const b=document.createElement('button');b.className='tile locked';b.disabled=true;b.innerHTML='<span class="num">Volume '+(i+1)+'</span><span class="status">🔒 Locked</span><h3></h3><p>Coming when released</p>';b.querySelector('h3').textContent=name;if(i===0)b.onclick=()=>showView('subvolumes');vg.appendChild(b);volumeButtons.push(b)});
 const sg=document.getElementById('subGrid'),subButtons=[];
 for(let i=1;i<=12;i++){const b=document.createElement('button');b.className='tile subtile locked';b.disabled=true;b.innerHTML='<span class="num">Adi Parva</span><span class="status">🔒 Locked</span><h3>Subvolume 1.'+i+'</h3><p>Coming when released</p>';if(i===1)b.onclick=()=>{showView('reader');if(!readerStarted)loadReader()};sg.appendChild(b);subButtons.push(b)}
@@ -86,7 +87,7 @@ function applyConfig(cfg){
  if(cfg.hint)document.querySelector('#home .hint').textContent=cfg.hint;
  if(cfg.buttonText){const btn=document.querySelector('#home .primary');btn.querySelectorAll('span').forEach(s=>s.remove());btn.textContent=cfg.buttonText}
  if(cfg.logo){const mark=document.querySelector('.masthead-mark');mark.innerHTML='';const im=document.createElement('img');im.src=cfg.logo;im.alt=cfg.brandName||'Logo';im.style.cssText='display:block;width:auto;height:auto;max-width:clamp(112px,18vw,176px);max-height:76px;object-fit:contain;object-position:center;filter:drop-shadow(0 4px 10px #0009)';mark.style.cssText='width:auto;height:auto;min-width:0;min-height:0;border:0;border-radius:0;background:transparent;display:flex;align-items:center;justify-content:center;flex:0 0 auto';mark.append(im);document.querySelector('.hero .sigil').style.display='none'}
- if(cfg.heroBackground){const home=document.getElementById('home');home.style.backgroundImage='linear-gradient(180deg,#100906a8 0%,#100906b8 48%,#100906d9 100%),url("'+cfg.heroBackground+'")';home.style.backgroundSize='cover';home.style.backgroundPosition='center 38%';home.style.backgroundRepeat='no-repeat'}
+ if(cfg.heroBackground){document.getElementById('home').style.backgroundImage='none'}
  if(cfg.buttonBackground)setImage(document.querySelector('#home .primary'),cfg.buttonBackground,'cover');
  if(cfg.buttonBackground){const b=document.querySelector('#home .primary');b.style.backgroundColor='#452316';b.style.backgroundBlendMode='multiply'}
  if(cfg.volumeCover){setImage(volumeButtons[0],cfg.volumeCover);volumeButtons[0].classList.add('art-tile')}
@@ -94,7 +95,7 @@ function applyConfig(cfg){
  if(Array.isArray(cfg.volumes))cfg.volumes.forEach((v,i)=>{if(!volumeButtons[i]||!v)return;volumeButtons[i].querySelector('h3').textContent=v.name||defaultParvas[i];volumeButtons[i].querySelector('p').textContent=v.description||'Coming when released';if(v.image)setImage(volumeButtons[i],v.image),volumeButtons[i].classList.add('art-tile')});
  if(Array.isArray(cfg.subvolumes))cfg.subvolumes.forEach((v,i)=>{if(!subButtons[i]||!v)return;subButtons[i].querySelector('h3').textContent=v.name||('Subvolume 1.'+(i+1));subButtons[i].querySelector('p').textContent=v.description||'Coming when released';if(v.image)setImage(subButtons[i],v.image),subButtons[i].classList.add('art-tile')});
 }
-async function loadArtwork(){try{const r=await fetch('mangaverse247-artwork-assets.zip',{cache:'no-store'});if(!r.ok)return;const z=await JSZip.loadAsync(await r.arrayBuffer());const get=async(n)=>{const f=z.file('assets/'+n);return f?URL.createObjectURL(await f.async('blob')):''};const home=await get('mahabharata-roadmap.jpg'),vol=await get('volume-1-adi-parva.jpg'),sub=await get('subvolume-1-1-cover.jpg');if(home)document.getElementById('home').style.backgroundImage='linear-gradient(180deg,#100906b8,#100906d9),url("'+home+'")';if(vol){setImage(volumeButtons[0],vol);volumeButtons[0].classList.add('art-tile')}if(sub){setImage(subButtons[0],sub);subButtons[0].classList.add('art-tile')}}catch(e){console.log('Optional artwork ZIP not uploaded yet')}}
+async function loadArtwork(){try{const r=await fetch('mangaverse247-artwork-assets.zip',{cache:'no-store'});if(!r.ok)return;const z=await JSZip.loadAsync(await r.arrayBuffer());const get=async(n)=>{const f=z.file('assets/'+n);return f?URL.createObjectURL(await f.async('blob')):''};const home=await get('mahabharata-roadmap.jpg'),vol=await get('volume-1-adi-parva.jpg'),sub=await get('subvolume-1-1-cover.jpg');/* The homepage uses a clean bookshelf texture instead of a full-bleed image. */if(vol){setImage(volumeButtons[0],vol);volumeButtons[0].classList.add('art-tile')}if(sub){setImage(subButtons[0],sub);subButtons[0].classList.add('art-tile')}}catch(e){console.log('Optional artwork ZIP not uploaded yet')}}
 async function loadConfig(){try{const r=await fetch('site-config.json',{cache:'no-store'});if(r.ok)applyConfig(await r.json())}catch(e){console.log('Using default site settings')}}
 async function checkArchiveAndUnlock(){
  try{const r=await fetch('mangaverse247-subvolume-1-1-pages.zip',{method:'HEAD',cache:'no-store'});if(!r.ok)return;
@@ -112,7 +113,7 @@ async function loadReader(){
   const pageNames=Object.keys(zip.files).filter(n=>/^page-\d{2}\.jpg$/i.test(n)).sort();
   if(pageNames.length!==10)throw new Error('Expected 10 JPG pages at ZIP root; found '+pageNames.length+'.');
   const pages=[];
-  for(const name of pageNames)pages.push(URL.createObjectURL(await zip.files[name].async('blob')));
+  const blobs=await Promise.all(pageNames.map(name=>zip.files[name].async('blob')));for(const blob of blobs)pages.push(URL.createObjectURL(blob));
   const elements=pages.map((src,i)=>{
    const d=document.createElement('div');d.className='page';
    const im=document.createElement('img');im.src=src;im.alt='Mahabharata manga page '+(i+1);im.loading='eager';im.draggable=false;
@@ -144,7 +145,7 @@ async function loadReader(){
     minHeight:phone?365:470,maxHeight:phone?550:650,
     showCover:false,usePortrait:phone,
     drawShadow:true,maxShadowOpacity:.32,
-    flippingTime:1050,
+    flippingTime:620,
     autoSize:true,mobileScrollSupport:false,
     startPage:Math.min(currentIndex,10),
     clickEventForward:true,
@@ -172,3 +173,26 @@ async function loadReader(){
 loadArtwork().then(loadConfig).then(checkArchiveAndUnlock);
 </script>
 </body></html>
+<style>
+/* Bookshelf home: lightweight CSS-built wooden shelves and book spines */
+#home.top{min-height:560px;height:auto;padding:24px 0 8px;background:radial-gradient(ellipse at 50% 0%,#50301b 0,#21130d 46%,#100b09 100%)!important}
+#home .hero{padding:26px 18px 34px}
+#home .sigil{display:none}
+.home-shelf{padding:12px 0 64px;background:linear-gradient(180deg,#160e0a,#24150d 45%,#100b09)}
+.home-shelf .heading{margin:14px auto 28px}
+#homeShelfGrid .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 14px;padding:26px 22px 36px;border:1px solid #8c5b2e;border-radius:8px;background:repeating-linear-gradient(180deg,transparent 0 190px,#74421f 191px 200px,#321b10 201px 211px,#120b08 212px 224px),linear-gradient(90deg,#170e09,#3a2113 50%,#170e09);box-shadow:inset 0 0 35px #0009,0 20px 45px #0008}
+#homeShelfGrid .tile{height:174px;min-height:174px;padding:0 9px 12px;border:0;border-radius:3px 6px 5px 2px;background:linear-gradient(90deg,#130b08,#6b3b20 8%,#32180f 18%,#754326 50%,#28140d 100%);box-shadow:inset 5px 0 7px #0009,inset -3px 0 5px #f4c47a22,3px 8px 8px #000a;transform:perspective(500px) rotateY(-3deg);text-align:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow:hidden}
+#homeShelfGrid .tile:before{inset:6px;border:1px solid #e2b96c77;border-radius:2px}
+#homeShelfGrid .tile:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0007,transparent 18%,#fff1 50%,#0005);pointer-events:none;z-index:0}
+#homeShelfGrid .tile h3{font-size:clamp(12px,1.25vw,17px);line-height:1.12;margin:0 0 5px;text-shadow:0 2px 4px #000;z-index:1}
+#homeShelfGrid .tile .num{font-size:9px;z-index:1}
+#homeShelfGrid .tile p{font-size:9px;z-index:1}
+#homeShelfGrid .tile .status{font-size:9px;z-index:2;top:10px;right:8px}
+#homeShelfGrid .tile.art-tile{background-size:cover;background-position:center}
+#homeShelfGrid .tile.art-tile:after{background:linear-gradient(180deg,#09060422,#090604c9)}
+#homeShelfGrid .tile:disabled{opacity:.84;filter:saturate(.72)}
+#homeShelfGrid .tile:not(:disabled):hover{transform:perspective(500px) rotateY(0) translateY(-7px);filter:brightness(1.12)}
+@media(max-width:900px){#homeShelfGrid .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){#home.top{min-height:440px;padding-top:12px}#homeShelfGrid .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;padding:18px 12px 30px;background-size:auto 211px}#homeShelfGrid .tile{height:145px;min-height:145px;padding:0 5px 9px}#homeShelfGrid .tile h3{font-size:12px}.home-shelf{padding-bottom:38px}}
+@media(prefers-reduced-motion:reduce){.primary,.tile{transition:none!important}}
+</style>
