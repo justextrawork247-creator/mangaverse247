@@ -138,6 +138,30 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 
 
 /* Cover image fit, smooth centred bookshelf slider, community features */
+/* Cover dimensions follow the uploaded cover-page image; fallback matches Creator Studio's 900x1300 cover canvas. */
+.book-shelf-item .feature-book{box-sizing:border-box!important;aspect-ratio:9/13!important;height:auto!important;flex:0 0 min(72%,260px)!important;width:min(72%,260px)!important;max-width:260px!important;min-width:0!important;padding:0!important;transform:scale(.76);transform-origin:center center;opacity:.62;filter:saturate(.78);transition:transform .58s cubic-bezier(.2,.75,.25,1),opacity .58s ease,filter .58s ease,box-shadow .58s ease!important}
+.book-shelf-item.current .feature-book{transform:scale(1.08);opacity:1;filter:none;z-index:3;box-shadow:0 18px 34px #000b,0 0 24px #d7a84c33}
+.book-shelf-item:not(.current) .feature-book{box-shadow:0 10px 22px #0008}
+.book-shelf-item .feature-book.coming-book{aspect-ratio:9/13!important;padding:0!important}
+.book-shelf-item .feature-book.coming-book .feature-book-art{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:13px;width:100%!important;height:100%!important;font:700 48px Georgia,serif!important}
+.book-shelf-item .feature-book.coming-book .feature-book-art:after{content:"FUTURE MANGA"!important;display:block!important;position:static!important;font:700 11px Arial,sans-serif!important;letter-spacing:.16em!important;color:#f2d18a!important;text-align:center!important}
+#bookTrack{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;width:100%!important;overflow:visible!important;padding:20px 0 26px!important;will-change:transform;transition:transform .58s cubic-bezier(.22,.75,.22,1)!important}
+#bookTrack .book-shelf-item{display:flex!important;flex:0 0 min(72%,260px)!important;width:min(72%,260px)!important;max-width:260px!important;min-width:0!important;align-items:center!important;justify-content:flex-start!important;overflow:visible!important;transition:opacity .58s ease!important}
+#bookTrack .book-shelf-item:not(.current){opacity:.82}
+#bookTrack .book-shelf-item.current{opacity:1!important}
+.book-carousel{overflow:hidden!important;align-items:center!important}
+.book-shelf-item .feature-book-caption{transition:transform .58s ease,font-size .58s ease;white-space:nowrap}
+.book-shelf-item.current .feature-book-caption{transform:scale(1.04)}
+.book-shelf-item .character-entry{transition:transform .58s ease}
+.book-shelf-item.current .character-entry{transform:scale(1.04)}
+@media(max-width:600px){
+ .book-carousel{gap:4px!important;padding:0 2px!important}
+ .carousel-track{width:calc(100vw - 76px)!important;max-width:calc(100vw - 76px)!important;min-width:0!important;padding:20px 0 24px!important}
+ #bookTrack .book-shelf-item{flex-basis:min(72%,230px)!important;width:min(72%,230px)!important;max-width:230px!important}
+ .book-shelf-item .feature-book{flex-basis:min(72%,230px)!important;width:min(72%,230px)!important;max-width:230px!important;aspect-ratio:9/13!important}
+ .book-shelf-item .feature-book.coming-book .feature-book-art{font-size:42px!important}
+}
+
 #bookTrack .book-shelf-item{display:flex!important;}
 #bookTrack{overflow:visible!important;will-change:transform;}
 #bookTrack .book-shelf-item{min-width:0;}
@@ -320,7 +344,7 @@ async function loadReader(){
  }
 }
 
-(()=>{const track=document.getElementById('bookTrack'),dots=[...document.querySelectorAll('.carousel-dots span')];if(!track)return;let idx=0;const items=[...track.children];track.style.width='100%';track.style.justifyContent='flex-start';track.style.transition='transform .58s cubic-bezier(.22,.75,.22,1)';items.forEach(b=>{b.style.display='flex';b.style.flex='0 0 100%';b.style.width='100%';b.style.alignItems='center';b.style.justifyContent='center'});const paint=()=>{dots.forEach((d,i)=>d.classList.toggle('active',i===idx));document.getElementById('bookPrev').disabled=idx===0;document.getElementById('bookNext').disabled=idx===items.length-1};const go=n=>{idx=Math.max(0,Math.min(items.length-1,n));items.forEach((b,i)=>b.classList.toggle('current',i===idx));track.style.transform='translate3d(-'+(idx*100)+'%,0,0)';paint()};document.getElementById('bookPrev').onclick=()=>go(idx-1);document.getElementById('bookNext').onclick=()=>go(idx+1);let sx=0;track.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});track.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>35)go(idx+(dx<0?1:-1))},{passive:true});go(0)})();
+(()=>{const track=document.getElementById('bookTrack'),dots=[...document.querySelectorAll('.carousel-dots span')],prev=document.getElementById('bookPrev'),next=document.getElementById('bookNext');if(!track)return;const items=[...track.children];let idx=0,resizeTimer=0;const centre=()=>{const item=items[idx];if(!item)return;const x=item.offsetLeft+item.offsetWidth/2-track.clientWidth/2;track.style.transform='translate3d('+(-x)+'px,0,0)'};const paint=()=>{dots.forEach((d,i)=>d.classList.toggle('active',i===idx));prev.disabled=idx===0;next.disabled=idx===items.length-1};const go=n=>{idx=Math.max(0,Math.min(items.length-1,n));items.forEach((b,i)=>{b.classList.toggle('current',i===idx);b.setAttribute('aria-current',i===idx?'true':'false')});centre();paint()};prev.onclick=()=>go(idx-1);next.onclick=()=>go(idx+1);let sx=0;track.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});track.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>35)go(idx+(dx<0?1:-1))},{passive:true});window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(centre,100)},{passive:true});go(0)})();
 
 // Lightweight on-device ratings and reviews. These are not yet shared between visitors.
 (()=>{const key='mangaverse247-local-reviews-v1',stars=[...document.querySelectorAll('#ratingStars button')],summary=document.getElementById('ratingSummary'),list=document.getElementById('reviewList'),status=document.getElementById('reviewStatus'),input=document.getElementById('reviewText');if(!stars.length)return;let selected=0;const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}};const paint=()=>{const rows=read(),avg=rows.length?rows.reduce((s,x)=>s+x.rating,0)/rows.length:0;summary.textContent=rows.length?avg.toFixed(1)+' / 5 stars · '+rows.length+' review'+(rows.length===1?'':'s'):'No ratings yet — be the first to rate.';stars.forEach((b,i)=>{b.textContent=i<selected?'★':'☆';b.setAttribute('aria-pressed',String(i+1===selected))});list.innerHTML=rows.slice(-5).reverse().map(x=>'<div class="review-item"><strong>'+('★'.repeat(x.rating))+'</strong><br>'+escapeText(x.text)+'</div>').join('')};const escapeText=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));stars.forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.star);paint()}));document.getElementById('submitReview').addEventListener('click',()=>{const text=input.value.trim();if(!selected){status.textContent='Please select a star rating first.';return}if(!text){status.textContent='Please write a short review first.';return}const rows=read();rows.push({rating:selected,text,createdAt:Date.now()});try{localStorage.setItem(key,JSON.stringify(rows));input.value='';selected=0;status.textContent='Thank you! Your review is saved on this device.';paint()}catch(e){status.textContent='Could not save this review in this browser.'}});paint()})();
