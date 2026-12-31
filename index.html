@@ -68,7 +68,7 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
-const parvas=['Adi Parva','Sabha Parva','Vana Parva','Virata Parva','Udyoga Parva','Bhishma Parva','Drona Parva','Karna Parva','Shalya Parva','Sauptika Parva','Stri Parva','Shanti Parva','Anushasana Parva','Ashvamedhika Parva','Ashramavasika Parva','Mausala Parva','Mahaprasthanika Parva','Svargarohana Parva'];
+let siteConfig={releaseVolume1:true,releaseSubvolume11:true};\nconst parvas=['Adi Parva','Sabha Parva','Vana Parva','Virata Parva','Udyoga Parva','Bhishma Parva','Drona Parva','Karna Parva','Shalya Parva','Sauptika Parva','Stri Parva','Shanti Parva','Anushasana Parva','Ashvamedhika Parva','Ashramavasika Parva','Mausala Parva','Mahaprasthanika Parva','Svargarohana Parva'];
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 const vg=document.getElementById('volumeGrid'),volumeButtons=[];
 parvas.forEach((name,i)=>{const b=document.createElement('button');b.className='tile locked';b.disabled=true;b.innerHTML='<span class="num">Volume '+(i+1)+'</span><span class="status">🔒 Locked</span><h3>'+name+'</h3><p>Coming when released</p>';if(i===0)b.onclick=()=>showView('subvolumes');vg.appendChild(b);volumeButtons.push(b)});
@@ -82,7 +82,7 @@ async function checkArchiveAndUnlock(){
   const s=subButtons[0];s.disabled=false;s.classList.remove('locked');s.querySelector('.status').textContent='Available';s.querySelector('p').textContent='Read the first 10 released pages';
  }catch(e){console.log('Manga archive not published yet; all volumes remain locked.')}
 }
-checkArchiveAndUnlock();
+applyAdminConfig().then(checkArchiveAndUnlock);
 
 async function loadArtwork(){
  try{
