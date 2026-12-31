@@ -33,8 +33,19 @@
 <script>
 const parvas=['Adi Parva','Sabha Parva','Vana Parva','Virata Parva','Udyoga Parva','Bhishma Parva','Drona Parva','Karna Parva','Shalya Parva','Sauptika Parva','Stri Parva','Shanti Parva','Anushasana Parva','Ashvamedhika Parva','Ashramavasika Parva','Mausala Parva','Mahaprasthanika Parva','Svargarohana Parva'];
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-const vg=document.getElementById('volumeGrid');parvas.forEach((name,i)=>{const b=document.createElement('button');b.className='tile'+(i?' locked':'');b.disabled=i!==0;b.innerHTML='<span class="num">Volume '+(i+1)+'</span><span class="status">'+(i?'🔒 Locked':'Available')+'</span><h3>'+name+'</h3><p>'+(i?'Coming when released':'Open the first Parva')+'</p>';if(i===0)b.onclick=()=>showView('subvolumes');vg.appendChild(b)});
-const sg=document.getElementById('subGrid');for(let i=1;i<=12;i++){const b=document.createElement('button');b.className='tile subtile'+(i===1?'':' locked');b.disabled=i!==1;b.innerHTML='<span class="num">Adi Parva</span><span class="status">'+(i===1?'Available':'🔒 Locked')+'</span><h3>Subvolume 1.'+i+'</h3><p>'+(i===1?'Read the first 10 released pages':'Coming when released')+'</p>';if(i===1)b.onclick=()=>{showView('reader');if(!window.readerStarted)loadReader()};sg.appendChild(b)}
+const vg=document.getElementById('volumeGrid'),volumeButtons=[];
+parvas.forEach((name,i)=>{const b=document.createElement('button');b.className='tile locked';b.disabled=true;b.innerHTML='<span class="num">Volume '+(i+1)+'</span><span class="status">🔒 Locked</span><h3>'+name+'</h3><p>Coming when released</p>';if(i===0)b.onclick=()=>showView('subvolumes');vg.appendChild(b);volumeButtons.push(b)});
+const sg=document.getElementById('subGrid'),subButtons=[];
+for(let i=1;i<=12;i++){const b=document.createElement('button');b.className='tile subtile locked';b.disabled=true;b.innerHTML='<span class="num">Adi Parva</span><span class="status">🔒 Locked</span><h3>Subvolume 1.'+i+'</h3><p>Coming when released</p>';if(i===1)b.onclick=()=>{showView('reader');if(!window.readerStarted)loadReader()};sg.appendChild(b);subButtons.push(b)}
+async function checkArchiveAndUnlock(){
+ try{
+  const r=await fetch('subvolume-1-1-pages.zip',{method:'HEAD',cache:'no-store'});
+  if(!r.ok)return;
+  const v=volumeButtons[0];v.disabled=false;v.classList.remove('locked');v.querySelector('.status').textContent='Available';v.querySelector('p').textContent='Open the first Parva';
+  const s=subButtons[0];s.disabled=false;s.classList.remove('locked');s.querySelector('.status').textContent='Available';s.querySelector('p').textContent='Read the first 10 released pages';
+ }catch(e){console.log('Manga archive not published yet; all volumes remain locked.')}
+}
+checkArchiveAndUnlock();
 let pageFlip=null,readerStarted=false;
 async function loadReader(){
  if(readerStarted)return;readerStarted=true;
