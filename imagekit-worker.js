@@ -54,6 +54,47 @@ export default {
     if (request.method === "GET" && url.pathname === "/health") {
       return Response.json({ ok: true, service: "Mangaverse 247 image upload" }, { headers });
     }
+    if (request.method === "POST" && url.pathname === "/publish-site") {
+      if (origin !== ALLOWED_ORIGIN) return Response.json({ error:"Origin not allowed" }, { status:403, headers });
+      try {
+        const body = await request.json();
+        if (!env.MANGAVERSE_UPLOAD_PASSWORD || body.uploadPassword !== env.MANGAVERSE_UPLOAD_PASSWORD) return Response.json({ error:"Upload password is incorrect." }, { status:401, headers });
+        if (!body.config || typeof body.config !== "object" || !Array.isArray(body.assets)) return Response.json({ error:"Website data is invalid." }, { status:400, headers });
+        if (body.assets.length > 100) return Response.json({ error:"Too many image files in one publish." }, { status:413, headers });
+        const token = env.GITHUB_TOKEN;
+        if (!token) throw new Error("GitHub publishing is not configured in the secure service.");
+        const api = "https://api.github.com/repos/justextrawork247-creator/mangaverse247";
+        const ghHeaders = { "Accept":"application/vnd.github+json", "Authorization":"Bearer "+token, "X-GitHub-Api-Version":"2022-11-28", "Content-Type":"application/json", "User-Agent":"Mangaverse247-Cloudflare-Worker" };
+        const refRes = await fetch(api+"/git/ref/heads/main", { headers:ghHeaders });
+        if (!refRes.ok) throw new Error("GitHub branch read failed ("+refRes.status+").");
+        const headSha = (await refRes.json()).object.sha;
+        const commitRes = await fetch(api+"/git/commits/"+headSha, { headers:ghHeaders });
+        if (!commitRes.ok) throw new Error("GitHub commit read failed ("+commitRes.status+").");
+        const baseTree = (await commitRes.json()).tree.sha;
+        const treeItems = [];
+        const configJson = JSON.stringify(body.config);
+        const configBlobRes = await fetch(api+"/git/blobs", { method:"POST", headers:ghHeaders, body:JSON.stringify({content:configJson,encoding:"utf-8"}) });
+        if (!configBlobRes.ok) throw new Error("Could not prepare website settings ("+configBlobRes.status+").");
+        treeItems.push({path:"site-config.json",mode:"100644",type:"blob",sha:(await configBlobRes.json()).sha});
+        for (const asset of body.assets) {
+          if (!asset || typeof asset.path !== "string" || !/^site-assets\/admin\/[a-zA-Z0-9._-]+$/.test(asset.path) || typeof asset.content !== "string" || !/^[A-Za-z0-9+/=]+$/.test(asset.content)) throw new Error("An image asset is invalid.");
+          const blobRes = await fetch(api+"/git/blobs", { method:"POST", headers:ghHeaders, body:JSON.stringify({content:asset.content,encoding:"base64"}) });
+          if (!blobRes.ok) throw new Error("Could not upload an image asset ("+blobRes.status+").");
+          treeItems.push({path:asset.path,mode:"100644",type:"blob",sha:(await blobRes.json()).sha});
+        }
+        const treeRes = await fetch(api+"/git/trees", { method:"POST", headers:ghHeaders, body:JSON.stringify({base_tree:baseTree,tree:treeItems}) });
+        if (!treeRes.ok) throw new Error("Could not prepare publish commit ("+treeRes.status+").");
+        const treeSha = (await treeRes.json()).sha;
+        const newCommitRes = await fetch(api+"/git/commits", { method:"POST", headers:ghHeaders, body:JSON.stringify({message:"Publish Mangaverse 247 website settings",tree:treeSha,parents:[headSha]}) });
+        if (!newCommitRes.ok) throw new Error("Could not create publish commit ("+newCommitRes.status+").");
+        const newCommitSha = (await newCommitRes.json()).sha;
+        const updateRefRes = await fetch(api+"/git/refs/heads/main", { method:"PATCH", headers:ghHeaders, body:JSON.stringify({sha:newCommitSha}) });
+        if (!updateRefRes.ok) throw new Error("Could not publish website ("+updateRefRes.status+").");
+        return Response.json({ok:true,assets:body.assets.length}, {headers});
+      } catch (error) {
+        return Response.json({error:error.message || "Website publish failed."}, {status:500,headers});
+      }
+    }
     if (request.method === "POST" && (url.pathname === "/read-manifests" || url.pathname === "/save-manifests")) {
       if (origin !== ALLOWED_ORIGIN) return Response.json({ error:"Origin not allowed" }, { status:403, headers });
       try {
