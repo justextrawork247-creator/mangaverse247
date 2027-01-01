@@ -383,7 +383,7 @@ async function loadReader(){
   },{passive:true});
  }catch(err){
   readerStarted=false;
-  mount.innerHTML='<div class="book-loading"><strong>Pages not connected yet</strong><span>'+err.message+'<br><br>Upload mangaverse247-subvolume-1-1-pages.zip to the repository root.</span></div>';
+  mount.innerHTML='<div class="book-loading"><strong>Pages not connected yet</strong><span>'+err.message+'<br><br>Upload page photos from the Admin Studio for this exact subvolume.</span></div>';
   counter.textContent='Waiting for page archive';
  }
 }
