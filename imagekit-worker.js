@@ -42,7 +42,7 @@ async function githubJson(env, path, value) {
   return true;
 }
 function validManifestPath(p) {
-  return typeof p === "string" && /^manga-pages\\/mahabharat\\/volume-\\d+\\/subvolume-\\d+-\\d+\\/pages\\.json$/.test(p);
+  return typeof p === "string" && /^manga-pages\/mahabharat\/volume-[0-9]+\/subvolume-[0-9]+-[0-9]+\/pages[.]json$/.test(p);
 }
 \nexport default {
   async fetch(request, env) {
