@@ -29,7 +29,7 @@ async function githubJson(env, path, value) {
   if (!token) throw new Error("GitHub token is not configured in Cloudflare Worker secret GITHUB_TOKEN.");
   const base = "https://api.github.com/repos/justextrawork247-creator/mangaverse247/contents/";
   const url = base + path.split("/").map(encodeURIComponent).join("/") + "?ref=main";
-  const headers = { "Accept":"application/vnd.github+json", "Authorization":"Bearer "+token, "X-GitHub-Api-Version":"2022-11-28", "Content-Type":"application/json" };
+  const headers = { "Accept":"application/vnd.github+json", "Authorization":"Bearer "+token, "X-GitHub-Api-Version":"2022-11-28", "Content-Type":"application/json", "User-Agent":"Mangaverse247-Cloudflare-Worker" };
   const get = await fetch(url, { headers });
   let sha = null, current = {};
   if (get.status === 200) { const item = await get.json(); sha = item.sha; current = JSON.parse(decodeURIComponent(escape(atob((item.content||"").replaceAll(" ","").replaceAll("\n","").replaceAll("\r",""))))); }
