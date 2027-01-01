@@ -1,0 +1,19 @@
+{
+  "name": "Mangaverse 247 — Mahabharata Manga",
+  "short_name": "Mangaverse 247",
+  "description": "Experience the Mahabharata as manga.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#100b09",
+  "theme_color": "#120d0b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
