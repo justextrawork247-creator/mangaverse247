@@ -61,7 +61,7 @@ export default {
       }
       const token = crypto.randomUUID();
       const expire = Math.floor(Date.now() / 1000) + 30 * 60;
-      const signature = await signToken(env.IMAGEKIT_PRIVATE_KEY, token);
+      const signature = await signToken(env.IMAGEKIT_PRIVATE_KEY, token + String(expire));
       const upload = new FormData();
       upload.append("file", file, fileName);
       upload.append("fileName", fileName);
