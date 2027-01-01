@@ -1,7 +1,7 @@
 {
-  "name": "Mangaverse 247 — Mahabharata Manga",
-  "short_name": "Mangaverse 247",
-  "description": "Experience the Mahabharata as manga.",
+  "name": "Manga Verse 247",
+  "short_name": "Manga Verse 247",
+  "description": "Manga Verse 247 — Mahabharata manga experience.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
