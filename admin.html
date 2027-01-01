@@ -280,9 +280,7 @@ $('publishNow').onclick=async()=>{
  try{
   $('status').textContent='Preparing image files…';
   const payload=values();
-  const roleRefs=[];const collect=(role,value)=>{if(typeof value==='string'&&value.trim())roleRefs.push({role,ref:value.trim()})};collect('logo',payload.assetRoles.brand.logo);collect('hero background',payload.assetRoles.home.heroBackground);collect('homepage banner',payload.assetRoles.home.bannerBackground);collect('home button',payload.assetRoles.home.buttonBackground);Object.entries(payload.assetRoles.volumeCovers).forEach(([k,v])=>collect('volume cover '+k,v));Object.entries(payload.assetRoles.subvolumeCovers).forEach(([k,v])=>collect('subvolume cover '+k,v));payload.assetRoles.characterPortraits.forEach((v,i)=>collect('character portrait '+(i+1),v));
-  const owners=new Map();for(const item of roleRefs){if(owners.has(item.ref)){const previous=owners.get(item.ref);if(previous!==item.role)throw new Error('Image reference conflict: '+previous+' and '+item.role+' use the same image. Upload/select separate images for each role before publishing.');}else owners.set(item.ref,item.role);}
-  let assetNo=0;const uploadedAssets=new Map(),assets=[];
+  const characterRefs=new Set(payload.assetRoles.characterPortraits.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()));const coverRefs=[...Object.values(payload.assetRoles.volumeCovers),...Object.values(payload.assetRoles.subvolumeCovers)].filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim());const duplicate=coverRefs.find(x=>characterRefs.has(x));if(duplicate)throw new Error('Image reference conflict: a character portrait is also assigned as a volume/subvolume cover. Keep Character Introduction and book covers as separate uploads.');let assetNo=0;const uploadedAssets=new Map(),assets=[];
   async function externalize(value){
    if(typeof value==='string'){
     const re=/data:(image\/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=]+)/g;let match,last=0,out='',found=false;
