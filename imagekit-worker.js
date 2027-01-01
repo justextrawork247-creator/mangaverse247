@@ -72,6 +72,44 @@ export default {
         return Response.json({ error:error.message || "Manifest operation failed." }, { status:500, headers });
       }
     }
+    if (request.method === "POST" && url.pathname === "/delete-page") {
+      if (origin !== ALLOWED_ORIGIN) return Response.json({ error:"Origin not allowed" }, { status:403, headers });
+      try {
+        const body = await request.json();
+        if (!env.MANGAVERSE_UPLOAD_PASSWORD || body.uploadPassword !== env.MANGAVERSE_UPLOAD_PASSWORD) return Response.json({ error:"Upload password is incorrect." }, { status:401, headers });
+        if (!validManifestPath(body.manifestPath) || body.indexPath !== "manga-index.json" || !Number.isInteger(body.pageNo) || body.pageNo < 1) return Response.json({ error:"Invalid page deletion request." }, { status:400, headers });
+        const manifest = await githubJson(env, body.manifestPath);
+        if (!Array.isArray(manifest.pages)) manifest.pages = [];
+        const position = manifest.pages.findIndex(p => Number(p.page) === body.pageNo);
+        if (position < 0) return Response.json({ error:"That page is not in the saved list. Refresh the page list." }, { status:404, headers });
+        const target = manifest.pages[position];
+        if (target.fileId) {
+          if (!env.IMAGEKIT_PRIVATE_KEY) return Response.json({ error:"ImageKit private key is not configured. Page was not deleted." }, { status:500, headers });
+          const auth = "Basic " + btoa(env.IMAGEKIT_PRIVATE_KEY + ":");
+          const removed = await fetch("https://api.imagekit.io/v1/files/" + encodeURIComponent(target.fileId), {
+            method:"DELETE",
+            headers:{ "Authorization":auth, "User-Agent":"Mangaverse247-Cloudflare-Worker" }
+          });
+          if (!removed.ok && removed.status !== 404) {
+            const detail = await removed.text();
+            throw new Error("ImageKit delete failed ("+removed.status+"): "+detail.slice(0,500));
+          }
+        }
+        manifest.pages.splice(position, 1);
+        manifest.pages.forEach((p,i) => { p.page = i + 1; });
+        const index = await githubJson(env, body.indexPath);
+        const parts = body.manifestPath.match(/volume-([0-9]+)\/subvolume-([0-9]+)-([0-9]+)\/pages[.]json$/);
+        const book = "Mahabharat", vol = parts[1], sub = parts[3];
+        index[book] = index[book] || {};
+        index[book][vol] = index[book][vol] || {};
+        index[book][vol][sub] = manifest.pages.length;
+        await githubJson(env, body.manifestPath, manifest);
+        await githubJson(env, body.indexPath, index);
+        return Response.json({ ok:true, remaining:manifest.pages.length }, { headers });
+      } catch (error) {
+        return Response.json({ error:error.message || "Page deletion failed." }, { status:500, headers });
+      }
+    }
     if (request.method !== "POST" || url.pathname !== "/upload") {
       return Response.json({ error: "Not found" }, { status: 404, headers });
     }
