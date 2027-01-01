@@ -340,9 +340,11 @@ if($('pagesZip'))$('pagesZip').onchange=()=>{pendingPagesZip=$('pagesZip').files
 $('download').onclick=()=>{const data=JSON.stringify(values());const blob=new Blob([data],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='site-config.json';a.click();URL.revokeObjectURL(url);$('status').textContent='Settings file downloaded. Upload site-config.json to your GitHub repository root and commit it to publish.'};
 $('reset').onclick=()=>{if(!confirm('Reset all editor fields and selected images?'))return;location.reload()};
 $('publishNow').onclick=async()=>{
+ let saveStage='checking access';
  const password=savedMangaPassword();if(!password){$('status').textContent='First connect access once in Pages & Layout → SET UP ACCESS ONCE.';return}
  const btn=$('publishNow');btn.disabled=true;btn.textContent='SAVING…';
  try{
+  saveStage='collecting editor fields';
   $('status').textContent='Preparing image files…';
   const payload=values();
   const characterRefs=new Set((payload.assetRoles.characterPortraits||[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()));const catalogRefs=[];(payload.bookCatalog||[]).forEach(book=>{if(book.image)catalogRefs.push(book.image);(book.volumes||[]).forEach(vol=>{if(vol.image)catalogRefs.push(vol.image);(vol.subvolumes||[]).forEach(sub=>{if(sub.image)catalogRefs.push(sub.image)})})});const coverRefs=[...Object.values(payload.assetRoles.volumeCovers||{}),...Object.values(payload.assetRoles.subvolumeCovers||{})].filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim());const homeRefs=Object.values(payload.assetRoles.home||{}).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim());const allBannerRefs=[...homeRefs,...coverRefs,...catalogRefs];const duplicate=allBannerRefs.find(x=>characterRefs.has(x))||allBannerRefs.find((x,i)=>allBannerRefs.indexOf(x)!==i);if(duplicate)throw new Error('Image reference conflict: homepage banners, book banners, volume banners, subvolume banners and character portraits must use separate image files. Upload a separate image for each role.');let assetNo=0;const uploadedAssets=new Map(),assets=[];
@@ -356,13 +358,16 @@ $('publishNow').onclick=async()=>{
    if(value&&typeof value==='object'){const o={};for(const [k,v] of Object.entries(value))o[k]=await externalize(v);return o}
    return value;
   }
+  saveStage='preparing image references';
   const compact=await externalize(payload);
+  saveStage='sending settings to publish service';
   $('status').textContent='Publishing website and '+assets.length+' image file(s)…';
   const response=await fetch(MANGA_WORKER_URL+'/publish-site',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uploadPassword:password,config:compact,assets})});
+  saveStage='reading publish service response';
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||'Publishing failed ('+response.status+').');
   $('status').textContent='✓ Website saved and published successfully. Refresh the live website in 1–2 minutes.';
- }catch(err){$('status').textContent='Save failed: '+(err&&err.message?err.message:String(err))}
+ }catch(err){$('status').textContent='Save failed during '+saveStage+': '+(err&&err.message?err.message:String(err))+(err&&err.stack?' · '+String(err.stack).split('\\n').slice(0,3).join(' | '):'')}
  finally{btn.disabled=false;btn.textContent='SAVE & PUBLISH WEBSITE'}
 };
 $('logoPosition').addEventListener('change',updatePreview);$('heroAlignment').addEventListener('change',updatePreview);
