@@ -252,7 +252,8 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
     <div class="reader-controls"><button id="prevPage" disabled>‹ Previous</button><span id="pageCount" class="smallnote">Loading pages…</span><button id="nextPage" disabled>Next ›</button></div>
     <div class="smallnote reader-tip">You can turn pages for a book-like experience — use Next / Previous, swipe on mobile, or tap either page edge.</div>
   </div></div></div></section>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js">
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
  // Installable app support. Only the small app shell is cached; manga images and archives are not.
  (() => {
   const btn=document.getElementById('installAppBtn'),help=document.getElementById('installHelp');
@@ -260,14 +261,16 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
   let installPrompt=null;
   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
   const isStandalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  if(isStandalone){help.textContent='Mangaverse 247 is installed on this device.';return}
-  if(isIOS){btn.hidden=false;btn.textContent='ADD TO HOME SCREEN';btn.addEventListener('click',()=>{help.textContent='Tap the Share button in Safari, then choose “Add to Home Screen”.'});return}
+  if(isStandalone){btn.hidden=true;help.textContent='Mangaverse 247 is installed on this device.';return}
+  btn.hidden=false;
+  if(isIOS){btn.textContent='ADD TO HOME SCREEN';btn.addEventListener('click',()=>{help.textContent='In Safari, tap Share, then “Add to Home Screen”.'});return}
+  btn.textContent='↓ INSTALL APP';
   window.addEventListener('beforeinstallprompt',event=>{
    event.preventDefault();installPrompt=event;btn.hidden=false;btn.textContent='↓ INSTALL APP';
   });
   window.addEventListener('appinstalled',()=>{installPrompt=null;btn.hidden=true;help.textContent='Mangaverse 247 installed successfully.'});
   btn.addEventListener('click',async()=>{
-   if(!installPrompt){help.textContent='If your browser supports installation, open its menu and choose “Install app” or “Add to Home Screen”.';return}
+   if(!installPrompt){help.textContent='Chrome par upar ⋮ menu kholen, phir “Install app” ya “Add to Home screen” chunein. Agar option na mile, browser update karke site ko HTTPS par dobara kholen.';return}
    installPrompt.prompt();const choice=await installPrompt.userChoice;installPrompt=null;
    if(choice?.outcome==='accepted'){btn.hidden=true;help.textContent='App installation started.'}
    else{help.textContent='Installation cancelled. You can install it anytime from your browser menu.'}
