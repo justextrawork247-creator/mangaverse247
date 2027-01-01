@@ -90,27 +90,50 @@ async function loadSavedMangaPages(){
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||'Could not load pages.');
   const pages=Array.isArray(data.manifest?.pages)?data.manifest.pages:[];
+  const index=data.index||{};
   root.innerHTML='';
   if(!pages.length){root.innerHTML='<p class="small">No uploaded pages found in this subvolume.</p>';return}
-  pages.forEach((page,i)=>{
-   const card=document.createElement('div');card.className='item';
-   const heading=document.createElement('strong');heading.textContent='PAGE '+(page.page||i+1);
-   const image=document.createElement('img');image.className='thumb';image.src=page.path||'';image.alt='Page '+(page.page||i+1);image.style.height='150px';
-   const del=document.createElement('button');del.type='button';del.className='btn alt';del.textContent='DELETE PAGE';
-   del.style.cssText='margin-top:9px;border-color:#b85c50;color:#ffd0c8;width:100%';
-   del.onclick=async()=>{
-    if(!confirm('Permanently delete Page '+(page.page||i+1)+' from ImageKit and the website? This cannot be undone.'))return;
-    del.disabled=true;del.textContent='DELETING…';
-    try{
-     const result=await fetch(c.workerUrl+'/delete-page',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uploadPassword:c.uploadPassword,manifestPath:c.manifestPath,indexPath:c.indexPath,pageNo:Number(page.page||i+1)})});
-     const answer=await result.json().catch(()=>({}));
-     if(!result.ok)throw new Error(answer.error||'Delete failed.');
-     await loadSavedMangaPages();
-     $('mangaPageStatus').textContent='✓ Page deleted. '+answer.remaining+' page(s) remain in this subvolume.';
-    }catch(e){del.disabled=false;del.textContent='DELETE PAGE';$('mangaPageStatus').textContent='Delete failed: '+e.message}
-   };
-   card.append(heading,image,del);root.append(card);
-  });
+  const saveOrder=async()=>{
+   pages.forEach((p,i)=>p.page=i+1);
+   const nextIndex=JSON.parse(JSON.stringify(index));
+   nextIndex[c.book]=nextIndex[c.book]||{};nextIndex[c.book][c.vol]=nextIndex[c.book][c.vol]||{};nextIndex[c.book][c.vol][c.sub]=pages.length;
+   const save=await fetch(c.workerUrl+'/save-manifests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uploadPassword:c.uploadPassword,manifestPath:c.manifestPath,manifest:{book:c.book,volume:Number(c.vol),subvolume:Number(c.sub),pages},indexPath:c.indexPath,index:nextIndex})});
+   const answer=await save.json().catch(()=>({}));
+   if(!save.ok)throw new Error(answer.error||'Could not save the new page order.');
+  };
+  const render=()=>{
+   root.innerHTML='';
+   pages.forEach((page,i)=>{
+    const card=document.createElement('div');card.className='item';
+    const heading=document.createElement('strong');heading.textContent='PAGE '+(i+1);
+    const image=document.createElement('img');image.className='thumb';image.src=page.path||'';image.alt='Page '+(i+1);image.style.height='150px';
+    const controls=document.createElement('div');controls.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-top:9px';
+    const earlier=document.createElement('button');earlier.type='button';earlier.className='btn alt';earlier.textContent='↑ MOVE EARLIER';earlier.disabled=i===0;
+    const later=document.createElement('button');later.type='button';later.className='btn alt';later.textContent='↓ MOVE LATER';later.disabled=i===pages.length-1;
+    const del=document.createElement('button');del.type='button';del.className='btn alt';del.textContent='DELETE PAGE';del.style.cssText='border-color:#b85c50;color:#ffd0c8';
+    earlier.onclick=()=>move(i,-1);later.onclick=()=>move(i,1);
+    del.onclick=async()=>{
+     if(!confirm('Permanently delete Page '+(i+1)+' from ImageKit and the website? This cannot be undone.'))return;
+     del.disabled=true;del.textContent='DELETING…';
+     try{
+      const result=await fetch(c.workerUrl+'/delete-page',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uploadPassword:c.uploadPassword,manifestPath:c.manifestPath,indexPath:c.indexPath,pageNo:Number(page.page||i+1)})});
+      const answer=await result.json().catch(()=>({}));
+      if(!result.ok)throw new Error(answer.error||'Delete failed.');
+      await loadSavedMangaPages();
+      $('mangaPageStatus').textContent='✓ Page deleted. '+answer.remaining+' page(s) remain in this subvolume.';
+     }catch(e){del.disabled=false;del.textContent='DELETE PAGE';$('mangaPageStatus').textContent='Delete failed: '+e.message}
+    };
+    controls.append(earlier,later,del);card.append(heading,image,controls);root.append(card);
+   });
+  };
+  const move=async(i,delta)=>{
+   const j=i+delta;if(j<0||j>=pages.length)return;
+   [pages[i],pages[j]]=[pages[j],pages[i]];
+   root.innerHTML='<p class="small">Saving new page order…</p>';
+   try{await saveOrder();render();$('mangaPageStatus').textContent='✓ Page order saved. Page numbers updated.'}
+   catch(e){[pages[i],pages[j]]=[pages[j],pages[i]];render();$('mangaPageStatus').textContent='Could not save page order: '+e.message}
+  };
+  render();
  }catch(e){root.innerHTML='';const msg=document.createElement('p');msg.className='small';msg.textContent='Could not load pages: '+e.message;root.append(msg)}
 }
 $('loadMangaPages').onclick=loadSavedMangaPages;
