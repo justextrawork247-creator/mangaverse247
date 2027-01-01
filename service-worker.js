@@ -1,4 +1,4 @@
-const CACHE_NAME='mangaverse247-shell-v5';
+const CACHE_NAME='mangaverse247-shell-v6';
 const BASE=new URL('./',self.registration.scope);
 const SHELL=['./','./index.html','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png'].map(p=>new URL(p,BASE).toString());
 self.addEventListener('install',event=>{
