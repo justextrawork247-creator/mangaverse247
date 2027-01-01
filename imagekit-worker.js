@@ -33,12 +33,12 @@ async function githubJson(env, path, value) {
   const get = await fetch(url, { headers });
   let sha = null, current = {};
   if (get.status === 200) { const item = await get.json(); sha = item.sha; current = JSON.parse(decodeURIComponent(escape(atob((item.content||"").replaceAll(" ","").replaceAll("\n","").replaceAll("\r",""))))); }
-  else if (get.status !== 404) throw new Error("GitHub read failed ("+get.status+").");
+  else if (get.status !== 404) { const detail = await get.text(); throw new Error("GitHub read failed ("+get.status+"): "+detail.slice(0,700)); }
   if (value === undefined) return current;
   const body = { message:"Update Mangaverse manga page manifest", content:btoa(unescape(encodeURIComponent(JSON.stringify(value)))), branch:"main" };
   if (sha) body.sha = sha;
   const put = await fetch(base + path.split("/").map(encodeURIComponent).join("/"), { method:"PUT", headers, body:JSON.stringify(body) });
-  if (!put.ok) { const err = await put.json().catch(()=>({})); throw new Error("GitHub save failed ("+put.status+"): "+(err.message||"")); }
+  if (!put.ok) { const detail = await put.text(); throw new Error("GitHub save failed ("+put.status+"): "+detail.slice(0,700)); }
   return true;
 }
 function validManifestPath(p) {
