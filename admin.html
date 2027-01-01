@@ -136,7 +136,7 @@ $('publishNow').onclick=async()=>{
  const apiRoot='https://api.github.com/repos/justextrawork247-creator/mangaverse247/contents/';
  try{
   $('status').textContent='Preparing image files…';
-  const payload=values();let assetNo=0;
+  const payload=values();let assetNo=0;const uploadedAssets=new Map();
   async function putFile(path,content,message){
    const url=apiRoot+path;let sha=null;
    const get=await fetch(url+'?ref=main&v='+Date.now(),{headers,cache:'no-store'});
@@ -147,8 +147,8 @@ $('publishNow').onclick=async()=>{
   }
   async function externalize(value){
    if(typeof value==='string'){
-    const re=/data:(image\/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=]+)/g;let match,last=0,out='',found=false;
-    while((match=re.exec(value))!==null){found=true;out+=value.slice(last,match.index);assetNo++;const ext=match[1].split('/')[1].replace('jpeg','jpg').replace(/[^a-z0-9]/gi,'')||'bin';const path='site-assets/admin/asset-'+String(assetNo).padStart(4,'0')+'.'+ext;const b64=match[2];if(b64.length>1350000)throw new Error('One image is too large for GitHub upload. Please reduce that image and retry.');$('status').textContent='Saving image '+assetNo+' to GitHub…';await putFile(path,b64,'Save Mangaverse 247 image asset');out+='/'+path;last=re.lastIndex}
+    const re=/data:(image\\/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=]+)/g;let match,last=0,out='',found=false;
+    while((match=re.exec(value))!==null){found=true;out+=value.slice(last,match.index);const dataUri=match[0];let path=uploadedAssets.get(dataUri);if(!path){assetNo++;const ext=match[1].split('/')[1].replace('jpeg','jpg').replace(/[^a-z0-9]/gi,'')||'bin';path='site-assets/admin/asset-'+String(assetNo).padStart(4,'0')+'.'+ext;const b64=match[2];if(b64.length>1350000)throw new Error('One image is too large for GitHub upload. Please reduce that image and retry.');$('status').textContent='Saving unique image '+assetNo+' to GitHub…';await putFile(path,b64,'Save Mangaverse 247 image asset');uploadedAssets.set(dataUri,path)}out+='/'+path;last=re.lastIndex}
     return found?out+value.slice(last):value;
    }
    if(Array.isArray(value)){const a=[];for(const x of value)a.push(await externalize(x));return a}
@@ -156,7 +156,7 @@ $('publishNow').onclick=async()=>{
    return value;
   }
   const compact=await externalize(payload);const json=JSON.stringify(compact);const bytes=new TextEncoder().encode(json);
-  if(bytes.length>950000)throw new Error('Settings are still over GitHub’s 1 MB file limit after moving images. Remove unused large images and retry.');
+  if(bytes.length>20*1024*1024)throw new Error('Website settings are over 20 MB. Reduce or remove some large images before publishing.');
   $('status').textContent='Saving website settings ('+(bytes.length/1024).toFixed(0)+' KB)…';
   let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+0x8000,bytes.length)));
   // Use Git Database API for the settings JSON. Contents API has a small-file
