@@ -23,7 +23,28 @@ async function signToken(secret, token) {
   return [...new Uint8Array(signature)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-export default {
+
+async function githubJson(env, path, value) {
+  const token = env.GITHUB_TOKEN;
+  if (!token) throw new Error("GitHub token is not configured in Cloudflare Worker secret GITHUB_TOKEN.");
+  const base = "https://api.github.com/repos/justextrawork247-creator/mangaverse247/contents/";
+  const url = base + path.split("/").map(encodeURIComponent).join("/") + "?ref=main";
+  const headers = { "Accept":"application/vnd.github+json", "Authorization":"Bearer "+token, "X-GitHub-Api-Version":"2022-11-28", "Content-Type":"application/json" };
+  const get = await fetch(url, { headers });
+  let sha = null, current = {};
+  if (get.status === 200) { const item = await get.json(); sha = item.sha; current = JSON.parse(decodeURIComponent(escape(atob((item.content||"").replace(/\\s/g,""))))); }
+  else if (get.status !== 404) throw new Error("GitHub read failed ("+get.status+").");
+  if (value === undefined) return current;
+  const body = { message:"Update Mangaverse manga page manifest", content:btoa(unescape(encodeURIComponent(JSON.stringify(value)))), branch:"main" };
+  if (sha) body.sha = sha;
+  const put = await fetch(base + path.split("/").map(encodeURIComponent).join("/"), { method:"PUT", headers, body:JSON.stringify(body) });
+  if (!put.ok) { const err = await put.json().catch(()=>({})); throw new Error("GitHub save failed ("+put.status+"): "+(err.message||"")); }
+  return true;
+}
+function validManifestPath(p) {
+  return typeof p === "string" && /^manga-pages\\/mahabharat\\/volume-\\d+\\/subvolume-\\d+-\\d+\\/pages\\.json$/.test(p);
+}
+\nexport default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     const headers = cors(origin);
@@ -31,6 +52,24 @@ export default {
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
       return Response.json({ ok: true, service: "Mangaverse 247 image upload" }, { headers });
+    }
+    if (request.method === "POST" && (url.pathname === "/read-manifests" || url.pathname === "/save-manifests")) {
+      if (origin !== ALLOWED_ORIGIN) return Response.json({ error:"Origin not allowed" }, { status:403, headers });
+      try {
+        const body = await request.json();
+        if (!env.MANGAVERSE_UPLOAD_PASSWORD || body.uploadPassword !== env.MANGAVERSE_UPLOAD_PASSWORD) return Response.json({ error:"Upload password is incorrect." }, { status:401, headers });
+        if (!validManifestPath(body.manifestPath) || body.indexPath !== "manga-index.json") return Response.json({ error:"Invalid manga manifest path." }, { status:400, headers });
+        if (url.pathname === "/read-manifests") {
+          const [manifest,index] = await Promise.all([githubJson(env,body.manifestPath),githubJson(env,body.indexPath)]);
+          return Response.json({ manifest, index }, { headers });
+        }
+        if (!body.manifest || !Array.isArray(body.manifest.pages) || !body.index || typeof body.index !== "object") return Response.json({ error:"Manifest data is invalid." }, { status:400, headers });
+        await githubJson(env,body.manifestPath,body.manifest);
+        await githubJson(env,body.indexPath,body.index);
+        return Response.json({ ok:true }, { headers });
+      } catch (error) {
+        return Response.json({ error:error.message || "Manifest operation failed." }, { status:500, headers });
+      }
     }
     if (request.method !== "POST" || url.pathname !== "/upload") {
       return Response.json({ error: "Not found" }, { status: 404, headers });
