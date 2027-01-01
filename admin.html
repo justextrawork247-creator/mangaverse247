@@ -234,38 +234,33 @@ d.addEventListener('pointermove',e=>{if(!moveMode||!dragNode||!dragStart)return;
 const finish=e=>{if(!moveMode||!dragNode||!dragStart)return;e.preventDefault();e.stopPropagation();const dx=Math.round(e.clientX-dragStart.x),dy=Math.round(e.clientY-dragStart.y);if(dragMoved&&Math.abs(dx)+Math.abs(dy)>=4){const sel=safeSelector(dragNode);const rule=sel+'{transform:translate('+dx+'px,'+dy+'px)!important}';liveCssRules=liveCssRules.filter(x=>!x.startsWith(sel+'{'));liveCssRules.push(rule);const existing=$('customCss').value.trim();$('customCss').value=[existing,rule].filter(Boolean).join('\\n');updatePreview();$('editTip').textContent='Moved '+sel+'. You can keep moving other items; publish to save the layout.'}else if(dragNode)dragNode.style.transform='';dragStart=null;dragNode=null;dragMoved=false};
 d.addEventListener('pointerup',finish,{capture:true});d.addEventListener('pointercancel',finish,{capture:true});
 d.addEventListener('click',e=>{if(!moveMode||e.target.closest('#mv-banner-frame-panel'))return;e.preventDefault();e.stopPropagation()},{capture:true});
-/* Double-click the cinematic banner in Move Elements mode to frame its background artwork. */
+/* Double-click any photo or image-backed element in the live preview to adjust its crop. */
 d.addEventListener('dblclick',e=>{
- if(!moveMode)return;
- const banner=e.target.closest('#cinematicBanner');
- if(!banner)return;
- e.preventDefault();e.stopPropagation();
+ if(!moveMode||e.target.closest('#mv-banner-frame-panel'))return;
+ const target=e.target.closest('img, picture, [style*="background-image"], #cinematicBanner, .feature-book, .book-shelf-item, .tile');
+ if(!target)return;
+ const image=target.tagName==='PICTURE'?(target.querySelector('img')||target):target;
+ const isImg=image.tagName==='IMG',frame=isImg?(image.parentElement||image):image;
+ const cs=d.defaultView.getComputedStyle(image),fs=d.defaultView.getComputedStyle(frame);
+ let initialZoom=100;
+ if(isImg&&cs.transform&&cs.transform!=='none'){const m=cs.transform.match(/^matrix\\(([^)]+)\\)$/);if(m){const v=m[1].split(',').map(Number);initialZoom=Math.round(Math.hypot(v[0],v[1])*100)}}
+ if(!isImg)initialZoom=parseFloat(fs.backgroundSize)||100;
+ const pos=(isImg?cs.objectPosition:fs.backgroundPosition)||'50% 50%',vals=pos.split(/\\s+/);
+ const pct=v=>{const n=parseFloat(v);return Number.isFinite(n)?Math.max(0,Math.min(100,n)):50};
+ const ix=pct(vals[0]),iy=pct(vals[1]);
  d.getElementById('mv-banner-frame-panel')?.remove();
- const computed=d.defaultView.getComputedStyle(banner);
- const initialSize=parseFloat(computed.backgroundSize)||100;
- const pos=(computed.backgroundPosition||'50% 50%').split(' ');
- const initialX=parseFloat(pos[0])||50,initialY=parseFloat(pos[1])||50;
  const panel=d.createElement('div');panel.id='mv-banner-frame-panel';
- panel.style.cssText='position:absolute;z-index:99999;right:12px;top:12px;width:min(290px,calc(100% - 24px));padding:14px;background:#170e0bf2;border:1px solid #d7a84c;border-radius:8px;color:#f7ead4;box-shadow:0 12px 35px #000b;font:12px Arial,sans-serif;text-align:left';
- panel.innerHTML='<strong style="color:#f1d18a;letter-spacing:.08em">ADJUST BANNER IMAGE</strong><p style="margin:7px 0 12px;color:#d4bd99">Move the artwork and zoom it inside the banner frame.</p><label style="display:block;margin:8px 0">Zoom <output id="mvZoomVal"></output><input id="mvZoom" type="range" min="100" max="240" value="'+Math.max(100,Math.min(240,initialSize))+'" style="width:100%"></label><label style="display:block;margin:8px 0">Horizontal position <output id="mvXVal"></output><input id="mvX" type="range" min="0" max="100" value="'+initialX+'" style="width:100%"></label><label style="display:block;margin:8px 0">Vertical position <output id="mvYVal"></output><input id="mvY" type="range" min="0" max="100" value="'+initialY+'" style="width:100%"></label><div style="display:flex;gap:8px;margin-top:12px"><button type="button" id="mvFrameApply" style="flex:1;padding:9px;background:#9b5729;color:#fff;border:1px solid #e2b96c;border-radius:4px">SAVE POSITION</button><button type="button" id="mvFrameClose" style="padding:9px;background:#332219;color:#f7ead4;border:1px solid #805b34;border-radius:4px">CLOSE</button></div>';
- banner.style.position='relative';banner.appendChild(panel);
+ panel.style.cssText='position:absolute;z-index:99999;right:12px;top:12px;width:min(300px,calc(100% - 24px));padding:14px;background:#170e0bf2;border:1px solid #d7a84c;border-radius:8px;color:#f7ead4;box-shadow:0 12px 35px #000b;font:12px Arial,sans-serif;text-align:left';
+ panel.innerHTML='<strong style="color:#f1d18a">ADJUST PHOTO</strong><p style="margin:7px 0 12px;color:#d4bd99">Adjust zoom and framing. Changes appear live.</p><label style="display:block;margin:8px 0">Zoom <output id="mvZoomVal"></output><input id="mvZoom" type="range" min="50" max="300" value="'+Math.max(50,Math.min(300,initialZoom))+'" style="width:100%"></label><label style="display:block;margin:8px 0">Horizontal position <output id="mvXVal"></output><input id="mvX" type="range" min="0" max="100" value="'+ix+'" style="width:100%"></label><label style="display:block;margin:8px 0">Vertical position <output id="mvYVal"></output><input id="mvY" type="range" min="0" max="100" value="'+iy+'" style="width:100%"></label><div style="display:flex;gap:8px;margin-top:12px"><button type="button" id="mvFrameApply" style="flex:1;padding:9px;background:#9b5729;color:#fff;border:1px solid #e2b96c;border-radius:4px">SAVE POSITION</button><button type="button" id="mvFrameClose" style="padding:9px;background:#332219;color:#f7ead4;border:1px solid #805b34;border-radius:4px">CLOSE</button></div>';
+ frame.style.position=fs.position==='static'?'relative':fs.position;frame.appendChild(panel);
  const $p=id=>panel.querySelector('#'+id);
- const paint=()=>{const z=+$p('mvZoom').value,x=+$p('mvX').value,y=+$p('mvY').value;banner.style.backgroundSize=z+'% auto';banner.style.backgroundPosition=x+'% '+y+'%';$p('mvZoomVal').textContent=z+'%';$p('mvXVal').textContent=x+'%';$p('mvYVal').textContent=y+'%'};
+ const paint=()=>{const z=+$p('mvZoom').value,x=+$p('mvX').value,y=+$p('mvY').value;if(isImg){image.style.objectFit='cover';image.style.objectPosition=x+'% '+y+'%';image.style.transform='scale('+(z/100)+')';image.style.transformOrigin=x+'% '+y+'%'}else{frame.style.backgroundSize=z+'% auto';frame.style.backgroundPosition=x+'% '+y+'%'}$p('mvZoomVal').textContent=z+'%';$p('mvXVal').textContent=x+'%';$p('mvYVal').textContent=y+'%'};
  ['mvZoom','mvX','mvY'].forEach(id=>$p(id).addEventListener('input',paint));
- $p('mvFrameClose').onclick=()=>{banner.style.backgroundSize=initialSize+'% auto';banner.style.backgroundPosition=initialX+'% '+initialY+'%';panel.remove()};
- $p('mvFrameApply').addEventListener('click',e=>{
-   e.preventDefault();e.stopPropagation();
-   const z=+$p('mvZoom').value,x=+$p('mvX').value,y=+$p('mvY').value;
-   const rule='#cinematicBanner{background-size:'+z+'% auto!important;background-position:'+x+'% '+y+'%!important}';
-   const field=parent.document.getElementById('customCss');
-   if(field){const lines=field.value.split('\n').filter(line=>!line.trim().startsWith('#cinematicBanner{'));field.value=[lines.join('\n').trim(),rule].filter(Boolean).join('\n')}
-   let live=d.getElementById('mv-banner-frame-saved');if(!live){live=d.createElement('style');live.id='mv-banner-frame-saved';d.head.appendChild(live)}live.textContent=rule;
-   panel.remove();
-   const toast=d.createElement('div');toast.textContent='✓ POSITION SAVED';toast.style.cssText='position:absolute;z-index:100000;left:50%;top:18px;transform:translateX(-50%);padding:11px 18px;background:#173b28;color:#fff;border:1px solid #77c895;border-radius:7px;font:bold 13px Arial,sans-serif;box-shadow:0 5px 20px #0008;pointer-events:none';
-   banner.appendChild(toast);d.defaultView.setTimeout(()=>toast.remove(),2600);
-   const tip=parent.document.getElementById('editTip');if(tip)tip.textContent='✓ Banner position saved in Custom CSS. Tap Save & Publish Website to keep this crop permanently.';
-  },{once:true});
-  paint();
+ const uniqueSelector=el=>{if(el.id)return '#'+CSS.escape(el.id);const parts=[];let n=el;while(n&&n.nodeType===1&&n!==d.body){let p=n.tagName.toLowerCase();const cl=[...n.classList].filter(c=>/^[a-zA-Z_-][\\w-]*$/.test(c)).slice(0,2);if(cl.length)p+='.'+cl.map(c=>CSS.escape(c)).join('.');const par=n.parentElement;if(par){const same=[...par.children].filter(x=>x.tagName===n.tagName);if(same.length>1)p+=':nth-of-type('+(same.indexOf(n)+1)+')'}parts.unshift(p);n=par}return parts.join(' > ')};
+ const selector=uniqueSelector(image);
+ $p('mvFrameClose').onclick=()=>panel.remove();
+ $p('mvFrameApply').onclick=()=>{const z=+$p('mvZoom').value,x=+$p('mvX').value,y=+$p('mvY').value;const rule=isImg?selector+'{object-fit:cover!important;object-position:'+x+'% '+y+'%!important;transform:scale('+(z/100)+')!important;transform-origin:'+x+'% '+y+'%!important}':selector+'{background-size:'+z+'% auto!important;background-position:'+x+'% '+y+'%!important}';const field=parent.document.getElementById('customCss');if(field){const lines=field.value.split('\\n').filter(line=>!line.trim().startsWith(selector+'{'));field.value=[lines.join('\\n').trim(),rule].filter(Boolean).join('\\n')}let live=d.getElementById('mv-photo-frame-saved');if(!live){live=d.createElement('style');live.id='mv-photo-frame-saved';d.head.appendChild(live)}const old=live.textContent.split('\\n').filter(line=>!line.trim().startsWith(selector+'{'));live.textContent=[old.join('\\n'),rule].filter(Boolean).join('\\n');panel.remove();const tip=parent.document.getElementById('editTip');if(tip)tip.textContent='✓ Photo framing saved in Custom CSS. Tap Save & Publish Website to keep it permanently.'};
+ paint();
 },{capture:true});
 /* Keep native two-finger pinch zoom and Ctrl+wheel browser zoom available while editing. */
 d.body.classList.toggle('mv-edit-mode',moveMode);
