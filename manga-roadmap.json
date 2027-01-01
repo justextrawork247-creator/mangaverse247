@@ -1,0 +1,1072 @@
+{
+  "title": "Mahabharata Manga Master Roadmap",
+  "volumes": [
+    {
+      "number": 1,
+      "name": "Adi Parva",
+      "englishName": "Book of the Beginning",
+      "subvolumes": [
+        {
+          "id": "1.1",
+          "title": "The Eternal Story",
+          "description": "Sauti arrives at Naimisharanya; Vyasa-Ganesha, Paushya and Pauloma frame tales; Astika is introduced.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "1.2",
+          "title": "The Ancient Lineages",
+          "description": "Jaratkaru's vow, Kadru-Vinata wager, Samudra Manthan and Garuda wins amrita.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "1.3",
+          "title": "The Serpent Sacrifice",
+          "description": "Takshaka kills Parikshit; Janamejaya's Sarpa Yagya; Astika halts the sacrifice and Vaishampayana begins.",
+          "pageStart": 101,
+          "pageEnd": 150,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "1.4",
+          "title": "The Bharata Bloodline",
+          "description": "Gods incarnate on earth; Shakuntala-Dushyanta; Yayati, Devayani, Sharmishtha and Puru lineage.",
+          "pageStart": 151,
+          "pageEnd": 200,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "1.5",
+          "title": "Shantanu and Ganga",
+          "description": "Vasu curses and Mahabhisha is reborn as Shantanu; Ganga drowns seven sons; eighth son Devavrata grows.",
+          "pageStart": 201,
+          "pageEnd": 250,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "1.6",
+          "title": "Bhishma's Terrible Vow",
+          "description": "Shantanu meets Satyavati; Devavrata's celibacy vow; Kashi swayamvara abduction and Amba's curse.",
+          "pageStart": 251,
+          "pageEnd": 300,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "1.7",
+          "title": "The Birth of Three Princes",
+          "description": "Vyasa's Niyoga with Ambika, Ambalika and maid; birth of Dhritarashtra, Pandu and Vidura; Pandu's rule.",
+          "pageStart": 301,
+          "pageEnd": 350,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "1.8",
+          "title": "Five Brothers, One Destiny",
+          "description": "Karna's birth, Kindama's curse on Pandu, birth of five Pandavas and 100 Kauravas, Pandu's death.",
+          "pageStart": 351,
+          "pageEnd": 400,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "1.9",
+          "title": "The Masters of Warfare",
+          "description": "Bhima is poisoned by Duryodhana; Kripa and Drona arrive; Ekalavya, tournament and Drupada defeated.",
+          "pageStart": 401,
+          "pageEnd": 450,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "1.10",
+          "title": "The House of Lac",
+          "description": "Yudhishthira crowned heir; Kanika's plot; Jatugriha fire, tunnel escape, Hidimba and Bakasura slain.",
+          "pageStart": 451,
+          "pageEnd": 500,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "1.11",
+          "title": "The Road to Panchala",
+          "description": "Chitraratha defeated; Dhaumya appointed priest; Draupadi's swayamvara and wedding to all five brothers.",
+          "pageStart": 501,
+          "pageEnd": 550,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "1.12",
+          "title": "The Rise of Indraprastha",
+          "description": "Kingdom split; Indraprastha built; Arjuna's 12-year tour, Subhadra elopement and Khandava forest burned.",
+          "pageStart": 551,
+          "pageEnd": 600,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 12,
+      "totalPages": 600,
+      "mainArc": "The Eternal Story → The Rise of Indraprastha"
+    },
+    {
+      "number": 2,
+      "name": "Sabha Parva",
+      "englishName": "The Assembly Hall",
+      "subvolumes": [
+        {
+          "id": "2.1",
+          "title": "The Hall of Illusions",
+          "description": "Mayasura builds Indraprastha palace; Narada teaches statecraft and urges Rajasuya yagya.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "2.2",
+          "title": "Fall of Jarasandha",
+          "description": "Krishna counsels removing Jarasandha; Bhima defeats him; captive kings freed.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "2.3",
+          "title": "Conquest & First Honor",
+          "description": "Four Pandavas complete Digvijaya; Rajasuya begins; Shishupala challenges Krishna's honor.",
+          "pageStart": 101,
+          "pageEnd": 150,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "2.4",
+          "title": "Slaying of Shishupala",
+          "description": "Shishupala's 100 insults end via Sudarshana Chakra; Duryodhana is humiliated in Maya's hall.",
+          "pageStart": 151,
+          "pageEnd": 200,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "2.5",
+          "title": "The Fateful Game of Dice",
+          "description": "Shakuni's rigged dice game; Draupadi vastraharan; second game lost and 13-year exile starts.",
+          "pageStart": 201,
+          "pageEnd": 250,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 5,
+      "totalPages": 250,
+      "mainArc": "The Hall of Illusions → The Fateful Game of Dice"
+    },
+    {
+      "number": 3,
+      "name": "Vana Parva",
+      "englishName": "The Book of the Forest",
+      "subvolumes": [
+        {
+          "id": "3.1",
+          "title": "Into the Kamyaka Woods",
+          "description": "Surya gifts Akshaya Patra; Vidura leaves court; Bhima slays night demon Kirmira.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "3.2",
+          "title": "Voices of Fury & Dharma",
+          "description": "Krishna comforts Pandavas; Draupadi-Bhima debate Yudhishthira; Vyasa sends Arjuna north.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "3.3",
+          "title": "The Hunter & the Bow",
+          "description": "Arjuna's fierce penance and duel with Kirata; Shiva reveals himself and grants Pashupatastra.",
+          "pageStart": 101,
+          "pageEnd": 150,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "3.4",
+          "title": "Indra's Heaven & Curse",
+          "description": "Arjuna trains in celestial weapons and arts; rejects Urvashi and receives one-year eunuch curse.",
+          "pageStart": 151,
+          "pageEnd": 200,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "3.5",
+          "title": "Nala and Damayanti (I)",
+          "description": "Brihadashva consoles Yudhishthira; Nala's marriage, Kali's envy and rigged dice exile.",
+          "pageStart": 201,
+          "pageEnd": 250,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "3.6",
+          "title": "Nala and Damayanti (II)",
+          "description": "Nala transformed as Bahuka; second swayamvara; reunion and Akshavidya regained.",
+          "pageStart": 251,
+          "pageEnd": 300,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "3.7",
+          "title": "Sacred Pilgrimage",
+          "description": "Tour of sacred fords with Lomasha; Agastya, Rishyasringa and Kartavirya legends told.",
+          "pageStart": 301,
+          "pageEnd": 350,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "3.8",
+          "title": "Flowers of Gandhamadana",
+          "description": "Bhima slays Jatasura; meets elder brother Hanuman; fights yakshas for golden lotus.",
+          "pageStart": 351,
+          "pageEnd": 400,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "3.9",
+          "title": "Demons of the Deep",
+          "description": "Arjuna crushes Nivatakavacha and Kalakeya demons; returns reunited with Pandava family.",
+          "pageStart": 401,
+          "pageEnd": 450,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "3.10",
+          "title": "The Serpent's Riddle",
+          "description": "Giant python Nahusha traps Bhima; Yudhishthira answers dharma questions and frees him.",
+          "pageStart": 451,
+          "pageEnd": 500,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "3.11",
+          "title": "Tales of Markandeya",
+          "description": "Markandeya narrates cosmic flood, Matsya and Kali Yuga; Draupadi-Satyabhama dialogue.",
+          "pageStart": 501,
+          "pageEnd": 550,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "3.12",
+          "title": "Duryodhana's Humiliation",
+          "description": "Ghoshayatra mockery backfires; Chitrasena captures Duryodhana; Pandavas rescue him.",
+          "pageStart": 551,
+          "pageEnd": 600,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "3.13",
+          "title": "Jayadratha & Savitri",
+          "description": "Jayadratha abducts Draupadi and is spared; Savitri defeats Yama; Indra takes Karna's armor.",
+          "pageStart": 601,
+          "pageEnd": 650,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "3.14",
+          "title": "Yaksha Prashna",
+          "description": "Four brothers collapse at enchanted lake; Yudhishthira answers Dharma-Yaksha; all revived.",
+          "pageStart": 651,
+          "pageEnd": 700,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 14,
+      "totalPages": 700,
+      "mainArc": "Into the Kamyaka Woods → Yaksha Prashna"
+    },
+    {
+      "number": 4,
+      "name": "Virata Parva",
+      "englishName": "The Book of Virata",
+      "subvolumes": [
+        {
+          "id": "4.1",
+          "title": "Shadows in Matsya",
+          "description": "Weapons hidden on Shami tree; Pandavas and Draupadi enter King Virata's court disguised.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "4.2",
+          "title": "Death of Kichaka",
+          "description": "Bhima defeats wrestler Jimuta; Kichaka harasses Sairandhri; Kichaka and 105 kin slain.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "4.3",
+          "title": "The Great Cattle Raid",
+          "description": "Trigartas and Kauravas strike Matsya; Brihannala retrieves Gandiva and confronts Kuru army.",
+          "pageStart": 101,
+          "pageEnd": 150,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "4.4",
+          "title": "Victory & Wedding",
+          "description": "Arjuna routs Bhishma, Drona and Karna; exile ends; Abhimanyu weds Uttara.",
+          "pageStart": 151,
+          "pageEnd": 200,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 4,
+      "totalPages": 200,
+      "mainArc": "Shadows in Matsya → Victory & Wedding"
+    },
+    {
+      "number": 5,
+      "name": "Udyoga Parva",
+      "englishName": "The Book of Effort",
+      "subvolumes": [
+        {
+          "id": "5.1",
+          "title": "The Choice of Krishna",
+          "description": "Upaplavya war council; Arjuna picks Krishna over army; Duryodhana tricks Shalya into joining.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "5.2",
+          "title": "Envoys & Sleepless Night",
+          "description": "Drupada's priest and Sanjaya exchange messages; Vidura delivers Vidura Niti to Dhritarashtra.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "5.3",
+          "title": "Wisdom of Sanatsujata",
+          "description": "Sanatsujata teaches conquest of illusion; Sanjaya delivers Pandava peace terms in court.",
+          "pageStart": 101,
+          "pageEnd": 150,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "5.4",
+          "title": "Krishna's Peace Mission",
+          "description": "Five-village offer rejected by Duryodhana; plot to arrest Krishna fails; Vishwaroopa revealed.",
+          "pageStart": 151,
+          "pageEnd": 200,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "5.5",
+          "title": "Secret of the Eldest",
+          "description": "Krishna and Kunti reveal Karna's true birth; Karna stays loyal to Duryodhana and spares four.",
+          "pageStart": 201,
+          "pageEnd": 250,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "5.6",
+          "title": "March to Kurukshetra",
+          "description": "18 Akshauhini forces mobilize; Bhishma made commander; Uluka delivers battle taunts.",
+          "pageStart": 251,
+          "pageEnd": 300,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "5.7",
+          "title": "Counting the Titans",
+          "description": "Bhishma ranks Rathas and Atirathas; vows never to fight Shikhandi; Amba story begins.",
+          "pageStart": 301,
+          "pageEnd": 350,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "5.8",
+          "title": "Vow of Amba & War Eve",
+          "description": "Amba versus Bhishma-Parashurama duel and rebirth as Shikhandi; final war rules sealed.",
+          "pageStart": 351,
+          "pageEnd": 400,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 8,
+      "totalPages": 400,
+      "mainArc": "The Choice of Krishna → Vow of Amba & War Eve"
+    },
+    {
+      "number": 6,
+      "name": "Bhishma Parva",
+      "englishName": "The Book of Bhishma",
+      "subvolumes": [
+        {
+          "id": "6.1",
+          "title": "Divine Sight & Conch Blow",
+          "description": "Sanjaya receives divine vision; Jambudvipa lore; Day 1 dawn formations and conches blow.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "6.2",
+          "title": "Bhagavad Gita (Part I)",
+          "description": "Arjuna drops Gandiva in grief; Krishna teaches Sankhya, Karma and Jnana Yoga, chapters 1–9.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "6.3",
+          "title": "Bhagavad Gita (Part II)",
+          "description": "Cosmic Vishwaroopa revealed; Bhakti and surrender, chapters 10–18 completed.",
+          "pageStart": 101,
+          "pageEnd": 150,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "6.4",
+          "title": "Days 1–3: Thunder of War",
+          "description": "Yudhishthira seeks elders' blessings; Uttara falls; Krishna raises chariot wheel on Day 3.",
+          "pageStart": 151,
+          "pageEnd": 200,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "6.5",
+          "title": "Days 4–6: Blood on the Sand",
+          "description": "Bhima slays eight Kaurava brothers; Iravan's valor; rising fury across both wings.",
+          "pageStart": 201,
+          "pageEnd": 250,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "6.6",
+          "title": "Days 7–9: The Unstoppable",
+          "description": "Iravan slain by Alambusha; Bhishma devastates Pandavas; Krishna lifts wheel a second time.",
+          "pageStart": 251,
+          "pageEnd": 300,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "6.7",
+          "title": "Day 10: Bed of Arrows",
+          "description": "Bhishma reveals his secret; Arjuna fires behind Shikhandi; Grandsire falls and Karna bows.",
+          "pageStart": 301,
+          "pageEnd": 350,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 7,
+      "totalPages": 350,
+      "mainArc": "Divine Sight & Conch Blow → Day 10: Bed of Arrows"
+    },
+    {
+      "number": 7,
+      "name": "Drona Parva",
+      "englishName": "The Book of Drona",
+      "subvolumes": [
+        {
+          "id": "7.1",
+          "title": "Command of Acharya Drona",
+          "description": "Karna enters war; Drona named commander; Day 11 vow to capture Yudhishthira alive.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "7.2",
+          "title": "Day 12: Samsaptakas",
+          "description": "Trigartas lure Arjuna south; Bhagadatta's elephant charge; Krishna shields Arjuna from Vaishnavastra.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "7.3",
+          "title": "Day 13: The Chakravyuha",
+          "description": "Drona forms impenetrable wheel; young Abhimanyu charges in alone; Jayadratha seals gate.",
+          "pageStart": 101,
+          "pageEnd": 150,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "7.4",
+          "title": "Fall of Abhimanyu",
+          "description": "Six Maharathis surround and unfairly slay Abhimanyu; Arjuna vows Jayadratha's death by sunset.",
+          "pageStart": 151,
+          "pageEnd": 200,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "7.5",
+          "title": "Day 14: The Relentless Charge",
+          "description": "Arjuna smashes Kaurava lines past Drona and Duryodhana; Satyaki and Bhima follow inside.",
+          "pageStart": 201,
+          "pageEnd": 250,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "7.6",
+          "title": "Twilight Execution",
+          "description": "Bhurisravas falls; Krishna's eclipse illusion; Arjuna beheads Jayadratha at sunset.",
+          "pageStart": 251,
+          "pageEnd": 300,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "7.7",
+          "title": "Night of Ghatotkacha",
+          "description": "War continues by torchlight; Ghatotkacha decimates Kauravas; Drona fights mercilessly.",
+          "pageStart": 301,
+          "pageEnd": 350,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "7.8",
+          "title": "The Vasavi Shakti Spent",
+          "description": "Karna hurls Indra's one-use spear at Ghatotkacha; Krishna celebrates Arjuna's safety.",
+          "pageStart": 351,
+          "pageEnd": 400,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "7.9",
+          "title": "Day 15: Fall of Drona",
+          "description": "Elephant Ashvatthama slain; Yudhishthira's half-truth; Dhrishtadyumna beheads meditating Drona.",
+          "pageStart": 401,
+          "pageEnd": 450,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "7.10",
+          "title": "Wrath of Narayanastra",
+          "description": "Ashvatthama fires invincible Narayanastra; Pandavas lay down arms to survive unharmed.",
+          "pageStart": 451,
+          "pageEnd": 500,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 10,
+      "totalPages": 500,
+      "mainArc": "Command of Acharya Drona → Wrath of Narayanastra"
+    },
+    {
+      "number": 8,
+      "name": "Karna Parva",
+      "englishName": "The Book of Karna",
+      "subvolumes": [
+        {
+          "id": "8.1",
+          "title": "Karna Takes Command",
+          "description": "Day 16: Karna consecrated commander; Shalya reluctantly becomes charioteer; opening clash.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "8.2",
+          "title": "Rift of Brothers",
+          "description": "Karna wounds Yudhishthira; Arjuna and Yudhishthira clash verbally; Krishna restores unity.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "8.3",
+          "title": "Bhima's Terrible Vow",
+          "description": "Day 17: Bhima kills Duhshasana and drinks blood, keeping Draupadi's oath; Kauravas tremble.",
+          "pageStart": 101,
+          "pageEnd": 150,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "8.4",
+          "title": "The Final Duel",
+          "description": "Karna versus Arjuna in sky-shattering arrow battle; Takshaka's son Ashvasena misses Arjuna's head.",
+          "pageStart": 151,
+          "pageEnd": 200,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "8.5",
+          "title": "The Sunken Wheel",
+          "description": "Curses strike Karna; left wheel sinks and Brahmastra forgotten; Arjuna fells Karna with Anjalika.",
+          "pageStart": 201,
+          "pageEnd": 250,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 5,
+      "totalPages": 250,
+      "mainArc": "Karna Takes Command → The Sunken Wheel"
+    },
+    {
+      "number": 9,
+      "name": "Shalya Parva",
+      "englishName": "The Book of Shalya",
+      "subvolumes": [
+        {
+          "id": "9.1",
+          "title": "Day 18: End of Shalya",
+          "description": "Shalya leads last stand; Yudhishthira hurls deadly javelin killing Shalya; army collapses.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "9.2",
+          "title": "Death of Shakuni",
+          "description": "Sahadeva hunts and beheads Shakuni fulfilling dice vow; lone Duryodhana flees to lake.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "9.3",
+          "title": "The Lake & Balarama",
+          "description": "Pandavas pull Duryodhana out of Dvaipayana lake; Balarama arrives from Saraswati tour.",
+          "pageStart": 101,
+          "pageEnd": 150,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "9.4",
+          "title": "Gadayuddha Finale",
+          "description": "Final mace duel at Samantapanchaka; Bhima shatters Duryodhana's thighs; war ends.",
+          "pageStart": 151,
+          "pageEnd": 200,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 4,
+      "totalPages": 200,
+      "mainArc": "Day 18: End of Shalya → Gadayuddha Finale"
+    },
+    {
+      "number": 10,
+      "name": "Sauptika Parva",
+      "englishName": "Sleeping Warriors",
+      "subvolumes": [
+        {
+          "id": "10.1",
+          "title": "Midnight Slaughter",
+          "description": "Ashvatthama sees owl slay sleeping crows; Dhrishtadyumna, Shikhandi and Upapandavas slain.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "10.2",
+          "title": "The Brahmashira Curse",
+          "description": "Ashvatthama targets Uttara's unborn child; Krishna curses him eternally and takes forehead gem.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 2,
+      "totalPages": 100,
+      "mainArc": "Midnight Slaughter → The Brahmashira Curse"
+    },
+    {
+      "number": 11,
+      "name": "Stri Parva",
+      "englishName": "The Book of Women",
+      "subvolumes": [
+        {
+          "id": "11.1",
+          "title": "Field of Laments",
+          "description": "Vidura consoles Dhritarashtra; queens walk battlefield; Gandhari weeps over fallen heroes.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "11.2",
+          "title": "Curse & Confession",
+          "description": "Gandhari curses Yadava clan to vanish in 36 years; Kunti reveals Karna was eldest Pandava.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 2,
+      "totalPages": 100,
+      "mainArc": "Field of Laments → Curse & Confession"
+    },
+    {
+      "number": 12,
+      "name": "Shanti Parva",
+      "englishName": "The Book of Peace",
+      "subvolumes": [
+        {
+          "id": "12.1",
+          "title": "Reluctant Crown",
+          "description": "Yudhishthira wants renunciation; brothers, Draupadi and Vyasa persuade him to rule.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "12.2",
+          "title": "Coronation & Approach",
+          "description": "Yudhishthira crowned at Hastinapura; Krishna leads him to Bhishma on arrow-bed.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "12.3",
+          "title": "Rajadharma (I): The King",
+          "description": "Duties of a just monarch, royal virtues and protection of weak; treasury and law.",
+          "pageStart": 101,
+          "pageEnd": 150,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "12.4",
+          "title": "Rajadharma (II): Statecraft",
+          "description": "Ministers, diplomacy, spies and war ethics; fairness over greed.",
+          "pageStart": 151,
+          "pageEnd": 200,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "12.5",
+          "title": "Apaddharma: Crisis Ethics",
+          "description": "Moral choices in famine and war via Cat-and-Mouse and Vishvamitra fables; survival limits.",
+          "pageStart": 201,
+          "pageEnd": 250,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "12.6",
+          "title": "Mokshadharma (I): Mind",
+          "description": "Origins of cosmos, gunas and overcoming grief; mastery of desires.",
+          "pageStart": 251,
+          "pageEnd": 300,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "12.7",
+          "title": "Mokshadharma (II): Truth",
+          "description": "Bhrigu-Bharadwaja, Manu and Shuka stories; truth above all rituals.",
+          "pageStart": 301,
+          "pageEnd": 350,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "12.8",
+          "title": "Mokshadharma (III): Yoga",
+          "description": "Sankhya, Yoga, non-attachment and Janaka-Sulabha debate; inner freedom.",
+          "pageStart": 351,
+          "pageEnd": 400,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "12.9",
+          "title": "Narayaniya Finale",
+          "description": "Narada's vision of Shvetadvipa and supreme Narayana; Shanti Parva closes.",
+          "pageStart": 401,
+          "pageEnd": 450,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 9,
+      "totalPages": 450,
+      "mainArc": "Reluctant Crown → Narayaniya Finale"
+    },
+    {
+      "number": 13,
+      "name": "Anushasana Parva",
+      "englishName": "Final Instructions",
+      "subvolumes": [
+        {
+          "id": "13.1",
+          "title": "Fate & Free Will",
+          "description": "Gautami-snake-hunter tale on responsibility; balance of effort and destiny.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "13.2",
+          "title": "Glory of Shiva & Grace",
+          "description": "Upamanyu's devotion and Krishna's Shiva worship; blessings of compassion.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "13.3",
+          "title": "Sacred Charity (I)",
+          "description": "Righteous giving, respect for teachers and parents; fruits of selfless charity.",
+          "pageStart": 101,
+          "pageEnd": 150,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "13.4",
+          "title": "Sacred Charity (II)",
+          "description": "Non-violence, fasting, purity and honoring women; moral legacy for kings.",
+          "pageStart": 151,
+          "pageEnd": 200,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "13.5",
+          "title": "Vishnu Sahasranama",
+          "description": "Bhishma answers the supreme question; recites 1,000 names of Lord Vishnu.",
+          "pageStart": 201,
+          "pageEnd": 250,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "13.6",
+          "title": "Bhishma's Ascent",
+          "description": "Uttarayana arrives; Bhishma blesses all, departs body peacefully; final rites by Ganga.",
+          "pageStart": 251,
+          "pageEnd": 300,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 6,
+      "totalPages": 300,
+      "mainArc": "Fate & Free Will → Bhishma's Ascent"
+    },
+    {
+      "number": 14,
+      "name": "Ashvamedhika Parva",
+      "englishName": "Horse Sacrifice",
+      "subvolumes": [
+        {
+          "id": "14.1",
+          "title": "The Anugita",
+          "description": "Arjuna asks to hear Gita again; Krishna teaches concise Anugita and returns to Dwarka.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "14.2",
+          "title": "Birth of Parikshit",
+          "description": "Uttara delivers stillborn heir from Ashvatthama's curse; Krishna revives baby Parikshit.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "14.3",
+          "title": "Arjuna's Horse March",
+          "description": "White horse roams Bharat; battles in Manipura; Babhruvahana duel and Ulupi's gem.",
+          "pageStart": 101,
+          "pageEnd": 150,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "14.4",
+          "title": "The Golden Mongoose",
+          "description": "Ashvamedha completed in grandeur; half-golden mongoose teaches humble sacrifice.",
+          "pageStart": 151,
+          "pageEnd": 200,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 4,
+      "totalPages": 200,
+      "mainArc": "The Anugita → The Golden Mongoose"
+    },
+    {
+      "number": 15,
+      "name": "Ashramavasika Parva",
+      "englishName": "The Hermitage",
+      "subvolumes": [
+        {
+          "id": "15.1",
+          "title": "Farewell of Elders",
+          "description": "After 15 years of rule, Dhritarashtra, Gandhari, Kunti and Vidura retire to forest hermitage.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "15.2",
+          "title": "Night of Reunion",
+          "description": "Pandavas visit; Vidura merges into Yudhishthira; Vyasa summons fallen kin from Ganga.",
+          "pageStart": 51,
+          "pageEnd": 100,
+          "pages": 50,
+          "locked": true
+        },
+        {
+          "id": "15.3",
+          "title": "The Forest Fire",
+          "description": "Narada reports final yogic fire; Dhritarashtra, Gandhari and Kunti attain peace; Sanjaya departs.",
+          "pageStart": 101,
+          "pageEnd": 150,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 3,
+      "totalPages": 150,
+      "mainArc": "Farewell of Elders → The Forest Fire"
+    },
+    {
+      "number": 16,
+      "name": "Mausala Parva",
+      "englishName": "Book of the Clubs",
+      "subvolumes": [
+        {
+          "id": "16.1",
+          "title": "Fall of the Yadavas",
+          "description": "Year 36: iron-club curse hits Prabhasa; Balarama and Krishna depart; Dwarka sinks beneath sea.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 1,
+      "totalPages": 50,
+      "mainArc": "Fall of the Yadavas → Fall of the Yadavas"
+    },
+    {
+      "number": 17,
+      "name": "Mahaprasthanika Parva",
+      "englishName": "Great Journey",
+      "subvolumes": [
+        {
+          "id": "17.1",
+          "title": "The Final Ascent",
+          "description": "Parikshit crowned; Pandavas renounce kingdom; climb Himalayas; Yudhishthira and dog reach gate.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 1,
+      "totalPages": 50,
+      "mainArc": "The Final Ascent → The Final Ascent"
+    },
+    {
+      "number": 18,
+      "name": "Svargarohana Parva",
+      "englishName": "Ascent to Heaven",
+      "subvolumes": [
+        {
+          "id": "18.1",
+          "title": "Eternal Svarga",
+          "description": "Yudhishthira faces final Naraka illusion test; reunited with brothers, Draupadi and Karna forever.",
+          "pageStart": 1,
+          "pageEnd": 50,
+          "pages": 50,
+          "locked": true
+        }
+      ],
+      "subvolumeCount": 1,
+      "totalPages": 50,
+      "mainArc": "Eternal Svarga → Eternal Svarga"
+    }
+  ],
+  "totalVolumes": 18,
+  "totalSubvolumes": 98,
+  "pagesPerSubvolume": 50,
+  "totalPages": 4900,
+  "source": "Mahabharata_Manga_18_Vol_98_SubVol_50pg_Roadmap.pdf"
+}
