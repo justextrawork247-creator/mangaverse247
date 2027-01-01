@@ -264,5 +264,29 @@
       "description": "Coming when released",
       "image": ""
     }
-  ]
+  ],
+  "assetRoles": {
+    "brand": {
+      "logo": "/site-assets/admin/asset-0007.webp"
+    },
+    "home": {
+      "heroBackground": "/site-assets/admin/asset-0008.webp",
+      "bannerBackground": "",
+      "buttonBackground": "/site-assets/admin/asset-0008.webp"
+    },
+    "volumeCovers": {
+      "0": "/site-assets/admin/asset-0002.webp"
+    },
+    "subvolumeCovers": {
+      "0": "/site-assets/admin/asset-0002.webp"
+    },
+    "characterPortraits": [
+      "/site-assets/admin/asset-0001.webp",
+      "/site-assets/admin/asset-0002.webp",
+      "/site-assets/admin/asset-0003.webp",
+      "/site-assets/admin/asset-0004.webp",
+      "/site-assets/admin/asset-0005.webp",
+      "/site-assets/admin/asset-0006.webp"
+    ]
+  }
 }
