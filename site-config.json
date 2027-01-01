@@ -1,5 +1,5 @@
 {
-  "bannerBackground": "",
+  "bannerBackground": "/site-assets/admin/asset-0002.webp",
   "bannerKicker": "THE GREAT BHARATA SAGA · NOW UNFOLDING",
   "bannerTitle": "A LEGEND. A DESTINY. AN EPIC.",
   "bannerDescription": "Witness the Mahabharata come alive — a timeless tale of dharma, courage and destiny, reimagined as manga.",
@@ -97,21 +97,17 @@
   "releaseVolume1": true,
   "releaseSubvolume11": true,
   "logo": "/site-assets/admin/asset-0007.webp",
-  "heroBackground": "/site-assets/admin/asset-0008.webp",
+  "heroBackground": "",
   "buttonBackground": "/site-assets/admin/asset-0008.webp",
-  "volumeCover": "/site-assets/admin/asset-0002.webp",
+  "volumeCover": "",
   "subvolumeCover": "",
-  "volumeImages": {
-    "0": "/site-assets/admin/asset-0002.webp"
-  },
-  "subImages": {
-    "0": "/site-assets/admin/asset-0002.webp"
-  },
+  "volumeImages": {},
+  "subImages": {},
   "volumes": [
     {
       "name": "Adi Parva",
       "description": "Coming when released",
-      "image": "/site-assets/admin/asset-0002.webp"
+      "image": ""
     },
     {
       "name": "Sabha Parva",
@@ -203,7 +199,7 @@
     {
       "name": "Subvolume 1.1",
       "description": "Coming when released",
-      "image": "/site-assets/admin/asset-0002.webp"
+      "image": ""
     },
     {
       "name": "Subvolume 1.2",
@@ -267,15 +263,11 @@
     },
     "home": {
       "heroBackground": "/site-assets/admin/asset-0008.webp",
-      "bannerBackground": "",
+      "bannerBackground": "/site-assets/admin/asset-0002.webp",
       "buttonBackground": "/site-assets/admin/asset-0008.webp"
     },
-    "volumeCovers": {
-      "0": "/site-assets/admin/asset-0002.webp"
-    },
-    "subvolumeCovers": {
-      "0": "/site-assets/admin/asset-0002.webp"
-    },
+    "volumeCovers": {},
+    "subvolumeCovers": {},
     "characterPortraits": [
       "/site-assets/admin/asset-0001.webp",
       "/site-assets/admin/asset-0003.webp",
