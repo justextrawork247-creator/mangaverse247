@@ -32,7 +32,7 @@ async function githubJson(env, path, value) {
   const headers = { "Accept":"application/vnd.github+json", "Authorization":"Bearer "+token, "X-GitHub-Api-Version":"2022-11-28", "Content-Type":"application/json" };
   const get = await fetch(url, { headers });
   let sha = null, current = {};
-  if (get.status === 200) { const item = await get.json(); sha = item.sha; current = JSON.parse(decodeURIComponent(escape(atob((item.content||"").replace(/\\s/g,""))))); }
+  if (get.status === 200) { const item = await get.json(); sha = item.sha; current = JSON.parse(decodeURIComponent(escape(atob((item.content||"").replaceAll(" ","").replaceAll("\n","").replaceAll("\r",""))))); }
   else if (get.status !== 404) throw new Error("GitHub read failed ("+get.status+").");
   if (value === undefined) return current;
   const body = { message:"Update Mangaverse manga page manifest", content:btoa(unescape(encodeURIComponent(JSON.stringify(value)))), branch:"main" };
