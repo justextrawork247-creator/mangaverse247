@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="92" fill="#100b09"/>
+<rect x="26" y="26" width="460" height="460" rx="76" fill="#21140e" stroke="#d7a84c" stroke-width="10"/>
+<circle cx="256" cy="205" r="118" fill="none" stroke="#d7a84c" stroke-width="9"/>
+<path d="M256 104l24 70 70 31-70 24-24 70-24-70-70-24 70-31z" fill="#f1d18a"/>
+<text x="256" y="390" text-anchor="middle" fill="#f7ead4" font-family="Georgia,serif" font-size="65" font-weight="bold">MV 247</text>
+</svg>
