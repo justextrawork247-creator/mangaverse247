@@ -307,8 +307,50 @@ document.getElementById('characterPrev').onclick=()=>{characterIndex--;renderCha
 const vg=document.getElementById('volumeGrid'),volumeButtons=[];
 defaultParvas.forEach((name,i)=>{const b=document.createElement('button');b.className='tile locked';b.disabled=true;b.innerHTML='<span class="num">Volume '+(i+1)+'</span><span class="status">🔒 Locked</span><h3></h3><p>Coming when released</p>';b.querySelector('h3').textContent=name;b.onclick=()=>openVolume(i);vg.appendChild(b);volumeButtons.push(b)});
 const sg=document.getElementById('subGrid'),subButtons=[];function assetUrl(url){if(typeof url!=='string'||!url)return '';return url.startsWith('/')?' .'.trim()+url:url}function setImage(el,url,mode='cover'){if(!el||!url)return;url=assetUrl(url);el.style.backgroundImage='url("'+url+'")';el.style.backgroundSize=mode;el.style.backgroundPosition='center';el.style.backgroundRepeat='no-repeat'}
+
+let activeCatalogBook=null,activeCatalogVolume=null;
+function renderBookCarousel(books){
+ const track=document.getElementById('bookTrack');if(!track||!Array.isArray(books)||!books.length)return;
+ track.innerHTML='';
+ const visible=books.filter(b=>b&&b.enabled!==false);
+ visible.forEach((book,i)=>{
+  const item=document.createElement('div');item.className='book-shelf-item';
+  const btn=document.createElement('button');btn.type='button';btn.className='feature-book '+(book.enabled===false?'coming-book':'available');
+  btn.setAttribute('aria-label','Open '+(book.name||'book'));
+  if(book.image){btn.classList.add('has-real-cover');btn.style.backgroundImage='url("'+assetUrl(book.image)+'")';btn.style.backgroundSize='cover';btn.style.backgroundPosition='center'}
+  else{const art=document.createElement('span');art.className='feature-book-art';art.textContent='ॐ';btn.append(art)}
+  const ribbon=document.createElement('span');ribbon.className='book-ribbon';ribbon.textContent=book.id==='mahabharat'?'NOW READING':'BOOK';
+  const name=document.createElement('strong');name.textContent=book.name||'Untitled Book';
+  const hint=document.createElement('span');hint.className='book-open-hint';hint.textContent='OPEN BOOK ›';
+  if(!book.image)btn.append(ribbon,name,hint);else btn.append(ribbon,name,hint);
+  btn.onclick=()=>openCatalogBook(book);
+  const caption=document.createElement('div');caption.className='feature-book-caption';caption.textContent=book.name||'Untitled Book';
+  item.append(btn,caption);
+  if(book.id==='mahabharat'){const chars=document.createElement('div');chars.className='character-entry home-character-entry';const cb=document.createElement('button');cb.type='button';cb.textContent='✦ CHARACTER LIST ✦';cb.onclick=openCharacters;chars.append(cb);item.append(chars)}
+  track.append(item);
+ });
+ const dots=document.querySelector('.carousel-dots');if(dots){dots.innerHTML='';visible.forEach((_,i)=>{const dot=document.createElement('span');if(i===0)dot.className='active';dots.append(dot)})}
+ const prev=document.getElementById('bookPrev'),next=document.getElementById('bookNext');if(prev)prev.disabled=visible.length<2;if(next)next.disabled=visible.length<2;
+}
+function openCatalogBook(book){
+ activeCatalogBook=book;
+ if(book.id==='mahabharat'){showView('volumes');return}
+ const grid=document.getElementById('volumeGrid');grid.innerHTML='';
+ const volumes=Array.isArray(book.volumes)?book.volumes:[];
+ const head=document.querySelector('#volumes .heading');head.querySelector('.eyebrow').textContent=book.name||'Book';head.querySelector('h2').textContent='Choose a Volume';head.querySelector('p').textContent='Select a volume to explore its subvolumes.';
+ volumes.forEach((vol,i)=>{const b=document.createElement('button');b.className='tile '+(vol.enabled?'':'locked');b.disabled=vol.enabled!==true;b.innerHTML='<span class="num"></span><span class="status"></span><h3></h3><p></p>';b.querySelector('.num').textContent='Volume '+(i+1);b.querySelector('.status').textContent=vol.enabled?'Available':'🔒 Locked';b.querySelector('h3').textContent=vol.name||('Volume '+(i+1));b.querySelector('p').textContent=vol.description||'Coming soon';if(vol.image)setImage(b,vol.image);b.onclick=()=>openCatalogVolume(book,vol,i);grid.append(b)});
+ showView('volumes');
+}
+function openCatalogVolume(book,vol,volumeIndex){
+ activeCatalogBook=book;activeCatalogVolume=vol;
+ const grid=document.getElementById('subGrid');grid.innerHTML='';
+ const head=document.querySelector('#subvolumes .heading');head.querySelector('.eyebrow').textContent=(book.name||'Book')+' · VOLUME '+(volumeIndex+1);head.querySelector('h2').textContent=vol.name||('Volume '+(volumeIndex+1));head.querySelector('p').textContent='Select a subvolume to explore.';
+ (vol.subvolumes||[]).forEach((sub,i)=>{const b=document.createElement('button');b.className='tile subtile '+(sub.enabled?'':'locked');b.disabled=sub.enabled!==true;b.innerHTML='<span class="num"></span><span class="status"></span><h3></h3><p></p>';b.querySelector('.num').textContent='Subvolume '+(i+1);b.querySelector('.status').textContent=sub.enabled?'Available':'🔒 Locked';b.querySelector('h3').textContent=sub.name||('Subvolume '+(i+1));b.querySelector('p').textContent=sub.description||'Coming soon';if(sub.image)setImage(b,sub.image);grid.append(b)});
+ showView('subvolumes');
+}
+
 function applyConfig(cfg){
- siteConfig=cfg||{};renderCharacters();
+ siteConfig=cfg||{};renderCharacters();renderBookCarousel(cfg.bookCatalog);
  const setText=(id,val)=>{const el=document.getElementById(id);if(el&&val!==undefined&&val!==null)el.textContent=val};
  [['bannerKicker','bannerKicker'],['bannerTitle','bannerTitle'],['bannerDescription','bannerDescription'],['bannerCtaText','bannerCtaText'],['updateKicker','updateKicker'],['updateTitle','updateTitle'],['updateDescription','updateDescription'],['trackerTitle','trackerTitle'],['trackerDescription','trackerDescription'],['releaseStatus1','releaseStatus1'],['releaseStatus2','releaseStatus2'],['releaseStatus3','releaseStatus3'],['charactersTitle','charactersTitle'],['charactersDescription','charactersDescription'],['communityTitle','communityTitle'],['communityDescription','communityDescription']].forEach(([id,key])=>setText(id,cfg[key]));
  if(cfg.bannerCtaText)setText('bannerCta',cfg.bannerCtaText);if(cfg.bannerBackground){const b=document.getElementById('cinematicBanner');if(b){b.style.backgroundImage='url("'+assetUrl(cfg.bannerBackground)+'")';b.style.backgroundSize=(cfg.bannerZoom||100)+'% auto';b.style.backgroundPosition=(cfg.bannerX??50)+'% '+(cfg.bannerY??50)+'%'}}
