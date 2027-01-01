@@ -1,6 +1,6 @@
-const CACHE_NAME='mangaverse247-shell-v8';
+const CACHE_NAME='mangaverse247-shell-v9';
 const BASE=new URL('./',self.registration.scope);
-const SHELL=['./','./index.html','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png'].map(p=>new URL(p,BASE).toString());
+const SHELL=['./','./index.html','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./site-assets/admin/asset-0007.webp'].map(p=>new URL(p,BASE).toString());
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
 });
