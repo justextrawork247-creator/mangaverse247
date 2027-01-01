@@ -1,6 +1,6 @@
 {
   "name": "Manga Verse 247",
-  "short_name": "Manga Verse 247",
+  "short_name": "Manga Verse",
   "description": "Manga Verse 247 — Mahabharata manga experience.",
   "start_url": "./",
   "scope": "./",
@@ -10,10 +10,10 @@
   "theme_color": "#120d0b",
   "icons": [
     {
-      "src": "./site-assets/admin/asset-0007.webp",
+      "src": "./site-assets/admin/asset-0007.webp?v=20270101-2",
       "sizes": "700x700",
       "type": "image/webp",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
