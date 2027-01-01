@@ -181,7 +181,7 @@ $('publishNow').onclick=async()=>{
   async function externalize(value){
    if(typeof value==='string'){
     const re=/data:(image\/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=]+)/g;let match,last=0,out='',found=false;
-    while((match=re.exec(value))!==null){found=true;out+=value.slice(last,match.index);const dataUri=match[0];let path=uploadedAssets.get(dataUri);if(!path){assetNo++;const ext=match[1].split('/')[1].replace('jpeg','jpg').replace(/[^a-z0-9]/gi,'')||'bin';path='site-assets/admin/asset-'+String(assetNo).padStart(4,'0')+'.'+ext;const b64=match[2];if(b64.length>1350000)throw new Error('One image is too large for GitHub upload. Please reduce that image and retry.');$('status').textContent='Saving unique image '+assetNo+' to GitHub…';await putFile(path,b64,'Save Mangaverse 247 image asset');uploadedAssets.set(dataUri,path)}out+='/'+path;last=re.lastIndex}
+    while((match=re.exec(value))!==null){found=true;out+=value.slice(last,match.index);const dataUri=match[0];let path=uploadedAssets.get(dataUri);if(!path){assetNo++;const ext=match[1].split('/')[1].replace('jpeg','jpg').replace(/[^a-z0-9]/gi,'')||'bin';path='site-assets/admin/asset-'+String(assetNo).padStart(4,'0')+'.'+ext;const b64=match[2];if(b64.length>80*1024*1024)throw new Error('This image is over the 60 MB upload safety limit. Split or compress it before uploading.');$('status').textContent='Saving unique image '+assetNo+' to GitHub…';await putFile(path,b64,'Save Mangaverse 247 image asset');uploadedAssets.set(dataUri,path)}out+='/'+path;last=re.lastIndex}
     return found?out+value.slice(last):value;
    }
    if(Array.isArray(value)){const a=[];for(const x of value)a.push(await externalize(x));return a}
