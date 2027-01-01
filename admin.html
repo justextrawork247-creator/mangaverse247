@@ -215,7 +215,6 @@ $('characterFiles').onchange=async()=>{const files=[...$('characterFiles').files
 if($('pagesZip'))$('pagesZip').onchange=()=>{pendingPagesZip=$('pagesZip').files[0]||null;if($('zipStatus'))$('zipStatus').textContent=pendingPagesZip?pendingPagesZip.name+' · '+(pendingPagesZip.size/1024/1024).toFixed(1)+' MB ready to upload.':'No new page archive selected.'};
 $('download').onclick=()=>{const data=JSON.stringify(values());const blob=new Blob([data],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='site-config.json';a.click();URL.revokeObjectURL(url);$('status').textContent='Settings file downloaded. Upload site-config.json to your GitHub repository root and commit it to publish.'};
 $('reset').onclick=()=>{if(!confirm('Reset all editor fields and selected images?'))return;location.reload()};
-$('createToken').onclick=()=>window.open('https://github.com/settings/personal-access-tokens/new','_blank','noopener');
 $('publishNow').onclick=async()=>{
  const password=savedMangaPassword();if(!password){$('status').textContent='First connect access once in Pages & Layout → SET UP ACCESS ONCE.';return}
  const btn=$('publishNow');btn.disabled=true;btn.textContent='SAVING…';
@@ -240,7 +239,7 @@ $('publishNow').onclick=async()=>{
   $('status').textContent='✓ Website saved and published successfully. Refresh the live website in 1–2 minutes.';
  }catch(err){$('status').textContent='Save failed: '+(err&&err.message?err.message:String(err))}
  finally{btn.disabled=false;btn.textContent='SAVE & PUBLISH WEBSITE'}
-
+};
 $('logoPosition').addEventListener('change',updatePreview);$('heroAlignment').addEventListener('change',updatePreview);
 buildItems('volumeItems',names,'VOLUME',false);buildItems('subItems',subNames,'SUBVOLUME',true);refreshMangaSelectors();
 $('addVolume').onclick=()=>{for(let i=0;i<names.length;i++){if($('volName'+i)){names[i]=$('volName'+i).value.trim()||names[i];volumeDescriptions[i]=$('volDesc'+i).value.trim();const c=$('volImg'+i)?.parentElement?.querySelector('input[type=checkbox]');if(c)volumeUnlocks[i]=c.checked}}names.push('New Parva '+(names.length+1));volumeDescriptions[names.length-1]='Coming when released';volumeUnlocks[names.length-1]=false;buildItems('volumeItems',names,'VOLUME',false);refreshMangaSelectors()};
