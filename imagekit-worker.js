@@ -44,7 +44,8 @@ async function githubJson(env, path, value) {
 function validManifestPath(p) {
   return typeof p === "string" && /^manga-pages\/mahabharat\/volume-[0-9]+\/subvolume-[0-9]+-[0-9]+\/pages[.]json$/.test(p);
 }
-\nexport default {
+
+export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     const headers = cors(origin);
