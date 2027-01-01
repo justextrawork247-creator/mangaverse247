@@ -70,7 +70,6 @@ $('mangaVolume').addEventListener('change',()=>refreshSubSelector('1'));
 $('mangaPageFiles').onchange=()=>{const files=[...$('mangaPageFiles').files];$('mangaPageStatus').textContent=files.length+' photo(s) selected. Files will be added after the current last page.';$('mangaPagePreview').innerHTML='';files.slice(0,18).forEach(f=>{const im=document.createElement('img');im.src=URL.createObjectURL(f);$('mangaPagePreview').append(im)})};
 $('uploadMangaPages').onclick=async()=>{
  const files=[...$('mangaPageFiles').files];if(!files.length){$('mangaPageStatus').textContent='Choose at least one page photo first.';return}
- const token=$('githubToken').value.trim();if(!token){$('mangaPageStatus').textContent='Open Save & Publish, enter your GitHub token, then return here. GitHub is still used for the small page-list manifests.';return}
  const workerUrl=$('mangaWorkerUrl').value.trim().replace(/\/$/,'');
  const uploadPassword=$('mangaUploadPassword').value;
  if(!workerUrl||!/^https:\/\//i.test(workerUrl)){$('mangaPageStatus').textContent='Enter your deployed Cloudflare Worker URL first.';return}
@@ -79,14 +78,14 @@ $('uploadMangaPages').onclick=async()=>{
  if(book!=='Mahabharat'||vol==='na'||sub==='na'){$('mangaPageStatus').textContent='This book is coming soon. Page upload is currently available for Mahabharat only.';return}
  const prefix='manga-pages/'+book.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'/volume-'+vol+'/subvolume-'+vol+'-'+sub+'/';
  const manifestPath=prefix+'pages.json',indexPath='manga-index.json';
- const headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};
  const status=$('mangaPageStatus');
- async function readJson(path,fallback){const r=await fetch('https://api.github.com/repos/justextrawork247-creator/mangaverse247/contents/'+path+'?ref=main&v='+Date.now(),{headers,cache:'no-store'});if(r.status===404)return {value:fallback,sha:null};if(!r.ok)throw new Error('Cannot read '+path+' ('+r.status+')');const x=await r.json();return {value:JSON.parse(decodeURIComponent(escape(atob((x.content||'').replace(/\s/g,''))))),sha:x.sha}}
- async function writeJson(path,value,sha,message){const content=btoa(unescape(encodeURIComponent(JSON.stringify(value))));const body={message,content,branch:'main'};if(sha)body.sha=sha;const r=await fetch('https://api.github.com/repos/justextrawork247-creator/mangaverse247/contents/'+path,{method:'PUT',headers,body:JSON.stringify(body)});if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error('Cannot save '+path+' ('+r.status+'): '+(e.message||''))}}
  try{
-  const loaded=await readJson(manifestPath,{book,volume:Number(vol),subvolume:Number(sub),pages:[]});
-  const manifest=loaded.value;if(!Array.isArray(manifest.pages))manifest.pages=[];
-  const indexLoaded=await readJson(indexPath,{}),index=indexLoaded.value;
+  const read=await fetch(workerUrl+'/read-manifests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uploadPassword,manifestPath,indexPath})});
+  const saved=await read.json().catch(()=>({}));
+  if(!read.ok)throw new Error(saved.error||'Could not read the saved page list ('+read.status+').');
+  const manifest=saved.manifest||{book,volume:Number(vol),subvolume:Number(sub),pages:[]};
+  if(!Array.isArray(manifest.pages))manifest.pages=[];
+  const index=saved.index||{};
   for(let i=0;i<files.length;i++){
    const file=files[i],pageNo=manifest.pages.length+1;
    status.textContent='Uploading page '+pageNo+' to ImageKit ('+(i+1)+' of '+files.length+')…';
@@ -96,13 +95,14 @@ $('uploadMangaPages').onclick=async()=>{
    if(!response.ok||!data.url)throw new Error(data.error||'ImageKit upload failed for '+file.name+' ('+response.status+')');
    manifest.pages.push({page:pageNo,path:data.url,fileId:data.fileId||''});
   }
-  status.textContent='Saving the small page-list manifest to GitHub…';
-  await writeJson(manifestPath,manifest,loaded.sha,'Update manga subvolume page manifest');
+  status.textContent='Saving page list securely…';
   index[book]=index[book]||{};index[book][vol]=index[book][vol]||{};index[book][vol][sub]=manifest.pages.length;
-  await writeJson(indexPath,index,indexLoaded.sha,'Update Mangaverse manga release index');
-  status.textContent='✓ Uploaded '+files.length+' page photo(s) to ImageKit and saved the page list. Manga images are no longer stored in GitHub.';
+  const write=await fetch(workerUrl+'/save-manifests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uploadPassword,manifestPath,manifest,indexPath,index})});
+  const result=await write.json().catch(()=>({}));
+  if(!write.ok)throw new Error(result.error||'Could not save the page list ('+write.status+').');
+  status.textContent='✓ Uploaded '+files.length+' page photo(s) to ImageKit and saved the page list. No GitHub token is needed in Admin Studio.';
   $('mangaPageFiles').value='';$('mangaPagePreview').innerHTML='';
- }catch(e){status.textContent='Upload stopped: '+e.message+' Any earlier photos in this batch may already be uploaded; retrying will continue from the saved manifest.'}
+ }catch(e){status.textContent='Upload stopped: '+e.message+' If this happened after images uploaded, do not reselect them until the page list is checked.'}
 };
 function updatePreview(){/* The actual website iframe is the single live preview. */}
 async function readImage(file,maxW=1500,maxH=1500,quality=.8){if(!file)return '';return new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const scale=Math.min(1,maxW/im.width,maxH/im.height),canvas=document.createElement('canvas');canvas.width=Math.round(im.width*scale);canvas.height=Math.round(im.height*scale);canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/webp',quality))};im.onerror=()=>resolve('');im.src=reader.result};reader.onerror=()=>resolve('');reader.readAsDataURL(file)})}
