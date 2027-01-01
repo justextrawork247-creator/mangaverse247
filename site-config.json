@@ -39,10 +39,6 @@
       "image": "/site-assets/admin/asset-0001.webp"
     },
     {
-      "name": "1000116108",
-      "image": "/site-assets/admin/asset-0002.webp"
-    },
-    {
       "name": "1000116109",
       "image": "/site-assets/admin/asset-0003.webp"
     },
@@ -282,7 +278,6 @@
     },
     "characterPortraits": [
       "/site-assets/admin/asset-0001.webp",
-      "/site-assets/admin/asset-0002.webp",
       "/site-assets/admin/asset-0003.webp",
       "/site-assets/admin/asset-0004.webp",
       "/site-assets/admin/asset-0005.webp",
