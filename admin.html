@@ -32,6 +32,12 @@
 <section class="section" id="publish"><div class="panel"><h3>Connect GitHub publishing</h3><p class="help">Create a Fine-grained Personal Access Token in GitHub. Choose only this repository (<b>mangaverse247</b>) and give <b>Contents: Read and write</b> permission. No other permissions are needed.</p><div class="actions"><button class="btn alt" id="createToken" type="button">CREATE GITHUB TOKEN ↗</button></div><div class="field"><label>YOUR GITHUB TOKEN (used only for this publish)</label><input id="githubToken" type="password" autocomplete="off" placeholder="Paste your fine-grained token here"></div><div class="actions"><button class="btn" id="publishNow">SAVE &amp; PUBLISH WEBSITE</button><button class="btn alt" id="download">DOWNLOAD SETTINGS FILE</button><button class="btn alt" id="reset">RESET EDITOR</button></div><div class="status" id="status">Enter your token, then tap Save &amp; Publish. Your token is cleared after the attempt.</div><p class="small">Your token is not stored in localStorage, sessionStorage or site-config.json. Images are compressed in your browser. If the settings file is too large for GitHub, use smaller images or the download option.</p></div></section>
 </div></div></main><button class="menu-toggle" id="menuToggle" type="button">☰ EDIT MENU</button><div class="drawer-shade" id="drawerShade"></div>
 <script>
+window.addEventListener('error',function(e){
+ const status=document.getElementById('status');
+ if(status) status.textContent='Admin Studio script error: '+(e.message||'Unknown error')+' (line '+(e.lineno||'?')+'). Please tell ChatGPT this exact message.';
+});
+</script>
+<script>
 let names=['Adi Parva','Sabha Parva','Vana Parva','Virata Parva','Udyoga Parva','Bhishma Parva','Drona Parva','Karna Parva','Shalya Parva','Sauptika Parva','Stri Parva','Shanti Parva','Anushasana Parva','Ashvamedhika Parva','Ashramavasika Parva','Mausala Parva','Mahaprasthanika Parva','Svargarohana Parva'];
 const subNames=Array.from({length:12},(_,i)=>'Subvolume 1.'+(i+1));
 let characterImages=[],images={logo:'',heroBackground:'',bannerBackground:'',buttonBackground:'',volumeCover:'',subvolumeCover:''},volumeImages={},subImages={},volumeUnlocks={},subvolumeUnlocks={},volumeDescriptions={},mangaPages=[];
