@@ -18,6 +18,7 @@
 @media(max-width:760px){.grid,.subgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:155px;padding:18px}.tile h3{font-size:20px}.book{min-height:320px;padding:20px}.top:before{inset:10px}.top:after{inset:18px}}
 @media(max-width:440px){.grid,.subgrid{grid-template-columns:1fr}.tile{min-height:130px}.hero{padding:30px 12px}.primary{width:100%;padding:0 14px;font-size:12px}.book{min-height:270px}}
 
+.reader-flip-root{width:100%;height:100%;min-width:0;min-height:0;position:relative;flex:0 0 100%}
 .book-mount{width:min(940px,100%);margin:0 auto;min-height:420px;display:flex;align-items:center;justify-content:center;padding:12px;overflow:visible}#bookMount .stf__parent{margin:0 auto!important;max-width:100%}#bookMount .stf__wrapper{max-width:100%}#bookMount .stf__block{max-width:100%}
 .book-loading{width:100%;min-height:390px;border:1px solid #9a7446;border-radius:5px;background:linear-gradient(135deg,#eadcbb,#b99a6b);color:#38291b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;box-shadow:0 20px 50px #0009}
 .book-loading strong{font-size:25px}.book-loading span{font:13px Arial,sans-serif}
@@ -370,7 +371,7 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
   });
  })();
  if('serviceWorker' in navigator && location.protocol==='https:'){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=20270102-reader-v21',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('App offline shell registration failed',err)));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=20270102-reader-v22',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('App offline shell registration failed',err)));
  }
 
 </script>
@@ -578,9 +579,14 @@ async function loadReader(){
    const phone=window.matchMedia('(max-width:700px)').matches;
    if(!force&&portraitMode===phone)return;
    if(pageFlip){try{savedIndex=pageFlip.getCurrentPageIndex();pageFlip.destroy()}catch(e){}pageFlip=null}
-   portraitMode=phone;mount.innerHTML='';
+   portraitMode=phone;
    const width=phone?330:420,height=phone?465:590;
    mount.style.width=(phone?width:width*2)+'px';mount.style.height=height+'px';
+   // Keep #bookMount permanent. PageFlip.destroy() removes the exact root
+   // passed to its constructor, so give it a disposable child container.
+   mount.replaceChildren();
+   const flipRoot=document.createElement('div');flipRoot.className='reader-flip-root';
+   mount.appendChild(flipRoot);
    if(!window.St||typeof window.St.PageFlip!=='function')throw new Error('The page-turn engine did not load. Please refresh and try again.');
    const pageElements=pageSources.map((src,index)=>{
     const page=document.createElement('div');page.className='page';page.dataset.density='soft';
@@ -595,8 +601,8 @@ async function loadReader(){
    const comingPage=document.createElement('div');comingPage.className='page';comingPage.dataset.density='soft';
    const comingFace=document.createElement('div');comingFace.className='coming-page';
    comingFace.innerHTML='<div class="ornament">ॐ</div><h2>COMING SOON</h2><p>THE STORY CONTINUES</p><p>MORE PAGES WILL BE RELEASED SOON</p>';
-   comingPage.appendChild(comingFace);mount.replaceChildren(...pageElements,comingPage);
-   pageFlip=new St.PageFlip(mount,{
+   comingPage.appendChild(comingFace);flipRoot.replaceChildren(...pageElements,comingPage);
+   pageFlip=new St.PageFlip(flipRoot,{
     width,height,size:'fixed',minWidth:phone?260:340,maxWidth:phone?390:460,
     minHeight:phone?365:470,maxHeight:phone?550:650,showCover:false,usePortrait:phone,
     drawShadow:true,maxShadowOpacity:.28,flippingTime:650,autoSize:false,mobileScrollSupport:false,
@@ -604,7 +610,7 @@ async function loadReader(){
     swipeDistance:25,showPageCorners:true,disableFlipByClick:false
    });
    pageFlip.on('flip',update);pageFlip.on('init',update);pageFlip.on('changeOrientation',update);
-   pageFlip.loadFromHTML(mount.querySelectorAll('.page'));
+   pageFlip.loadFromHTML(flipRoot.querySelectorAll('.page'));
    setTimeout(()=>{if(isCurrent()&&pageFlip)update()},250);
    const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.disabled=false;
   };
