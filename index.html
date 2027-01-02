@@ -264,12 +264,13 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 @media(max-width:600px){#mitraLauncher{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:59px;height:59px}#mitraPanel{right:8px;bottom:calc(82px + env(safe-area-inset-bottom));width:calc(100vw - 16px);height:min(72dvh,620px);min-height:360px;max-height:calc(100dvh - 105px);border-radius:11px}}
 @media(prefers-reduced-motion:reduce){#mitraLauncher{transition:none}#mitraMessages{scroll-behavior:auto}}
 
-/* Keep Mitra above page content, browser zoom layers and reader overlays. */
-#mitraWidget{position:relative;z-index:2147483000}
-#mitraLauncher{position:fixed!important;z-index:2147483000!important;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;will-change:left,top}
-#mitraLauncher.dragging{cursor:grabbing;transform:scale(1.04);box-shadow:0 12px 36px #000c,0 0 0 8px #d7a84c35}
-#mitraPanel{position:fixed!important;z-index:2147483001!important}
-@media(max-width:600px){#mitraLauncher{z-index:2147483000!important}#mitraPanel{z-index:2147483001!important}}
+/* Mitra is a true viewport-level overlay, independent of page sections and reader layout. */
+#mitraWidget{position:fixed!important;inset:0!important;width:100vw;height:100vh;z-index:2147483000!important;pointer-events:none!important;isolation:isolate}
+#mitraLauncher{position:absolute!important;z-index:2!important;pointer-events:auto!important;touch-action:none!important;user-select:none;-webkit-user-select:none;cursor:grab;will-change:left,top;flex:0 0 auto}
+#mitraLauncher.dragging{cursor:grabbing;transform:none;box-shadow:0 12px 36px #000c,0 0 0 8px #d7a84c35}
+#mitraPanel{position:absolute!important;z-index:3!important;pointer-events:auto!important;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
+@media(max-width:600px){#mitraLauncher{z-index:2!important}#mitraPanel{z-index:3!important}}
+
 </style>
 </head>
 <body>
@@ -576,7 +577,7 @@ loadRoadmap().then(loadArtwork).then(loadConfig).then(()=>{getMangaIndex().then(
 <div id="mitraWidget" aria-live="polite">
   <button id="mitraLauncher" type="button" aria-label="Open MangaVerse Mitra chat" aria-expanded="false">ॐ<span>MITRA</span></button>
   <section id="mitraPanel" role="dialog" aria-label="MangaVerse Mitra chat" aria-modal="false">
-    <header id="mitraHeader"><div id="mitraAvatar" aria-hidden="true">ॐ</div><div id="mitraHeaderText"><strong>MangaVerse Mitra</strong><small>Website guide · Mahabharat knowledge</small></div><button id="mitraClose" type="button" aria-label="Close chat">×</button></header>
+    <header id="mitraHeader"><div id="mitraAvatar" aria-hidden="true">ॐ</div><div id="mitraHeaderText"><strong>MangaVerse Mitra</strong><small>Website guide · Hindu scriptures &amp; stories</small></div><button id="mitraClose" type="button" aria-label="Close chat">×</button></header>
     <div id="mitraMessages" role="log" aria-live="polite" aria-relevant="additions"><div class="mitra-message assistant">Namaste! 🙏 Main MangaVerse Mitra hoon. Website par manga padhne mein help chahiye ya Mahabharat ke kisi character, event ya teaching ke baare mein poochna hai?</div></div>
     <div id="mitraSuggestions"><button type="button" data-question="Manga kaise padhein?">How to read?</button><button type="button" data-question="Mahabharat ke 18 Parva samjhao.">18 Parvas</button><button type="button" data-question="Karna ki poori kahani samjhao.">Karna story</button></div>
     <form id="mitraComposer"><div id="mitraInputRow"><textarea id="mitraInput" rows="1" maxlength="700" placeholder="Ask about Mahabharat or this website…" aria-label="Your question"></textarea><button id="mitraSend" type="submit">SEND</button></div><div id="mitraDisclaimer">AI answers can make mistakes. Different Mahabharata traditions may tell some details differently.</div></form>
@@ -598,8 +599,20 @@ loadRoadmap().then(loadArtwork).then(loadConfig).then(()=>{getMangaIndex().then(
  const addMessage=(text,kind='assistant')=>{const node=document.createElement('div');node.className='mitra-message '+kind;node.textContent=String(text||'');messages.appendChild(node);messages.scrollTop=messages.scrollHeight;return node;};
  const toggle=open=>{panel.classList.toggle('open',open);launcher.setAttribute('aria-expanded',String(open));if(open){placePanel();setTimeout(()=>input.focus(),60);}};
  let movedLauncher=false,drag=null;
- const viewport=()=>({w:window.visualViewport?.width||window.innerWidth,h:window.visualViewport?.height||window.innerHeight,ox:window.visualViewport?.offsetLeft||0,oy:window.visualViewport?.offsetTop||0});
+ const viewport=()=>({w:window.visualViewport?.width||window.innerWidth,h:window.visualViewport?.height||window.innerHeight,ox:window.visualViewport?.offsetLeft||0,oy:window.visualViewport?.offsetTop||0,scale:window.visualViewport?.scale||1});
+ const applyZoomSizing=()=>{
+  const v=viewport(),scale=Math.max(1,v.scale||1);
+  const diameter=64/scale;
+  launcher.style.width=diameter+'px';launcher.style.height=diameter+'px';
+  launcher.style.fontSize=(25/scale)+'px';
+  const badge=launcher.querySelector('span');if(badge){badge.style.fontSize=(9/scale)+'px';badge.style.bottom=(7/scale)+'px'}
+  panel.style.width=Math.min(390/scale,Math.max(240,v.w-16))+'px';
+  panel.style.height=Math.min(590/scale,Math.max(220,v.h-24))+'px';
+  panel.style.minHeight=Math.min(360/scale,Math.max(220,v.h-24))+'px';
+  panel.style.maxHeight=Math.max(220,v.h-16)+'px';
+ };
  const clampLauncher=()=>{
+  applyZoomSizing();
   const v=viewport(),r=launcher.getBoundingClientRect(),w=r.width||64,h=r.height||64;
   let x=Number.parseFloat(launcher.style.left),y=Number.parseFloat(launcher.style.top);
   if(!Number.isFinite(x)||!Number.isFinite(y)){x=v.ox+v.w-w-18;y=v.oy+v.h-h-18}
@@ -607,7 +620,7 @@ loadRoadmap().then(loadArtwork).then(loadConfig).then(()=>{getMangaIndex().then(
   launcher.style.left=x+'px';launcher.style.top=y+'px';launcher.style.right='auto';launcher.style.bottom='auto';
  };
  const placePanel=()=>{
-  const v=viewport(),r=launcher.getBoundingClientRect(),pw=Math.min(390,v.w-16),ph=Math.min(590,v.h-24);
+  const v=viewport(),r=launcher.getBoundingClientRect(),pw=Math.min(390/v.scale,v.w-16),ph=Math.min(590/v.scale,v.h-24);
   let left=Math.max(v.ox+8,Math.min(r.left+r.width-pw,v.ox+v.w-pw-8));
   let top=r.top-ph-12;if(top<v.oy+8)top=Math.min(v.oy+v.h-ph-8,r.bottom+12);
   panel.style.left=left+'px';panel.style.top=Math.max(v.oy+8,top)+'px';panel.style.right='auto';panel.style.bottom='auto';
