@@ -123,8 +123,16 @@ export default {
           temperature: 0.2,
           stream: false
         });
-        const answer = typeof result === "string" ? result : result && (result.response || (result.choices && result.choices[0] && result.choices[0].message && result.choices[0].message.content) || result.output_text);
-        return Response.json({ ok: true, model: "@cf/zai-org/glm-4.7-flash", responseReceived: !!answer, preview: String(answer || "").slice(0, 120) }, { headers });
+        const answer = typeof result === "string" ? result : result && (result.response || (result.choices && result.choices[0] && result.choices[0].message && result.choices[0].message.content) || result.output_text || result.generated_text || result.text);
+        return Response.json({
+          ok: true,
+          model: "@cf/zai-org/glm-4.7-flash",
+          responseReceived: !!answer,
+          resultType: typeof result,
+          resultKeys: result && typeof result === "object" ? Object.keys(result).slice(0, 20) : [],
+          preview: String(answer || "").slice(0, 120),
+          rawPreview: JSON.stringify(result).slice(0, 900)
+        }, { headers });
       } catch (error) {
         console.error("Mitra AI diagnostic failed:", error && error.message || error);
         return Response.json({ ok: false, error: String(error && error.message || error).slice(0, 240) }, { status: 503, headers });
