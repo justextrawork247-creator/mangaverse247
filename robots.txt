@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://justextrawork247-creator.github.io/mangaverse247/sitemap.xml
