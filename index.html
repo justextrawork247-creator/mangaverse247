@@ -235,6 +235,34 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 
 
 /* Mahabharat uses the same desktop frame dimensions as Coming Soon. */
+/* MangaVerse Mitra chat widget */
+#mitraLauncher{position:fixed;right:22px;bottom:22px;z-index:9900;width:64px;height:64px;border:2px solid #f0ca7c;border-radius:50%;background:radial-gradient(circle at 35% 25%,#a95a2d,#3a1b10 70%);color:#fff0d0;box-shadow:0 8px 28px #000b,0 0 0 5px #d7a84c20;cursor:pointer;font:700 25px Georgia,serif;display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s}
+#mitraLauncher:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 35px #000b,0 0 0 7px #d7a84c28}
+#mitraLauncher span{font:700 9px Arial,sans-serif;letter-spacing:.08em;position:absolute;bottom:7px;background:#21120d;padding:2px 4px;border-radius:3px}
+#mitraPanel{position:fixed;right:22px;bottom:98px;z-index:9901;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 128px));min-height:390px;display:none;flex-direction:column;overflow:hidden;border:1px solid #bd8a48;border-radius:13px;background:#140d09;box-shadow:0 22px 65px #000c;color:#f7ead4;font-family:Arial,sans-serif}
+#mitraPanel.open{display:flex}
+#mitraHeader{display:flex;align-items:center;gap:10px;padding:13px 14px;background:linear-gradient(115deg,#472416,#21120c);border-bottom:1px solid #896136}
+#mitraAvatar{width:38px;height:38px;flex:0 0 38px;border:1px solid #e0b35f;border-radius:50%;display:grid;place-items:center;color:#ffe4a8;font:22px Georgia,serif;background:#2a160d}
+#mitraHeaderText{min-width:0;flex:1}
+#mitraHeaderText strong{display:block;font:700 14px Georgia,serif;color:#ffe8bd}
+#mitraHeaderText small{display:block;margin-top:4px;color:#d2b68a;font:10px Arial,sans-serif;letter-spacing:.04em}
+#mitraClose{width:32px;height:32px;border:1px solid #8a633b;border-radius:50%;background:#170e09;color:#f8e3bd;cursor:pointer;font-size:18px}
+#mitraMessages{flex:1;overflow:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.mitra-message{max-width:90%;padding:10px 12px;border:1px solid #674626;border-radius:11px;background:#24160f;color:#f6e7ce;font:13px/1.55 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.mitra-message.user{align-self:flex-end;background:#56301c;border-color:#a4773e;color:#fff0d5;border-bottom-right-radius:3px}
+.mitra-message.assistant{align-self:flex-start;border-bottom-left-radius:3px}
+.mitra-message.error{border-color:#975044;color:#f2c9b5}
+#mitraSuggestions{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 9px}
+#mitraSuggestions button{border:1px solid #8b653d;border-radius:20px;padding:7px 9px;background:#1b100b;color:#e8ca92;font:10px Arial,sans-serif;cursor:pointer}
+#mitraComposer{padding:10px 11px 11px;border-top:1px solid #68482c;background:#1a100b}
+#mitraInputRow{display:flex;align-items:flex-end;gap:8px}
+#mitraInput{flex:1;min-width:0;max-height:105px;min-height:42px;resize:none;border:1px solid #89633b;border-radius:8px;padding:10px;background:#0d0907;color:#fff0d4;font:13px/1.4 Arial,sans-serif;outline:none}
+#mitraInput:focus{border-color:#e2b96d}
+#mitraSend{height:42px;min-width:48px;border:1px solid #e4bd72;border-radius:8px;background:linear-gradient(120deg,#75401f,#3e1e11);color:#fff0d2;font:700 12px Arial,sans-serif;cursor:pointer}
+#mitraSend:disabled{opacity:.45;cursor:wait}
+#mitraDisclaimer{margin-top:7px;color:#9e8969;font:9px/1.4 Arial,sans-serif;text-align:center}
+@media(max-width:600px){#mitraLauncher{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:59px;height:59px}#mitraPanel{right:8px;bottom:calc(82px + env(safe-area-inset-bottom));width:calc(100vw - 16px);height:min(72dvh,620px);min-height:360px;max-height:calc(100dvh - 105px);border-radius:11px}}
+@media(prefers-reduced-motion:reduce){#mitraLauncher{transition:none}#mitraMessages{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -500,5 +528,51 @@ async function loadReader(){
 // Homepage discovery and last-read shortcut (saved locally on each reader's device).
 (()=>{const input=document.getElementById('mangaSearch'),out=document.getElementById('searchResults');if(input){input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();if(!q){out.textContent='';return}const matches=[];defaultParvas.forEach((n,i)=>{const v=siteConfig.volumes?.[i]?.name||n;if(v.toLowerCase().includes(q))matches.push(v)});(siteConfig.subvolumes||[]).forEach(v=>{if((v.name||'').toLowerCase().includes(q))matches.push(v.name)});characterList().forEach((v,i)=>{const n=characterItemName(v,i);if(n.toLowerCase().includes(q))matches.push(n)});out.textContent=matches.length?'Found: '+matches.slice(0,8).join(' · '):'No matching titles found yet.'})}const c=document.getElementById('continueReading');if(c){try{const saved=JSON.parse(localStorage.getItem('mv247-reading-progress')||'null');if(saved&&saved.page){c.classList.add('show');c.textContent='CONTINUE READING · PAGE '+saved.page+' ›';c.onclick=()=>{showView('reader');if(!readerStarted)loadReader().then(()=>{});}}}catch(e){}}})();
 loadRoadmap().then(loadArtwork).then(loadConfig).then(checkArchiveAndUnlock);
+</script>
+<div id="mitraWidget" aria-live="polite">
+  <button id="mitraLauncher" type="button" aria-label="Open MangaVerse Mitra chat" aria-expanded="false">ॐ<span>MITRA</span></button>
+  <section id="mitraPanel" role="dialog" aria-label="MangaVerse Mitra chat" aria-modal="false">
+    <header id="mitraHeader"><div id="mitraAvatar" aria-hidden="true">ॐ</div><div id="mitraHeaderText"><strong>MangaVerse Mitra</strong><small>Website guide · Mahabharat knowledge</small></div><button id="mitraClose" type="button" aria-label="Close chat">×</button></header>
+    <div id="mitraMessages" role="log" aria-live="polite" aria-relevant="additions"><div class="mitra-message assistant">Namaste! 🙏 Main MangaVerse Mitra hoon. Website par manga padhne mein help chahiye ya Mahabharat ke kisi character, event ya teaching ke baare mein poochna hai?</div></div>
+    <div id="mitraSuggestions"><button type="button" data-question="Manga kaise padhein?">How to read?</button><button type="button" data-question="Mahabharat ke 18 Parva samjhao.">18 Parvas</button><button type="button" data-question="Karna ki poori kahani samjhao.">Karna story</button></div>
+    <form id="mitraComposer"><div id="mitraInputRow"><textarea id="mitraInput" rows="1" maxlength="700" placeholder="Ask about Mahabharat or this website…" aria-label="Your question"></textarea><button id="mitraSend" type="submit">SEND</button></div><div id="mitraDisclaimer">AI answers can make mistakes. Different Mahabharata traditions may tell some details differently.</div></form>
+  </section>
+</div>
+<script>
+(()=> {
+ const workerUrl='https://shrill-brook-b183.justextrawork247.workers.dev';
+ const launcher=document.getElementById('mitraLauncher');
+ const panel=document.getElementById('mitraPanel');
+ const close=document.getElementById('mitraClose');
+ const messages=document.getElementById('mitraMessages');
+ const form=document.getElementById('mitraComposer');
+ const input=document.getElementById('mitraInput');
+ const send=document.getElementById('mitraSend');
+ const suggestions=document.getElementById('mitraSuggestions');
+ if(!launcher||!panel||!form||!input||!send||!messages)return;
+ let history=[];let busy=false;
+ const addMessage=(text,kind='assistant')=>{const node=document.createElement('div');node.className='mitra-message '+kind;node.textContent=String(text||'');messages.appendChild(node);messages.scrollTop=messages.scrollHeight;return node;};
+ const toggle=open=>{panel.classList.toggle('open',open);launcher.setAttribute('aria-expanded',String(open));if(open)setTimeout(()=>input.focus(),60);};
+ launcher.addEventListener('click',()=>toggle(!panel.classList.contains('open')));
+ close.addEventListener('click',()=>toggle(false));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&panel.classList.contains('open'))toggle(false);});
+ const sendQuestion=async raw=>{
+  const question=String(raw||'').trim();if(!question||busy)return;
+  if(!panel.classList.contains('open'))toggle(true);
+  busy=true;send.disabled=true;input.disabled=true;addMessage(question,'user');
+  const pending=addMessage('Mitra soch raha hai…','assistant');const prior=history.slice(-6);
+  try{
+   const response=await fetch(workerUrl+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:question,history:prior})});
+   const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Mitra abhi answer nahi de pa raha.');
+   pending.textContent=String(data.answer||'Mujhe is question ka clear answer nahi mila. Thoda alag tareeke se poochoge?');
+   history.push({role:'user',content:question},{role:'assistant',content:pending.textContent});history=history.slice(-8);
+  }catch(error){pending.classList.add('error');pending.textContent=error.message||'Connection issue. Please try again.';}
+  finally{busy=false;send.disabled=false;input.disabled=false;input.value='';input.style.height='auto';input.focus();messages.scrollTop=messages.scrollHeight;}
+ };
+ form.addEventListener('submit',event=>{event.preventDefault();sendQuestion(input.value);});
+ input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,105)+'px';});
+ input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();form.requestSubmit();}});
+ suggestions.addEventListener('click',event=>{const button=event.target.closest('button[data-question]');if(button){suggestions.style.display='none';sendQuestion(button.dataset.question);}});
+})();
 </script>
 </body></html>
