@@ -290,43 +290,7 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 @media(max-width:600px){#mitraLauncher{z-index:2!important}#mitraPanel{z-index:3!important}}
 
 
-/* Realistic lightweight page-turn overlay for the custom reader. */
-#bookMount{position:relative;perspective:1800px;isolation:isolate}
-.reader-spread{position:relative;z-index:1;transform-style:preserve-3d}
-.reader-flip-overlay{position:absolute;z-index:5;top:10px;bottom:10px;width:min(860px,calc(100% - 20px));max-width:860px;pointer-events:none;transform-style:preserve-3d;will-change:transform;box-shadow:0 12px 26px #0005}
-.reader-flip-overlay.desktop-flip{width:min(430px,calc((100% - 20px)/2))}
-.reader-flip-overlay.desktop-flip.flip-next{left:50%;transform-origin:left center;animation:mvPageTurnNext .68s cubic-bezier(.22,.72,.2,1) both}
-.reader-flip-overlay.desktop-flip.flip-prev{left:10px;transform-origin:right center;animation:mvPageTurnPrev .68s cubic-bezier(.22,.72,.2,1) both}
-.reader-flip-overlay.phone-flip{left:0;right:0;width:min(420px,100%);top:0;bottom:0}
-.reader-flip-overlay.phone-flip.flip-next{transform-origin:left center;animation:mvPageTurnNext .62s cubic-bezier(.22,.72,.2,1) both}
-.reader-flip-overlay.phone-flip.flip-prev{transform-origin:right center;animation:mvPageTurnPrev .62s cubic-bezier(.22,.72,.2,1) both}
-.reader-flip-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;background:#eee8d9;border:1px solid #9a7446}
-.reader-flip-face> .reader-page{width:100%;height:100%}
-.reader-flip-back{transform:rotateY(180deg)}
-.reader-flip-overlay.flip-next .reader-flip-front{box-shadow:inset -16px 0 20px -18px #160d08}
-.reader-flip-overlay.flip-prev .reader-flip-front{box-shadow:inset 16px 0 20px -18px #160d08}
-@keyframes mvPageTurnNext{0%{transform:rotateY(0deg);filter:brightness(1)}45%{filter:brightness(.82)}100%{transform:rotateY(-180deg);filter:brightness(1)}}
-@keyframes mvPageTurnPrev{0%{transform:rotateY(0deg);filter:brightness(1)}45%{filter:brightness(.82)}100%{transform:rotateY(180deg);filter:brightness(1)}}
-@media(max-width:700px){.reader-flip-overlay.desktop-flip{display:none}.reader-flip-overlay.phone-flip{top:0;bottom:0}}
-@media(prefers-reduced-motion:reduce){.reader-flip-overlay{animation-duration:.01ms!important}}
-
-/* Closed volume cover + open codex reader */
-#bookMount{perspective:2200px;transform-style:preserve-3d}
-.reader-closed-book{position:relative;display:block;width:min(390px,76vw);height:min(540px,calc(100% - 34px));min-height:300px;margin:auto;padding:0;border:0;background:transparent;cursor:pointer;perspective:1600px;transform:rotateY(-8deg);filter:drop-shadow(15px 20px 18px #0009);transition:transform .45s cubic-bezier(.2,.75,.2,1),filter .45s}
-.reader-closed-book:hover{transform:rotateY(-3deg) translateY(-5px);filter:drop-shadow(20px 26px 22px #000b)}
-.closed-book-spine{position:absolute;z-index:2;left:0;top:0;bottom:0;width:25px;background:linear-gradient(90deg,#160906,#8b4b25 30%,#3a1b10 76%,#160906);border:1px solid #d7aa63;border-right:2px solid #160906;box-shadow:inset 4px 0 8px #0009}
-.closed-book-cover{position:absolute;inset:0 0 0 22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:30px 18px 42px;border:2px solid #d7aa63;border-left:4px solid #6e351d;border-radius:2px 8px 8px 2px;background-color:#452316;background-size:cover;background-position:center;box-shadow:inset 0 0 0 7px #27130c,inset 0 0 0 9px #d5a65a88,inset -8px 0 12px #0007}
-.closed-book-cover:before{content:"";position:absolute;inset:14px 12px 14px 16px;border:1px solid #f2d18a99;box-shadow:inset 0 0 0 3px #27130c88;pointer-events:none}
-.closed-book-title,.closed-book-subtitle,.closed-book-open-hint{position:relative;z-index:1;color:#fff0cf;text-shadow:0 3px 8px #000;font-family:Georgia,serif;text-align:center}
-.closed-book-title{font-size:clamp(24px,4vw,38px);font-weight:bold;letter-spacing:.15em}
-.closed-book-subtitle{font:700 12px Arial,sans-serif;letter-spacing:.2em}
-.closed-book-open-hint{margin-top:20px;padding:10px 18px;border:1px solid #e8c477;background:#24130dcc;font:700 11px Arial,sans-serif;letter-spacing:.16em}
-.reader-spread{box-shadow:0 24px 48px #000b,0 0 0 5px #2b180f;transform-style:preserve-3d}
-.reader-spread.double-page{position:relative}
-.reader-spread.double-page:after{content:"";position:absolute;z-index:2;left:50%;top:0;bottom:0;width:20px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,#2a1a0c55,#fff8 35%,#5d452b66 52%,#fff7 70%,#2a1a0c55);box-shadow:0 0 12px #2a1a0c55}
-.reader-page{position:relative}
-/* Keep the original page-turn animation unchanged. */
-@media(max-width:700px){.reader-closed-book{width:min(330px,82vw);height:calc(100% - 22px);min-height:300px}.reader-spread.double-page:after{display:none}.reader-spread.single-page{box-shadow:0 18px 38px #000b,0 0 0 4px #2b180f}}
+/* Real interactive drag-to-turn page curl is handled by the PageFlip engine. */
 </style>
 </head>
 <body>
@@ -522,14 +486,13 @@ async function checkArchiveAndUnlock(){
   if(released){b.querySelector('p').textContent='Read the released manga pages';b.onclick=()=>{activeSubvolume=i+1;showView('reader');loadReader()}}
  });
 }
-let readerStarted=false,readerResizeHandler=null,readerProgressKey='',readerLoadToken=0,legacyPageBlobsPromise=null,readerObjectUrls=[];
-window.addEventListener('pageshow',event=>{if(event.persisted&&document.getElementById('reader')?.classList.contains('active')){destroyReader();loadReader()}});
+let pageFlip=null,readerStarted=false,readerResizeHandler=null,readerProgressKey='',readerLoadToken=0,legacyPageBlobsPromise=null,readerObjectUrls=[];
 async function getLegacyPageBlobs(){
  if(!legacyPageBlobsPromise)legacyPageBlobsPromise=(async()=>{
   const response=await fetch('mangaverse247-subvolume-1-1-pages.zip',{cache:'force-cache'});
   if(!response.ok)throw new Error('Manga archive unavailable');
   const zip=await JSZip.loadAsync(await response.arrayBuffer());
-  const names=Object.keys(zip.files).filter(n=>/^page-\d{2}\.jpg$/i.test(n)).sort();
+  const names=Object.keys(zip.files).filter(n=>/^page-\\d{2}\\.jpg$/i.test(n)).sort();
   return Promise.all(names.map(name=>zip.files[name].async('blob')));
  })().catch(error=>{legacyPageBlobsPromise=null;throw error});
  return legacyPageBlobsPromise;
@@ -541,6 +504,7 @@ function releaseReaderObjectUrls(){
 function destroyReader(){
  readerLoadToken++;
  if(readerResizeHandler){window.removeEventListener('resize',readerResizeHandler);readerResizeHandler=null}
+ if(pageFlip){try{pageFlip.destroy()}catch(e){}pageFlip=null}
  readerStarted=false;
  releaseReaderObjectUrls();
  const mount=document.getElementById('bookMount');
@@ -556,7 +520,7 @@ async function loadReader(){
  const isCurrent=()=>loadToken===readerLoadToken&&readerStarted&&document.getElementById('reader')?.classList.contains('active');
  const mount=document.getElementById('bookMount'),counter=document.getElementById('pageCount');
  const prev=document.getElementById('prevPage'),next=document.getElementById('nextPage');
- let pageSources=[],currentPage=0,portraitMode=null,resizeTimer=null;
+ let pageSources=[],savedIndex=0,portraitMode=null,resizeTimer=null,bookPages=[];
  try{
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   if(!isCurrent())return;
@@ -579,44 +543,66 @@ async function loadReader(){
    mount.innerHTML='<div class="book-loading"><strong>Pages coming soon</strong><span>There are no released pages for this subvolume yet.</span></div>';
    counter.textContent='Pages coming soon';prev.disabled=true;next.disabled=true;return;
   }
-  // Preload off-screen. Never attach the entire page collection to the reader DOM:
-  // that caused a brief flash of raw pages before the page-turn UI initialised.
   counter.textContent='Preparing your book…';
   await Promise.all(pageSources.map(src=>new Promise(resolve=>{
-   const image=new Image();image.onload=()=>resolve();image.onerror=()=>resolve();
-   image.src=src;
+   const image=new Image();image.onload=resolve;image.onerror=resolve;image.src=src;
    if(image.decode)image.decode().catch(()=>{}).finally(resolve);
   })));
   if(!isCurrent())return;
-  const coming={coming:true};
-  const bookPages=[...pageSources,coming];
-  try{
-   const saved=JSON.parse(localStorage.getItem(readerProgressKey)||'null');
-   if(saved&&Number.isFinite(Number(saved.pageIndex)))currentPage=Math.max(0,Math.min(bookPages.length-1,Number(saved.pageIndex)));
-  }catch(e){}
-  const saveProgress=()=>{
-   const pageNumber=Math.min(currentPage+1,bookPages.length);
-   try{
-    localStorage.setItem(readerProgressKey,JSON.stringify({pageIndex:currentPage,page:pageNumber,updatedAt:Date.now()}));
-    localStorage.setItem('mv247-reading-progress',JSON.stringify({book:'Mahabharat',volume:volumeNo,subvolume:subNo,page:pageNumber,pageIndex:currentPage,updatedAt:Date.now()}));
-   }catch(e){}
+  const makePage=(src,index)=>{
+   const page=document.createElement('div');page.className='page';
+   const image=document.createElement('img');image.src=src;image.alt='Mahabharata manga page '+(index+1);image.draggable=false;image.decoding='async';
+   image.onerror=()=>{image.classList.add('page-image-error');image.alt='Page '+(index+1)+' could not be loaded'};
+   page.appendChild(image);return page;
   };
-  const makePage=(item,index)=>{
-   const page=document.createElement('div');page.className='reader-page';
-   if(item&&item.coming){
-    page.classList.add('reader-coming');
-    page.innerHTML='<div class="coming-page"><div class="ornament">✦</div><h2>COMING SOON</h2><p>THE STORY CONTINUES</p><p>MORE PAGES WILL BE RELEASED SOON</p></div>';
-   }else{
-    const image=document.createElement('img');image.src=item;image.alt='Mahabharata manga page '+(index+1);image.draggable=false;image.decoding='async';
-    image.onerror=()=>{page.classList.add('reader-page-error');page.textContent='This page could not be loaded. Please check your connection.'};
-    page.appendChild(image);
-   }
+  const makeComingPage=()=>{
+   const page=document.createElement('div');page.className='page';
+   page.innerHTML='<div class="coming-page"><div class="ornament">✦</div><h2>COMING SOON</h2><p>THE STORY CONTINUES</p><p>MORE PAGES WILL BE RELEASED SOON</p></div>';
    return page;
   };
-  let flipBusy=false,bookIsOpen=false;
+  bookPages=pageSources.map(makePage);bookPages.push(makeComingPage());
+  try{const saved=JSON.parse(localStorage.getItem(readerProgressKey)||'null');if(saved&&Number.isFinite(Number(saved.pageIndex)))savedIndex=Math.max(0,Math.min(bookPages.length-1,Number(saved.pageIndex)))}catch(e){}
+  const update=()=>{
+   if(!isCurrent()||!pageFlip)return;
+   const index=pageFlip.getCurrentPageIndex();
+   const pageNumber=Math.min(index+1,pageSources.length+1);
+   counter.textContent=pageNumber<=pageSources.length?'Page '+pageNumber+' of '+pageSources.length:'COMING SOON';
+   try{
+    localStorage.setItem(readerProgressKey,JSON.stringify({pageIndex:index,page:pageNumber,updatedAt:Date.now()}));
+    localStorage.setItem('mv247-reading-progress',JSON.stringify({book:'Mahabharat',volume:volumeNo,subvolume:subNo,page:pageNumber,pageIndex:index,updatedAt:Date.now()}));
+   }catch(e){}
+   prev.disabled=index<=0;next.disabled=index>=bookPages.length-1;
+  };
+  const buildBook=(force=false)=>{
+   if(!isCurrent())return;
+   const phone=window.matchMedia('(max-width:700px)').matches;
+   if(!force&&portraitMode===phone)return;
+   if(pageFlip){try{savedIndex=pageFlip.getCurrentPageIndex();pageFlip.destroy()}catch(e){}pageFlip=null}
+   portraitMode=phone;
+   mount.innerHTML='';
+   // PageFlip receives fresh page nodes each time because it mutates its DOM.
+   bookPages.forEach(page=>mount.appendChild(page.cloneNode(true)));
+   const width=phone?330:420,height=phone?465:590;
+   mount.style.width=(phone?width:width*2)+'px';mount.style.height=height+'px';
+   pageFlip=new St.PageFlip(mount,{
+    width,height,size:'fixed',
+    minWidth:phone?260:340,maxWidth:phone?390:460,
+    minHeight:phone?365:470,maxHeight:phone?550:650,
+    showCover:false,usePortrait:phone,
+    drawShadow:true,maxShadowOpacity:.28,
+    flippingTime:650,autoSize:false,mobileScrollSupport:false,
+    startPage:Math.min(savedIndex,bookPages.length-1),
+    clickEventForward:true,useMouseEvents:true,swipeDistance:25,showPageCorners:true,
+    disableFlipByClick:false
+   });
+   pageFlip.loadFromHTML(mount.querySelectorAll('.page'));
+   pageFlip.on('flip',update);
+   update();
+   const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.disabled=false;
+  };
   const renderClosedBook=()=>{
    if(!isCurrent())return;
-   bookIsOpen=false;flipBusy=false;portraitMode=window.matchMedia('(max-width:700px)').matches;
+   if(pageFlip){try{pageFlip.destroy()}catch(e){}pageFlip=null}
    mount.innerHTML='';
    const cover=document.createElement('button');cover.type='button';cover.className='reader-closed-book';
    cover.setAttribute('aria-label','Open Subvolume '+volumeNo+'.'+subNo);
@@ -627,78 +613,27 @@ async function loadReader(){
    const subtitle=document.createElement('span');subtitle.className='closed-book-subtitle';subtitle.textContent='SUBVOLUME '+volumeNo+'.'+subNo;
    const hint=document.createElement('span');hint.className='closed-book-open-hint';hint.textContent='OPEN BOOK  ›';
    face.append(title,subtitle,hint);cover.append(spine,face);mount.appendChild(cover);
-   mount.style.width=portraitMode?'min(420px,100%)':'min(860px,100%)';
-   mount.style.height=portraitMode?'465px':'590px';
-   counter.textContent='Book cover · '+pageSources.length+' pages';
-   prev.disabled=true;next.disabled=true;
+   const phone=window.matchMedia('(max-width:700px)').matches;
+   mount.style.width=phone?'min(420px,100%)':'min(860px,100%)';mount.style.height=phone?'465px':'590px';
+   counter.textContent='Book cover · '+pageSources.length+' pages';prev.disabled=true;next.disabled=true;
    const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.disabled=true;
-   cover.addEventListener('click',()=>{if(!isCurrent())return;bookIsOpen=true;renderBook(false)});
+   cover.addEventListener('click',()=>{if(!isCurrent())return;savedIndex=0;buildBook(true)});
   };
-  const renderBook=(animate=false,direction='next')=>{
-   if(!isCurrent())return;
-   const phone=window.matchMedia('(max-width: 700px)').matches;
-   const perView=phone?1:2;
-   if(!phone)currentPage=Math.min(Math.max(0,Math.floor(currentPage/2)*2),Math.max(0,bookPages.length-1));
-   portraitMode=phone;
-   const spread=document.createElement('div');spread.className='reader-spread '+(phone?'single-page':'double-page');
-   const first=makePage(bookPages[currentPage],currentPage);spread.appendChild(first);
-   if(!phone){
-    const secondIndex=currentPage+1;
-    const second=secondIndex<bookPages.length?makePage(bookPages[secondIndex],secondIndex):makePage({coming:true},secondIndex);
-    spread.appendChild(second);
-   }
-   const previous=animate?mount.querySelector('.reader-spread'):null;
-   let flipOverlay=null;
-   if(animate&&previous){
-    const oldPage=previous.children[phone?0:(direction==='next'?1:0)];
-    const newPage=spread.children[phone?0:(direction==='next'?0:1)];
-    if(oldPage&&newPage){
-     flipOverlay=document.createElement('div');
-     flipOverlay.className='reader-flip-overlay '+(phone?'phone-flip ':'desktop-flip ')+(direction==='next'?'flip-next':'flip-prev');
-     const front=document.createElement('div');front.className='reader-flip-face reader-flip-front';front.appendChild(oldPage.cloneNode(true));
-     const back=document.createElement('div');back.className='reader-flip-face reader-flip-back';back.appendChild(newPage.cloneNode(true));
-     flipOverlay.append(front,back);
-    }
-   }
-   mount.innerHTML='';mount.appendChild(spread);
-   if(flipOverlay){
-    mount.appendChild(flipOverlay);flipBusy=true;
-    const finishFlip=()=>{if(!flipOverlay.isConnected)return;flipOverlay.remove();flipBusy=false;prev.disabled=currentPage<=0;next.disabled=currentPage+(portraitMode?1:2)>=bookPages.length};
-    flipOverlay.addEventListener('animationend',finishFlip,{once:true});
-    setTimeout(finishFlip,950);
-   }
-   mount.style.width=phone?'min(420px,100%)':'min(860px,100%)';
-   mount.style.height=phone?'465px':'590px';
-   counter.textContent='Page '+(currentPage+1)+'–'+Math.min(currentPage+perView,pageSources.length)+' of '+pageSources.length;
-   prev.disabled=currentPage<=0;next.disabled=currentPage+perView>=bookPages.length;
-   const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.disabled=false;
-   saveProgress();
-  };
-  prev.onclick=()=>{
-   if(flipBusy)return;
-   const step=portraitMode?1:2;
-   if(currentPage<=0)return;
-   currentPage=Math.max(0,currentPage-step);renderBook(true,'prev');
-  };
-  next.onclick=()=>{
-   if(flipBusy)return;
-   const step=portraitMode?1:2;
-   if(currentPage+step>=bookPages.length)return;
-   currentPage=Math.min(bookPages.length-1,currentPage+step);renderBook(true,'next');
-  };
+  prev.onclick=()=>{if(pageFlip)pageFlip.flipPrev()};
+  next.onclick=()=>{if(pageFlip)pageFlip.flipNext()};
   renderClosedBook();
-  const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.onclick=()=>{if(!flipBusy)renderClosedBook()};
+  const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.onclick=()=>renderClosedBook();
   readerResizeHandler=()=>{
    clearTimeout(resizeTimer);
-   resizeTimer=setTimeout(()=>{if(isCurrent()&&portraitMode!==window.matchMedia('(max-width: 700px)').matches)renderBook(false)},160);
+   resizeTimer=setTimeout(()=>{if(isCurrent())buildBook(false)},180);
   };
   window.addEventListener('resize',readerResizeHandler,{passive:true});
  }catch(err){
   if(loadToken!==readerLoadToken)return;
-  readerStarted=false;releaseReaderObjectUrls();
+  readerStarted=false;if(pageFlip){try{pageFlip.destroy()}catch(e){}pageFlip=null}
+  releaseReaderObjectUrls();
   mount.innerHTML='<div class="book-loading"><strong>Pages could not be opened</strong><span>Please check your connection and reopen this subvolume.</span></div>';
-  counter.textContent='Unable to load pages';
-  console.error('Manga reader failed:',err);
+  counter.textContent='Unable to load pages';console.error('Manga reader failed:',err);
  }
 }
 
