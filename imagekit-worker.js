@@ -104,6 +104,15 @@ function extractMitraText(value, depth = 0) {
 }
 
 
+function detectMitraLanguage(question) {
+  const q = String(question || "").trim();
+  if (/[\\u0900-\\u097F]/u.test(q)) return "Hindi in Devanagari script";
+  const words = (q.toLowerCase().match(/[a-z]+/g) || []);
+  const hindiMarkers = new Set(["kya","kaise","kaun","kyun","kab","kahan","hai","hain","tha","the","thi","ko","ka","ki","ke","se","mein","me","aur","batao","btao","samjhao","karo","kiska","kiske","unki","unka","iska","iske","mujhe","tum","aap","bapu","pita","mata","bhagwan","maa","shri","ji"]);
+  if (words.some(w => hindiMarkers.has(w))) return "Hinglish in Roman script";
+  return "English";
+}
+
 function cleanMitraAnswer(raw, question) {
   let answer = String(raw || "").replace(/\r/g, "").trim();
   // Collapse repeated n-gram loops produced by the model.
@@ -238,10 +247,11 @@ export default {
           const hasPages = subs.some((sub, i) => Number(pageIndex && pageIndex.Mahabharat && pageIndex.Mahabharat[String(volumeNumber)] && pageIndex.Mahabharat[String(volumeNumber)][String(i + 1)] || 0) > 0);
           return { number: volumeNumber, title: volume.name, status: volumeAllowed && hasPages ? "HAS RELEASED PAGE ENTRIES" : "COMING SOON / LOCKED", subvolumes: subSummary };
         });
+        const replyLanguage = detectMitraLanguage(question);
         const systemPrompt = [
           "You are MangaVerse Mitra, the official visitor assistant for Manga Verse 247.",
           "Your jobs: (1) help visitors use the public manga website; (2) answer comprehensive general questions about the Mahabharata.",
-          "LANGUAGE: reply in the same language and script as the user. Understand Roman Hindi/Hinglish. If the user writes Hinglish, reply naturally in Hinglish. If English, use English. If Hindi, use Hindi.",
+          "STRICT REPLY LANGUAGE: This question is classified as " + replyLanguage + ". You MUST answer entirely in that language and script. English question = English only. Roman Hindi/Hinglish question = natural Roman Hindi/Hinglish only. Devanagari Hindi question = Hindi in Devanagari only. Do not mix scripts or switch languages unless the user asks for translation. Keep proper names and scripture titles in their standard form.",
           "TONE AND ANSWER SHAPE: friendly, respectful, clear and useful. Answer the exact question first in 2-6 concise sentences unless the user asks for detail. Do not pad the answer, repeat words/phrases/sentences, echo the question, or produce unfinished loops. Before sending, check that every sentence adds new information. If uncertain, state the limit rather than inventing details.",
           "DEVOTIONAL RESPECT AND HINDU SCRIPTURES: Speak about Hindu deities and revered figures with sincere respect. Use respectful forms naturally: Bhagwan Shri Ram, Bhagwan Shri Krishna, Bhagwan Shiv, Maa Sita, Mata Parvati, Maa Durga, Shri Hanuman ji, Maharaj Dasharatha, Rani Kaushalya, Rishi/Sage honorifics. Never describe a revered deity dismissively as merely 'an epic's main character', and avoid slang, flippant wording or awkward English-Hindi mixing when discussing sacred figures.",
           "SHRI RAM ANSWER STANDARD: If asked 'Ram kaun hain?', answer in natural Hinglish: 'Bhagwan Shri Ram Hindu parampara mein atyant poojya hain. Vaishnava parampara mein unhein Bhagwan Vishnu ka saatvaan avatar maana jata hai. Ve Ramayana ke mukhya nayak aur Maryada Purushottam ke roop mein prasiddh hain.' Mention that traditions may differ where relevant. If asked who his father was, answer: 'Bhagwan Shri Ram ke pitashri Ayodhya ke Maharaj Dasharatha the, aur unki mata Rani Kaushalya thi.' Resolve short follow-ups such as 'unke bapu?' from the preceding question and use respectful kinship terms like pitashri.",
@@ -258,8 +268,8 @@ export default {
         ].join("\n\n");
         const messages = [{ role: "system", content: systemPrompt }, ...history, { role: "user", content: question }];
         const generated = await env.AI.run("@cf/zai-org/glm-4.7-flash", { messages, max_completion_tokens: 1200, temperature: 0.35, chat_template_kwargs: { enable_thinking: false }, stream: false });
-        let answer = extractMitraText(generated);
-        if (!answer) throw new Error("The AI model returned an empty answer.");
+        let answer = cleanMitraAnswer(extractMitraText(generated), question);
+        if (!answer) throw new Error("The AI model returned an empty or repetitive answer.");
         return Response.json({ answer: answer.slice(0, 7000), assistant: "MangaVerse Mitra" }, { headers });
       } catch (error) {
         const message = String(error && error.message || error);
