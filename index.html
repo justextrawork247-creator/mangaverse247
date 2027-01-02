@@ -309,6 +309,36 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 @keyframes mvPageTurnPrev{0%{transform:rotateY(0deg);filter:brightness(1)}45%{filter:brightness(.82)}100%{transform:rotateY(180deg);filter:brightness(1)}}
 @media(max-width:700px){.reader-flip-overlay.desktop-flip{display:none}.reader-flip-overlay.phone-flip{top:0;bottom:0}}
 @media(prefers-reduced-motion:reduce){.reader-flip-overlay{animation-duration:.01ms!important}}
+
+/* Closed volume cover + open codex reader */
+#bookMount{perspective:2200px;transform-style:preserve-3d}
+.reader-closed-book{position:relative;display:block;width:min(390px,76vw);height:min(540px,calc(100% - 34px));min-height:300px;margin:auto;padding:0;border:0;background:transparent;cursor:pointer;perspective:1600px;transform:rotateY(-8deg);filter:drop-shadow(15px 20px 18px #0009);transition:transform .45s cubic-bezier(.2,.75,.2,1),filter .45s}
+.reader-closed-book:hover{transform:rotateY(-3deg) translateY(-5px);filter:drop-shadow(20px 26px 22px #000b)}
+.closed-book-spine{position:absolute;z-index:2;left:0;top:0;bottom:0;width:25px;background:linear-gradient(90deg,#160906,#8b4b25 30%,#3a1b10 76%,#160906);border:1px solid #d7aa63;border-right:2px solid #160906;box-shadow:inset 4px 0 8px #0009}
+.closed-book-cover{position:absolute;inset:0 0 0 22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:30px 18px 42px;border:2px solid #d7aa63;border-left:4px solid #6e351d;border-radius:2px 8px 8px 2px;background-color:#452316;background-size:cover;background-position:center;box-shadow:inset 0 0 0 7px #27130c,inset 0 0 0 9px #d5a65a88,inset -8px 0 12px #0007}
+.closed-book-cover:before{content:"";position:absolute;inset:14px 12px 14px 16px;border:1px solid #f2d18a99;box-shadow:inset 0 0 0 3px #27130c88;pointer-events:none}
+.closed-book-title,.closed-book-subtitle,.closed-book-open-hint{position:relative;z-index:1;color:#fff0cf;text-shadow:0 3px 8px #000;font-family:Georgia,serif;text-align:center}
+.closed-book-title{font-size:clamp(24px,4vw,38px);font-weight:bold;letter-spacing:.15em}
+.closed-book-subtitle{font:700 12px Arial,sans-serif;letter-spacing:.2em}
+.closed-book-open-hint{margin-top:20px;padding:10px 18px;border:1px solid #e8c477;background:#24130dcc;font:700 11px Arial,sans-serif;letter-spacing:.16em}
+.reader-spread{box-shadow:0 24px 48px #000b,0 0 0 5px #2b180f;transform-style:preserve-3d}
+.reader-spread.double-page{position:relative}
+.reader-spread.double-page:after{content:"";position:absolute;z-index:2;left:50%;top:0;bottom:0;width:20px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,#2a1a0c55,#fff8 35%,#5d452b66 52%,#fff7 70%,#2a1a0c55);box-shadow:0 0 12px #2a1a0c55}
+.reader-page{position:relative}
+.reader-flip-overlay{overflow:visible;filter:drop-shadow(0 5px 9px #0008)}
+.reader-flip-face{border:0;box-shadow:inset 0 0 1px #6a4a2b}
+.reader-flip-front:after,.reader-flip-back:after{content:"";position:absolute;inset:0;pointer-events:none}
+.reader-flip-overlay.flip-next .reader-flip-front:after{background:linear-gradient(90deg,transparent 55%,#28170c18 76%,#140b0877 100%)}
+.reader-flip-overlay.flip-next .reader-flip-back:after{background:linear-gradient(270deg,transparent 45%,#fff8 100%)}
+.reader-flip-overlay.flip-prev .reader-flip-front:after{background:linear-gradient(270deg,transparent 55%,#28170c18 76%,#140b0877 100%)}
+.reader-flip-overlay.flip-prev .reader-flip-back:after{background:linear-gradient(90deg,transparent 45%,#fff8 100%)}
+.reader-flip-overlay.desktop-flip.flip-next{left:50%;transform-origin:left center;animation:mvPageTurnNext .82s cubic-bezier(.42,0,.18,1) both}
+.reader-flip-overlay.desktop-flip.flip-prev{left:10px;transform-origin:right center;animation:mvPageTurnPrev .82s cubic-bezier(.42,0,.18,1) both}
+.reader-flip-overlay.phone-flip.flip-next{animation:mvPageTurnNext .76s cubic-bezier(.42,0,.18,1) both}
+.reader-flip-overlay.phone-flip.flip-prev{animation:mvPageTurnPrev .76s cubic-bezier(.42,0,.18,1) both}
+@keyframes mvPageTurnNext{0%{transform:rotateY(0deg);filter:brightness(1)}22%{filter:brightness(.94)}52%{filter:brightness(.78)}78%{filter:brightness(.91)}100%{transform:rotateY(-180deg);filter:brightness(1)}}
+@keyframes mvPageTurnPrev{0%{transform:rotateY(0deg);filter:brightness(1)}22%{filter:brightness(.94)}52%{filter:brightness(.78)}78%{filter:brightness(.91)}100%{transform:rotateY(180deg);filter:brightness(1)}}
+@media(max-width:700px){.reader-closed-book{width:min(330px,82vw);height:calc(100% - 22px);min-height:300px}.reader-spread.double-page:after{display:none}.reader-spread.single-page{box-shadow:0 18px 38px #000b,0 0 0 4px #2b180f}}
 </style>
 </head>
 <body>
@@ -345,7 +375,7 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 <section id="characters" class="view"><div class="shell"><div class="nav"><div class="wordmark">Manga Verse 247</div><button class="back" onclick="showView(activeVolume===0?'subvolumes':'volumes')">← Back</button></div><div class="heading"><div class="eyebrow">Meet the Legends</div><h2>Character Introduction</h2><p>Discover the characters of the Mahabharata.</p></div><div id="characterEmpty" class="character-empty" hidden>Character photos will appear here soon. Add photos from Creator Studio → Pages &amp; layout → Character Introduction.</div><div id="characterStage" class="character-stage" hidden><img id="characterSlide" alt="Mahabharata character portrait"><div id="characterSlideName" class="character-slide-name"></div></div><div class="character-pagination"><button id="characterPrev" type="button">← Previous</button><span id="characterPageCount" class="smallnote">Photo 1 of 1</span><button id="characterPlay" type="button">▶ Slideshow</button><button id="characterNext" type="button">Next →</button></div><div class="footer">MANGAVERSE 247 · MEET THE CHARACTERS</div></div></section>
 <section id="reader" class="view"><div class="shell"><div class="nav"><div class="wordmark">Manga Verse 247</div><button class="back" onclick="showView('subvolumes')">← Subvolumes</button></div><div class="heading"><div class="eyebrow">Adi Parva · Subvolume 1.1</div><h2>The Manga Reader</h2><p>Turn the pages and continue your story.</p></div><div class="reader-wrap">
     <div id="bookMount" class="book-mount"><div class="book-loading"><strong>Opening Subvolume 1.1…</strong><span>Loading the original manga pages.</span></div></div>
-    <div class="reader-controls"><button id="prevPage" disabled>‹ Previous</button><span id="pageCount" class="smallnote">Loading pages…</span><button id="nextPage" disabled>Next ›</button></div>
+    <div class="reader-controls"><button id="closeBook" type="button" disabled>‹ Close book</button><button id="prevPage" disabled>‹ Previous</button><span id="pageCount" class="smallnote">Loading pages…</span><button id="nextPage" disabled>Next ›</button></div>
     <div class="smallnote reader-tip">You can turn pages for a book-like experience — use Next / Previous, swipe on mobile, or tap either page edge.</div>
   </div></div></div></section>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
@@ -386,7 +416,7 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
 const defaultParvas=['Adi Parva','Sabha Parva','Vana Parva','Virata Parva','Udyoga Parva','Bhishma Parva','Drona Parva','Karna Parva','Shalya Parva','Sauptika Parva','Stri Parva','Shanti Parva','Anushasana Parva','Ashvamedhika Parva','Ashramavasika Parva','Mausala Parva','Mahaprasthanika Parva','Svargarohana Parva'];
-let siteConfig={},roadmapData=null,activeVolume=0,activeSubvolume=1;
+let siteConfig={},roadmapData=null,activeVolume=0,activeSubvolume=1,readerCoverUrl='';
 function openVolume(i){activeVolume=i;activeSubvolume=1;const meta=roadmapData?.volumes?.[i];const title=siteConfig.volumes?.[i]?.name||meta?.name||defaultParvas[i]||('Volume '+(i+1));const head=document.querySelector('#subvolumes .heading');head.querySelector('.eyebrow').textContent='Volume '+(i+1)+' · '+(meta?.subvolumeCount||12)+' SUBVOLUMES';head.querySelector('h2').textContent=title;head.querySelector('p').textContent=(meta?.englishName||'')+' · '+(meta?.totalPages||600)+' planned pages. Select a released subvolume to read.';const entries=meta?.subvolumes||Array.from({length:12},(_,j)=>({id:(i+1)+'.'+(j+1),title:'Subvolume '+(i+1)+'.'+(j+1),description:'Story details will be added.',pageStart:j*50+1,pageEnd:(j+1)*50}));sg.innerHTML='';subButtons.length=0;entries.forEach((entry,j)=>{const knownReleased=i===0&&j===0;const b=document.createElement('button');b.className='tile subtile '+(knownReleased?'':'locked');b.disabled=!knownReleased;b.innerHTML='<span class="num"></span><span class="status">'+(knownReleased?'Available':'🔒 Locked')+'</span><h3></h3><p></p>';b.querySelector('.num').textContent='Pages '+entry.pageStart+'–'+entry.pageEnd+' · 50 pages';b.querySelector('h3').textContent=entry.title;b.querySelector('p').textContent=knownReleased?'Read the released manga pages':entry.description;b.onclick=()=>{activeSubvolume=j+1;showView('reader');loadReader()};sg.appendChild(b);subButtons.push(b)});showView('subvolumes');checkArchiveAndUnlock()}
 function showView(id){if(id!=='characters')stopCharacterSlideshow();if(id!=='reader'&&document.getElementById('reader')?.classList.contains('active'))destroyReader();document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');const shelf=document.getElementById('homeShelf');if(shelf)shelf.style.display=id==='home'?'block':'none';window.scrollTo({top:0,behavior:'smooth'})}
 let characterIndex=0,characterTimer=null;
@@ -476,7 +506,7 @@ function applyConfig(cfg){
  if(Array.isArray(cfg.volumes))cfg.volumes.forEach((v,i)=>{if(!volumeButtons[i]||!v)return;volumeButtons[i].querySelector('h3').textContent=v.name||defaultParvas[i];volumeButtons[i].querySelector('p').textContent=v.description||roadmapData?.volumes?.[i]?.englishName||'Coming when released';const cover=roleVolumes[String(i)]||v.image;if(cover)setImage(volumeButtons[i],cover),volumeButtons[i].classList.add('art-tile')});
  if(Array.isArray(cfg.subvolumes))cfg.subvolumes.forEach((v,i)=>{if(!subButtons[i]||!v)return;subButtons[i].querySelector('h3').textContent=v.name||('Subvolume 1.'+(i+1));subButtons[i].querySelector('p').textContent=v.description||roadmapData?.volumes?.[activeVolume]?.subvolumes?.[i]?.description||'Coming when released';if(v.image)setImage(subButtons[i],v.image),subButtons[i].classList.add('art-tile')});
 }
-async function loadArtwork(){try{const r=await fetch('mangaverse247-artwork-assets.zip',{cache:'no-store'});if(!r.ok)return;const z=await JSZip.loadAsync(await r.arrayBuffer());const get=async(n)=>{const f=z.file('assets/'+n);return f?URL.createObjectURL(await f.async('blob')):''};const home=await get('mahabharata-roadmap.jpg'),vol=await get('volume-1-adi-parva.jpg'),sub=await get('subvolume-1-1-cover.jpg');/* The homepage uses a clean bookshelf texture instead of a full-bleed image. */if(vol){setImage(volumeButtons[0],vol);volumeButtons[0].classList.add('art-tile')}if(sub){setImage(subButtons[0],sub);subButtons[0].classList.add('art-tile')}}catch(e){console.log('Optional artwork ZIP not uploaded yet')}}
+async function loadArtwork(){try{const r=await fetch('mangaverse247-artwork-assets.zip',{cache:'no-store'});if(!r.ok)return;const z=await JSZip.loadAsync(await r.arrayBuffer());const get=async(n)=>{const f=z.file('assets/'+n);return f?URL.createObjectURL(await f.async('blob')):''};const home=await get('mahabharata-roadmap.jpg'),vol=await get('volume-1-adi-parva.jpg'),sub=await get('subvolume-1-1-cover.jpg');/* The homepage uses a clean bookshelf texture instead of a full-bleed image. */if(vol){setImage(volumeButtons[0],vol);volumeButtons[0].classList.add('art-tile')}if(sub){readerCoverUrl=sub;setImage(subButtons[0],sub);subButtons[0].classList.add('art-tile')}}catch(e){console.log('Optional artwork ZIP not uploaded yet')}}
 async function loadRoadmap(){try{const r=await fetch('manga-roadmap.json?'+Date.now(),{cache:'no-store'});if(r.ok){roadmapData=await r.json();roadmapData.volumes.forEach((v,i)=>{if(volumeButtons[i])volumeButtons[i].querySelector('p').textContent=v.englishName+' · '+v.subvolumeCount+' sub-volumes · '+v.totalPages+' pages'});/* Keep the homepage visible on initial load. openVolume() runs only after the visitor selects a volume. */}}catch(e){console.log('Roadmap data unavailable; using built-in layout')}}
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==window.parent)return;const data=event.data;if(!data||data.type!=='MV_ADMIN_PREVIEW'||!data.config)return;try{applyConfig(data.config)}catch(error){console.warn('Admin live preview update failed',error)}});
 async function loadConfig(){try{const r=await fetch('site-config.json',{cache:'no-store'});if(r.ok)applyConfig(await r.json())}catch(e){console.log('Using default site settings')}}
@@ -595,14 +625,34 @@ async function loadReader(){
    }
    return page;
   };
-  let flipBusy=false;
+  let flipBusy=false,bookIsOpen=false;
+  const renderClosedBook=()=>{
+   if(!isCurrent())return;
+   bookIsOpen=false;flipBusy=false;portraitMode=window.matchMedia('(max-width:700px)').matches;
+   mount.innerHTML='';
+   const cover=document.createElement('button');cover.type='button';cover.className='reader-closed-book';
+   cover.setAttribute('aria-label','Open Subvolume '+volumeNo+'.'+subNo);
+   const spine=document.createElement('span');spine.className='closed-book-spine';
+   const face=document.createElement('span');face.className='closed-book-cover';
+   if(readerCoverUrl)face.style.backgroundImage='linear-gradient(180deg,#130a0870,#130a0840 48%,#130a08b8),url("'+readerCoverUrl+'")';
+   const title=document.createElement('span');title.className='closed-book-title';title.textContent='ADI PARVA';
+   const subtitle=document.createElement('span');subtitle.className='closed-book-subtitle';subtitle.textContent='SUBVOLUME '+volumeNo+'.'+subNo;
+   const hint=document.createElement('span');hint.className='closed-book-open-hint';hint.textContent='OPEN BOOK  ›';
+   face.append(title,subtitle,hint);cover.append(spine,face);mount.appendChild(cover);
+   mount.style.width=portraitMode?'min(420px,100%)':'min(860px,100%)';
+   mount.style.height=portraitMode?'465px':'590px';
+   counter.textContent='Book cover · '+pageSources.length+' pages';
+   prev.disabled=true;next.disabled=true;
+   const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.disabled=true;
+   cover.addEventListener('click',()=>{if(!isCurrent())return;bookIsOpen=true;renderBook(false)});
+  };
   const renderBook=(animate=false,direction='next')=>{
    if(!isCurrent())return;
    const phone=window.matchMedia('(max-width: 700px)').matches;
    const perView=phone?1:2;
    if(!phone)currentPage=Math.min(Math.max(0,Math.floor(currentPage/2)*2),Math.max(0,bookPages.length-1));
    portraitMode=phone;
-   const spread=document.createElement('div');spread.className='reader-spread '+(phone?'single-page':'double-page')+(animate?' page-arrive':'');
+   const spread=document.createElement('div');spread.className='reader-spread '+(phone?'single-page':'double-page');
    const first=makePage(bookPages[currentPage],currentPage);spread.appendChild(first);
    if(!phone){
     const secondIndex=currentPage+1;
@@ -612,7 +662,6 @@ async function loadReader(){
    const previous=animate?mount.querySelector('.reader-spread'):null;
    let flipOverlay=null;
    if(animate&&previous){
-    const oldIndex=direction==='next'?(phone?currentPage-1:currentPage-2):(phone?currentPage+1:currentPage+2);
     const oldPage=previous.children[phone?0:(direction==='next'?1:0)];
     const newPage=spread.children[phone?0:(direction==='next'?0:1)];
     if(oldPage&&newPage){
@@ -624,11 +673,17 @@ async function loadReader(){
     }
    }
    mount.innerHTML='';mount.appendChild(spread);
-   if(flipOverlay){mount.appendChild(flipOverlay);flipBusy=true;flipOverlay.addEventListener('animationend',()=>{flipOverlay.remove();flipBusy=false;prev.disabled=currentPage<=0;next.disabled=currentPage+(portraitMode?1:2)>=bookPages.length},{once:true});}
+   if(flipOverlay){
+    mount.appendChild(flipOverlay);flipBusy=true;
+    const finishFlip=()=>{if(!flipOverlay.isConnected)return;flipOverlay.remove();flipBusy=false;prev.disabled=currentPage<=0;next.disabled=currentPage+(portraitMode?1:2)>=bookPages.length};
+    flipOverlay.addEventListener('animationend',finishFlip,{once:true});
+    setTimeout(finishFlip,950);
+   }
    mount.style.width=phone?'min(420px,100%)':'min(860px,100%)';
    mount.style.height=phone?'465px':'590px';
-   counter.textContent='Page '+(currentPage+1)+'–'+Math.min(currentPage+perView,bookPages.length-1+1)+' of '+pageSources.length;
+   counter.textContent='Page '+(currentPage+1)+'–'+Math.min(currentPage+perView,pageSources.length)+' of '+pageSources.length;
    prev.disabled=currentPage<=0;next.disabled=currentPage+perView>=bookPages.length;
+   const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.disabled=false;
    saveProgress();
   };
   prev.onclick=()=>{
@@ -643,7 +698,8 @@ async function loadReader(){
    if(currentPage+step>=bookPages.length)return;
    currentPage=Math.min(bookPages.length-1,currentPage+step);renderBook(true,'next');
   };
-  renderBook(false);
+  renderClosedBook();
+  const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.onclick=()=>{if(!flipBusy)renderClosedBook()};
   readerResizeHandler=()=>{
    clearTimeout(resizeTimer);
    resizeTimer=setTimeout(()=>{if(isCurrent()&&portraitMode!==window.matchMedia('(max-width: 700px)').matches)renderBook(false)},160);
