@@ -553,15 +553,26 @@ async function loadReader(){
    counter.textContent='Pages coming soon';prev.disabled=true;next.disabled=true;return;
   }
   counter.textContent='Preparing your book…';
-  await Promise.all(pageSources.map(src=>new Promise(resolve=>{
-   const image=new Image();image.onload=resolve;image.onerror=resolve;image.src=src;
-   if(image.decode)image.decode().catch(()=>{}).finally(resolve);
+  const imageLoadResults=await Promise.all(pageSources.map(src=>new Promise(resolve=>{
+   const image=new Image();let settled=false;
+   const finish=ok=>{if(settled)return;settled=true;resolve({src,ok})};
+   image.onload=()=>finish(true);image.onerror=()=>finish(false);
+   image.src=src;
+   if(image.complete)finish(image.naturalWidth>0);
+   setTimeout(()=>finish(false),15000);
   })));
+  if(!isCurrent())return;
+  const failedImages=imageLoadResults.filter(result=>!result.ok).length;
+  console.info('Manga reader image check:',pageSources.length-failedImages,'of',pageSources.length,'pages loaded.');
   if(!isCurrent())return;
   const makePage=(src,index)=>{
    const page=document.createElement('div');page.className='page';
    const image=document.createElement('img');image.src=src;image.alt='Mahabharata manga page '+(index+1);image.draggable=false;image.decoding='async';
-   image.onerror=()=>{image.classList.add('page-image-error');image.alt='Page '+(index+1)+' could not be loaded'};
+   image.onerror=()=>{
+    const error=document.createElement('div');error.className='reader-page-error';
+    error.textContent='Page '+(index+1)+' could not be loaded. Please check your connection and reopen the book.';
+    page.replaceChildren(error);
+   };
    page.appendChild(image);return page;
   };
   const makeComingPage=()=>{
@@ -593,6 +604,7 @@ async function loadReader(){
    bookPages.forEach(page=>mount.appendChild(page.cloneNode(true)));
    const width=phone?330:420,height=phone?465:590;
    mount.style.width=(phone?width:width*2)+'px';mount.style.height=height+'px';
+   if(!window.St||typeof window.St.PageFlip!=='function')throw new Error('The page-turn engine did not load. Please refresh and try again.');
    pageFlip=new St.PageFlip(mount,{
     width,height,size:'fixed',
     minWidth:phone?260:340,maxWidth:phone?390:460,
@@ -604,7 +616,9 @@ async function loadReader(){
     clickEventForward:true,useMouseEvents:true,swipeDistance:25,showPageCorners:true,
     disableFlipByClick:false
    });
-   pageFlip.loadFromHTML(mount.querySelectorAll('.page'));
+   const pageNodes=Array.from(mount.querySelectorAll('.page'));
+   if(pageNodes.length!==bookPages.length)throw new Error('The reader did not prepare every manga page.');
+   pageFlip.loadFromHTML(pageNodes);
    pageFlip.on('flip',update);
    update();
    const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.disabled=false;
