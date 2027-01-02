@@ -107,10 +107,26 @@ function extractMitraText(value, depth = 0) {
 function detectMitraLanguage(question) {
   const q = String(question || "").trim();
   if (/[\\u0900-\\u097F]/u.test(q)) return "Hindi in Devanagari script";
-  const words = (q.toLowerCase().match(/[a-z]+/g) || []);
-  const hindiMarkers = new Set(["kya","kaise","kaun","kyun","kab","kahan","hai","hain","tha","the","thi","ko","ka","ki","ke","se","mein","me","aur","batao","btao","samjhao","karo","kiska","kiske","unki","unka","iska","iske","mujhe","tum","aap","bapu","pita","mata","bhagwan","maa","shri","ji"]);
-  if (words.some(w => hindiMarkers.has(w))) return "Hinglish in Roman script";
-  return "English";
+  const words = q.toLowerCase().match(/[a-z]+/g) || [];
+  const hindiGrammarMarkers = new Set([
+    "kya","kaise","kaun","kyun","kab","kahan","hai","hain","tha","the","thi",
+    "ko","ka","ki","ke","se","mein","aur","batao","btao","samjhao","karo",
+    "kiska","kiske","unki","unka","iska","iske","mujhe","tum","aap","bapu","pita"
+  ]);
+  return words.some(word => hindiGrammarMarkers.has(word))
+    ? "Hinglish in Roman script"
+    : "English";
+}
+
+function answerMatchesMitraLanguage(answer, language) {
+  const text = String(answer || "");
+  const devanagariCount = (text.match(/[\\u0900-\\u097F]/gu) || []).length;
+  const letterCount = (text.match(/[\\p{L}]/gu) || []).length;
+  if (language === "Hindi in Devanagari script") {
+    return devanagariCount >= 4 && devanagariCount / Math.max(1, letterCount) >= 0.22;
+  }
+  // English and Roman Hinglish must never contain stray Devanagari characters.
+  return devanagariCount === 0;
 }
 
 function cleanMitraAnswer(raw, question) {
@@ -269,7 +285,26 @@ export default {
         const messages = [{ role: "system", content: systemPrompt }, ...history, { role: "user", content: question }];
         const generated = await env.AI.run("@cf/zai-org/glm-4.7-flash", { messages, max_completion_tokens: 1200, temperature: 0.35, chat_template_kwargs: { enable_thinking: false }, stream: false });
         let answer = cleanMitraAnswer(extractMitraText(generated), question);
-        if (!answer) throw new Error("The AI model returned an empty or repetitive answer.");
+        if (!answer || !answerMatchesMitraLanguage(answer, replyLanguage)) {
+          const retryMessages = [
+            { role: "system", content: systemPrompt + "\\n\\nFINAL LANGUAGE CHECK: Output ONLY " + replyLanguage + ". Do not mix scripts. Do not include any Devanagari characters for English or Roman Hinglish. For Devanagari Hindi, write the answer in Devanagari. If a term has no natural translation, use its standard spelling in the required script. Return only the answer." },
+            ...history,
+            { role: "user", content: question }
+          ];
+          const retry = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
+            messages: retryMessages,
+            max_completion_tokens: 1000,
+            temperature: 0.15,
+            chat_template_kwargs: { enable_thinking: false },
+            stream: false
+          });
+          answer = cleanMitraAnswer(extractMitraText(retry), question);
+        }
+        if (!answer || !answerMatchesMitraLanguage(answer, replyLanguage)) {
+          if (replyLanguage === "English") answer = "I’m sorry, I can’t provide a reliable answer in English right now. Please try asking again.";
+          else if (replyLanguage === "Hindi in Devanagari script") answer = "क्षमा कीजिए, मैं अभी इसका विश्वसनीय उत्तर हिंदी में नहीं दे पा रहा हूँ। कृपया थोड़ी देर बाद फिर पूछें।";
+          else answer = "Maaf kijiye, main abhi iska bharosemand jawab Hinglish mein nahi de pa raha. Kripya thodi der baad dobara poochhein.";
+        }
         return Response.json({ answer: answer.slice(0, 7000), assistant: "MangaVerse Mitra" }, { headers });
       } catch (error) {
         const message = String(error && error.message || error);
