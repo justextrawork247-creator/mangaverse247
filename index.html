@@ -359,7 +359,7 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
   });
  })();
  if('serviceWorker' in navigator && location.protocol==='https:'){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('App offline shell registration failed',err)));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=20270102-reader-v17',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('App offline shell registration failed',err)));
  }
 
 </script>
@@ -485,6 +485,7 @@ async function checkArchiveAndUnlock(){
  });
 }
 let readerStarted=false,readerResizeHandler=null,readerProgressKey='',readerLoadToken=0,legacyPageBlobsPromise=null,readerObjectUrls=[];
+window.addEventListener('pageshow',event=>{if(event.persisted&&document.getElementById('reader')?.classList.contains('active')){destroyReader();loadReader()}});
 async function getLegacyPageBlobs(){
  if(!legacyPageBlobsPromise)legacyPageBlobsPromise=(async()=>{
   const response=await fetch('mangaverse247-subvolume-1-1-pages.zip',{cache:'force-cache'});
