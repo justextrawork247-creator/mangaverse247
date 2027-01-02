@@ -487,6 +487,9 @@ async function loadReader(){
  const mount=document.getElementById('bookMount'),counter=document.getElementById('pageCount');
  const prev=document.getElementById('prevPage'),next=document.getElementById('nextPage');
  try{
+  // Wait until the reader view is visible before measuring/initialising the page-flip canvas.
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  if(!isCurrent())return;
   const volumeNo=activeVolume+1,subNo=activeSubvolume;
   readerProgressKey='mv247-progress-mahabharat-v'+volumeNo+'-s'+subNo;
   const pages=[];
@@ -529,7 +532,10 @@ async function loadReader(){
    if(!force&&portraitMode===phone)return;
    if(pageFlip){savedIndex=pageFlip.getCurrentPageIndex();try{pageFlip.destroy()}catch(e){}pageFlip=null}
    portraitMode=phone;
-   mount.innerHTML='';elements.forEach(el=>mount.appendChild(el));
+   // PageFlip mutates supplied DOM nodes. Recreate them for every instance,
+   // including Back → Reopen and orientation changes.
+   mount.innerHTML='';
+   elements.map(el=>el.cloneNode(true)).forEach(el=>mount.appendChild(el));
    const w=phone?330:420,h=phone?465:590;
    mount.style.width=(phone?w:2*w)+'px';mount.style.height=h+'px';
    pageFlip=new St.PageFlip(mount,{
