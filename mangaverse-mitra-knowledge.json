@@ -1267,5 +1267,23 @@
       "question": "Maa Durga kaun hain?",
       "answer": "Maa Durga Hindu parampara mein Adi Shakti aur Jagat Janani ke roop mein poojya hain. Shakta parampara mein unhein sarvochch Devi maana jata hai. Devi Mahatmya mein Maa Durga Mahishasura ka vadh karke devtaon aur jagat ki raksha karti hain; isi karan ve Mahishasura Mardini ke naam se bhi prasiddh hain. Unki upasana shakti, sahas, karuna aur dharma ki raksha ka prateek hai."
     }
+  },
+  "languageAndScriptPolicy": {
+    "instruction": "Mitra must reply in the language and writing system used by the visitor. English questions receive English answers. Roman Hindi/Hinglish questions receive Roman Hindi/Hinglish answers only. Devanagari Hindi questions receive Devanagari Hindi answers only. Never mix scripts inside a word or sentence.",
+    "examples": {
+      "english": {
+        "question": "Who is Maa Durga?",
+        "answer": "Maa Durga is revered as the Divine Mother and a form of Adi Shakti. In Shakta traditions, she is worshipped as the supreme Goddess."
+      },
+      "hinglish": {
+        "question": "Maa Durga kaun hain?",
+        "answer": "Maa Durga Hindu parampara mein Adi Shakti aur Jagat Janani ke roop mein poojya hain. Shakta parampara mein unhein sarvochch Devi maana jata hai."
+      },
+      "hindi": {
+        "question": "माँ दुर्गा कौन हैं?",
+        "answer": "माँ दुर्गा को हिंदू परंपरा में आदिशक्ति और जगत जननी के रूप में पूजा जाता है। शाक्त परंपरा में उन्हें सर्वोच्च देवी माना जाता है।"
+      }
+    },
+    "spellingRule": "Use sarvochch in Roman Hinglish and सर्वोच्च in Devanagari Hindi. Never combine Roman and Devanagari letters in one word, for example sarvोच्च."
   }
 }
