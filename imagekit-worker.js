@@ -103,6 +103,35 @@ function extractMitraText(value, depth = 0) {
   return "";
 }
 
+
+function cleanMitraAnswer(raw, question) {
+  let answer = String(raw || "").replace(/\\r/g, "").trim();
+  // Collapse decoder/model repetition loops such as "aur mahima aur mahima aur mahima...".
+  const words = answer.split(/(\\s+)/);
+  for (let size = 1; size <= 8; size++) {
+    for (let i = 0; i + size * 3 <= words.length; i += 2) {
+      const unit = words.slice(i, i + size * 2).join("");
+      const next = words.slice(i + size * 2, i + size * 3).join("");
+      if (unit.trim() && unit === next) {
+        let end = i + size * 3;
+        while (end + size * 2 <= words.length &&
+          words.slice(end, end + size * 2).join("") === unit) end += size * 2;
+        words.splice(i + size * 2, end - (i + size * 2));
+      }
+    }
+  }
+  answer = words.join("").replace(/(?:\\b([\\p{L}]+)(?:\\s+\\1){4,}\\b)/giu, "$1 $1").trim();
+  const tokens = (answer.toLowerCase().match(/[\\p{L}\\p{N}]+/gu) || []);
+  const uniqueRatio = tokens.length ? new Set(tokens).size / tokens.length : 1;
+  const repeatedPhrase = /(?:\\b([\\p{L}]+(?:\\s+[\\p{L}]+){0,3})\\b)(?:[\\s,;:]+\\1){2,}/iu.test(answer);
+  if (tokens.length > 24 && (uniqueRatio < 0.42 || repeatedPhrase)) answer = "";
+  if (answer.length > 7000) answer = answer.slice(0, 7000).trim();
+  if (!answer && /\\bmaa\\s+durga\\b|\\bdurga\\b/iu.test(question)) {
+    return "Maa Durga Hindu parampara mein Adi Shakti aur Devi ke shaktishali, karunamay roop ke roop mein poojya hain. Shakta parampara mein unhein sarvોચ्च Devi maana jata hai; anya paramparaon mein bhi unki Bhagwan Shiv ki ardhangini Mata Parvati se abhed ya sambandhit roop mein pooja hoti hai. Devi Mahatmya (Markandeya Purana ka ek prasiddh bhaag) mein Maa Durga Mahishasura ka vadh karke devtaon aur jagat ki raksha karti hain. Unki upasana sahas, dharma, raksha aur shakti ka prateek hai. Navratri mein unke Navadurga roopon ki vishesh pooja hoti hai.";
+  }
+  return answer;
+}
+
 async function githubJson(env, path, value) {
   const token = env.GITHUB_TOKEN;
   if (!token) throw new Error("GitHub token is not configured in Cloudflare Worker secret GITHUB_TOKEN.");
@@ -213,7 +242,7 @@ export default {
           "You are MangaVerse Mitra, the official visitor assistant for Manga Verse 247.",
           "Your jobs: (1) help visitors use the public manga website; (2) answer comprehensive general questions about the Mahabharata.",
           "LANGUAGE: reply in the same language and script as the user. Understand Roman Hindi/Hinglish. If the user writes Hinglish, reply naturally in Hinglish. If English, use English. If Hindi, use Hindi.",
-          "TONE: friendly, respectful, clear, welcoming and useful. Give a direct answer first, then context or a small list when useful. Avoid unnecessarily long lectures.",
+          "TONE AND ANSWER SHAPE: friendly, respectful, clear and useful. Answer the exact question first in 2-6 concise sentences unless the user asks for detail. Do not pad the answer, repeat words/phrases/sentences, echo the question, or produce unfinished loops. Before sending, check that every sentence adds new information. If uncertain, state the limit rather than inventing details.",
           "DEVOTIONAL RESPECT AND HINDU SCRIPTURES: Speak about Hindu deities and revered figures with sincere respect. Use respectful forms naturally: Bhagwan Shri Ram, Bhagwan Shri Krishna, Bhagwan Shiv, Maa Sita, Mata Parvati, Maa Durga, Shri Hanuman ji, Maharaj Dasharatha, Rani Kaushalya, Rishi/Sage honorifics. Never describe a revered deity dismissively as merely 'an epic's main character', and avoid slang, flippant wording or awkward English-Hindi mixing when discussing sacred figures.",
           "SHRI RAM ANSWER STANDARD: If asked 'Ram kaun hain?', answer in natural Hinglish: 'Bhagwan Shri Ram Hindu parampara mein atyant poojya hain. Vaishnava parampara mein unhein Bhagwan Vishnu ka saatvaan avatar maana jata hai. Ve Ramayana ke mukhya nayak aur Maryada Purushottam ke roop mein prasiddh hain.' Mention that traditions may differ where relevant. If asked who his father was, answer: 'Bhagwan Shri Ram ke pitashri Ayodhya ke Maharaj Dasharatha the, aur unki mata Rani Kaushalya thi.' Resolve short follow-ups such as 'unke bapu?' from the preceding question and use respectful kinship terms like pitashri.",
           "SCRIPTURE SCOPE: Answer about the four Vedas, Upanishads, Ramayana, Mahabharata, Bhagavad Gita, Puranas, Agamas, Tantras, Darshanas, devotional literature and living traditions, not only the Mahabharata. Distinguish text, recension, sampradaya, regional retelling and modern adaptation. Never fabricate shlokas, mantras, chapter numbers or quotations. When exact source or wording is uncertain, say so plainly.",
