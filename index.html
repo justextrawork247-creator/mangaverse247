@@ -563,7 +563,7 @@ async function loadReader(){
  const isCurrent=()=>loadToken===readerLoadToken&&readerStarted&&document.getElementById('reader')?.classList.contains('active');
  const mount=document.getElementById('bookMount'),counter=document.getElementById('pageCount');
  const prev=document.getElementById('prevPage'),next=document.getElementById('nextPage');
- let pageSources=[],savedIndex=0,portraitMode=null,resizeTimer=null;
+ let pageSources=[],savedIndex=0,portraitMode=null,resizeTimer=null,bookIsOpen=false;
  try{
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   if(!isCurrent())return;
@@ -578,7 +578,7 @@ async function loadReader(){
    try{const mr=await fetch(manifestPath,{cache:'force-cache'});if(!isCurrent())return;if(mr.ok){const manifest=await mr.json();if(!isCurrent())return;configured=Array.isArray(manifest.pages)?manifest.pages.sort((a,b)=>Number(a.page)-Number(b.page)):[]}}catch(e){}
   }
   if(configured.length){
-   for(const item of configured)if(item&&typeof item.path==='string')pageSources.push(item.path.startsWith('/')?'.'+item.path:item.path);
+   for(const item of configured)if(item&&typeof item.path==='string'){const pagePath=item.path.startsWith('/')?'.'+item.path:item.path;const coverPath=readerCoverUrl?new URL(readerCoverUrl,location.href).pathname:'';const candidatePath=new URL(pagePath,location.href).pathname;if(!coverPath||candidatePath!==coverPath)pageSources.push(pagePath)}
   }else if(volumeNo===1&&subNo===1){
    try{
     const blobs=await getLegacyPageBlobs();if(!isCurrent())return;
@@ -611,7 +611,7 @@ async function loadReader(){
    '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1180" viewBox="0 0 840 1180"><rect width="840" height="1180" fill="#eee8d9"/><rect x="30" y="30" width="780" height="1120" fill="none" stroke="#9a7446" stroke-width="3"/><text x="420" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#65472b">PAGE '+pageNumber+' UNAVAILABLE</text><text x="420" y="590" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#65472b">PLEASE CHECK YOUR CONNECTION</text></svg>'
   );
   const buildBook=(force=false)=>{
-   if(!isCurrent())return;
+   if(!isCurrent()||!bookIsOpen)return;
    const phone=window.matchMedia('(max-width:700px)').matches;
    if(!force&&portraitMode===phone)return;
    if(pageFlip){try{savedIndex=pageFlip.getCurrentPageIndex();pageFlip.destroy()}catch(e){}pageFlip=null}
@@ -652,8 +652,10 @@ async function loadReader(){
   };
   const renderClosedBook=()=>{
    if(!isCurrent())return;
-   if(pageFlip){try{pageFlip.destroy()}catch(e){}pageFlip=null}
-   mount.innerHTML='';
+   bookIsOpen=false;
+   if(pageFlip){try{savedIndex=pageFlip.getCurrentPageIndex()}catch(e){}try{pageFlip.destroy()}catch(e){}pageFlip=null}
+   portraitMode=null;
+   mount.replaceChildren();
    const cover=document.createElement('button');cover.type='button';cover.className='reader-closed-book';
    cover.setAttribute('aria-label','Open Subvolume '+volumeNo+'.'+subNo);
    const face=document.createElement('span');face.className='closed-book-cover';
@@ -665,15 +667,15 @@ async function loadReader(){
    mount.style.width=phone?'min(420px,100%)':'min(860px,100%)';mount.style.height=phone?'465px':'590px';
    counter.textContent='Cover page · '+pageSources.length+' pages';prev.disabled=true;next.disabled=true;
    const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.disabled=true;
-   cover.addEventListener('click',()=>{if(!isCurrent())return;savedIndex=0;buildBook(true)});
+   cover.addEventListener('click',()=>{if(!isCurrent()||bookIsOpen)return;bookIsOpen=true;savedIndex=0;buildBook(true)});
   };
   prev.onclick=()=>{if(pageFlip)pageFlip.flipPrev()};
   next.onclick=()=>{if(pageFlip)pageFlip.flipNext()};
   renderClosedBook();
-  const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.onclick=()=>renderClosedBook();
+  const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.onclick=()=>{if(bookIsOpen)renderClosedBook()};
   readerResizeHandler=()=>{
    clearTimeout(resizeTimer);
-   resizeTimer=setTimeout(()=>{if(isCurrent())buildBook(false)},180);
+   resizeTimer=setTimeout(()=>{if(isCurrent()&&bookIsOpen)buildBook(false)},180);
   };
   window.addEventListener('resize',readerResizeHandler,{passive:true});
  }catch(err){
