@@ -617,6 +617,10 @@ loadRoadmap().then(loadArtwork).then(loadConfig).then(checkArchiveAndUnlock);
   if(movedLauncher){try{const r=launcher.getBoundingClientRect();localStorage.setItem('mv247-mitra-position',JSON.stringify({x:r.left,y:r.top}))}catch(e){}}
  };
  launcher.addEventListener('pointerup',finishDrag);launcher.addEventListener('pointercancel',finishDrag);
+ const refreshMitraPosition=()=>{clampLauncher();if(panel.classList.contains('open'))placePanel()};
+ window.addEventListener('resize',refreshMitraPosition,{passive:true});
+ window.visualViewport?.addEventListener('resize',refreshMitraPosition,{passive:true});
+ window.visualViewport?.addEventListener('scroll',refreshMitraPosition,{passive:true});
  launcher.addEventListener('click',()=>{if(movedLauncher){movedLauncher=false;return}toggle(!panel.classList.contains('open'))});
  close.addEventListener('click',()=>toggle(false));
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&panel.classList.contains('open'))toggle(false);});
