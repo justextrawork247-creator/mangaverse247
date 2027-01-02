@@ -529,7 +529,7 @@ async function loadReader(){
  const isCurrent=()=>loadToken===readerLoadToken&&readerStarted&&document.getElementById('reader')?.classList.contains('active');
  const mount=document.getElementById('bookMount'),counter=document.getElementById('pageCount');
  const prev=document.getElementById('prevPage'),next=document.getElementById('nextPage');
- let pageSources=[],savedIndex=0,portraitMode=null,resizeTimer=null,bookPages=[];
+ let pageSources=[],savedIndex=0,portraitMode=null,resizeTimer=null;
  try{
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   if(!isCurrent())return;
@@ -565,23 +565,11 @@ async function loadReader(){
   const failedImages=imageLoadResults.filter(result=>!result.ok).length;
   console.info('Manga reader image check:',pageSources.length-failedImages,'of',pageSources.length,'pages loaded.');
   if(!isCurrent())return;
-  const makePage=(src,index)=>{
-   const page=document.createElement('div');page.className='page';
-   const image=document.createElement('img');image.src=src;image.alt='Mahabharata manga page '+(index+1);image.draggable=false;image.decoding='async';
-   image.onerror=()=>{
-    const error=document.createElement('div');error.className='reader-page-error';
-    error.textContent='Page '+(index+1)+' could not be loaded. Please check your connection and reopen the book.';
-    page.replaceChildren(error);
-   };
-   page.appendChild(image);return page;
-  };
-  const makeComingPage=()=>{
-   const page=document.createElement('div');page.className='page';
-   page.innerHTML='<div class="coming-page"><div class="ornament">✦</div><h2>COMING SOON</h2><p>THE STORY CONTINUES</p><p>MORE PAGES WILL BE RELEASED SOON</p></div>';
-   return page;
-  };
-  bookPages=pageSources.map(makePage);bookPages.push(makeComingPage());
-  try{const saved=JSON.parse(localStorage.getItem(readerProgressKey)||'null');if(saved&&Number.isFinite(Number(saved.pageIndex)))savedIndex=Math.max(0,Math.min(bookPages.length-1,Number(saved.pageIndex)))}catch(e){}
+  const comingSoonSvg='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(
+   '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1180" viewBox="0 0 840 1180"><defs><radialGradient id="g"><stop stop-color="#f8edcf"/><stop offset="1" stop-color="#d9c49b"/></radialGradient></defs><rect width="840" height="1180" fill="url(#g)"/><rect x="32" y="32" width="776" height="1116" fill="none" stroke="#9b6a2c" stroke-width="3"/><text x="420" y="500" text-anchor="middle" font-family="Georgia,serif" font-size="62" letter-spacing="8" fill="#5b3b20">COMING SOON</text><text x="420" y="580" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="5" fill="#5b3b20">THE STORY CONTINUES</text><text x="420" y="640" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="3" fill="#5b3b20">MORE PAGES WILL BE RELEASED SOON</text></svg>'
+  );
+  const totalBookPages=pageSources.length+1;
+  try{const saved=JSON.parse(localStorage.getItem(readerProgressKey)||'null');if(saved&&Number.isFinite(Number(saved.pageIndex)))savedIndex=Math.max(0,Math.min(totalBookPages-1,Number(saved.pageIndex)))}catch(e){}
   const update=()=>{
    if(!isCurrent()||!pageFlip)return;
    const index=pageFlip.getCurrentPageIndex();
@@ -591,7 +579,7 @@ async function loadReader(){
     localStorage.setItem(readerProgressKey,JSON.stringify({pageIndex:index,page:pageNumber,updatedAt:Date.now()}));
     localStorage.setItem('mv247-reading-progress',JSON.stringify({book:'Mahabharat',volume:volumeNo,subvolume:subNo,page:pageNumber,pageIndex:index,updatedAt:Date.now()}));
    }catch(e){}
-   prev.disabled=index<=0;next.disabled=index>=bookPages.length-1;
+   prev.disabled=index<=0;next.disabled=index>=totalBookPages-1;
   };
   const buildBook=(force=false)=>{
    if(!isCurrent())return;
@@ -600,8 +588,6 @@ async function loadReader(){
    if(pageFlip){try{savedIndex=pageFlip.getCurrentPageIndex();pageFlip.destroy()}catch(e){}pageFlip=null}
    portraitMode=phone;
    mount.innerHTML='';
-   // PageFlip receives fresh page nodes each time because it mutates its DOM.
-   bookPages.forEach(page=>mount.appendChild(page.cloneNode(true)));
    const width=phone?330:420,height=phone?465:590;
    mount.style.width=(phone?width:width*2)+'px';mount.style.height=height+'px';
    if(!window.St||typeof window.St.PageFlip!=='function')throw new Error('The page-turn engine did not load. Please refresh and try again.');
@@ -612,14 +598,13 @@ async function loadReader(){
     showCover:false,usePortrait:phone,
     drawShadow:true,maxShadowOpacity:.28,
     flippingTime:650,autoSize:false,mobileScrollSupport:false,
-    startPage:Math.min(savedIndex,bookPages.length-1),
+    startPage:Math.min(savedIndex,totalBookPages-1),
     clickEventForward:true,useMouseEvents:true,swipeDistance:25,showPageCorners:true,
     disableFlipByClick:false
    });
-   const pageNodes=Array.from(mount.querySelectorAll('.page'));
-   if(pageNodes.length!==bookPages.length)throw new Error('The reader did not prepare every manga page.');
-   // page-flip 2.x expects a real HTMLElement array, not a live NodeList.
-   pageFlip.loadFromHTML(pageNodes);
+   // This reader contains image-only manga pages, so use PageFlip's native image mode.
+   // It renders the supplied page images directly while retaining its real drag-to-curl engine.
+   pageFlip.loadFromImages([...pageSources,comingSoonSvg]);
    pageFlip.on('flip',update);
    update();
    const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.disabled=false;
