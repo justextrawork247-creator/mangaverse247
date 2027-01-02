@@ -59,7 +59,7 @@ async function verifyFirebaseIdToken(token) {
 }
 async function requireAuthorizedAdmin(request, headers) {
   const authorization = request.headers.get("Authorization") || "";
-  const match = authorization.match(/^Bearer\\s+(.+)$/i);
+  const match = authorization.match(/^Bearer\s+(.+)$/i);
   if (!match) return Response.json({ error: "Google sign-in required. Sign in with an approved Gmail account." }, { status: 401, headers });
   try {
     await verifyFirebaseIdToken(match[1]);
