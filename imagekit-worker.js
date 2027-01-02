@@ -82,6 +82,27 @@ async function signToken(secret, token) {
 }
 
 
+function extractMitraText(value, depth = 0) {
+  if (depth > 6 || value == null) return "";
+  if (typeof value === "string") return value.trim();
+  if (Array.isArray(value)) {
+    return value.map(part => {
+      if (typeof part === "string") return part;
+      if (part && typeof part === "object") return extractMitraText(part, depth + 1);
+      return "";
+    }).filter(Boolean).join("\\n").trim();
+  }
+  if (typeof value !== "object") return "";
+  const preferredKeys = ["response", "output_text", "generated_text", "text", "content", "message", "choices", "result", "output", "completion"];
+  for (const key of preferredKeys) {
+    if (Object.prototype.hasOwnProperty.call(value, key)) {
+      const found = extractMitraText(value[key], depth + 1);
+      if (found) return found;
+    }
+  }
+  return "";
+}
+
 async function githubJson(env, path, value) {
   const token = env.GITHUB_TOKEN;
   if (!token) throw new Error("GitHub token is not configured in Cloudflare Worker secret GITHUB_TOKEN.");
@@ -123,7 +144,7 @@ export default {
           temperature: 0.2,
           stream: false
         });
-        const answer = typeof result === "string" ? result : result && (result.response || (result.choices && result.choices[0] && result.choices[0].message && result.choices[0].message.content) || result.output_text || result.generated_text || result.text);
+        const answer = extractMitraText(result);
         return Response.json({
           ok: true,
           model: "@cf/zai-org/glm-4.7-flash",
@@ -203,9 +224,7 @@ export default {
         ].join("\n\n");
         const messages = [{ role: "system", content: systemPrompt }, ...history, { role: "user", content: question }];
         const generated = await env.AI.run("@cf/zai-org/glm-4.7-flash", { messages, max_completion_tokens: 420, temperature: 0.35, stream: false });
-        let answer = typeof generated === "string" ? generated : (generated && (generated.response || (generated.choices && generated.choices[0] && generated.choices[0].message && generated.choices[0].message.content) || generated.output_text || (generated.result && generated.result.response)));
-        if (Array.isArray(answer)) answer = answer.map(part => typeof part === "string" ? part : part.text || "").join("");
-        answer = String(answer || "").trim();
+        let answer = extractMitraText(generated);
         if (!answer) throw new Error("The AI model returned an empty answer.");
         return Response.json({ answer: answer.slice(0, 7000), assistant: "MangaVerse Mitra" }, { headers });
       } catch (error) {
