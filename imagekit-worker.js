@@ -105,9 +105,9 @@ function extractMitraText(value, depth = 0) {
 
 
 function cleanMitraAnswer(raw, question) {
-  let answer = String(raw || "").replace(/\\r/g, "").trim();
-  // Collapse decoder/model repetition loops such as "aur mahima aur mahima aur mahima...".
-  const words = answer.split(/(\\s+)/);
+  let answer = String(raw || "").replace(/\r/g, "").trim();
+  // Collapse repeated n-gram loops produced by the model.
+  const words = answer.split(/(\s+)/);
   for (let size = 1; size <= 8; size++) {
     for (let i = 0; i + size * 3 <= words.length; i += 2) {
       const unit = words.slice(i, i + size * 2).join("");
@@ -120,14 +120,14 @@ function cleanMitraAnswer(raw, question) {
       }
     }
   }
-  answer = words.join("").replace(/(?:\\b([\\p{L}]+)(?:\\s+\\1){4,}\\b)/giu, "$1 $1").trim();
-  const tokens = (answer.toLowerCase().match(/[\\p{L}\\p{N}]+/gu) || []);
+  answer = words.join("").replace(/\b([\p{L}]+)(?:\s+\1){4,}\b/giu, "$1 $1").trim();
+  const tokens = answer.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
   const uniqueRatio = tokens.length ? new Set(tokens).size / tokens.length : 1;
-  const repeatedPhrase = /(?:\\b([\\p{L}]+(?:\\s+[\\p{L}]+){0,3})\\b)(?:[\\s,;:]+\\1){2,}/iu.test(answer);
+  const repeatedPhrase = /\b([\p{L}]+(?:\s+[\p{L}]+){0,3})\b(?:[\s,;:]+\1){2,}/iu.test(answer);
   if (tokens.length > 24 && (uniqueRatio < 0.42 || repeatedPhrase)) answer = "";
   if (answer.length > 7000) answer = answer.slice(0, 7000).trim();
-  if (!answer && /\\bmaa\\s+durga\\b|\\bdurga\\b/iu.test(question)) {
-    return "Maa Durga Hindu parampara mein Adi Shakti aur Devi ke shaktishali, karunamay roop ke roop mein poojya hain. Shakta parampara mein unhein sarvોચ्च Devi maana jata hai; anya paramparaon mein bhi unki Bhagwan Shiv ki ardhangini Mata Parvati se abhed ya sambandhit roop mein pooja hoti hai. Devi Mahatmya (Markandeya Purana ka ek prasiddh bhaag) mein Maa Durga Mahishasura ka vadh karke devtaon aur jagat ki raksha karti hain. Unki upasana sahas, dharma, raksha aur shakti ka prateek hai. Navratri mein unke Navadurga roopon ki vishesh pooja hoti hai.";
+  if (!answer && /\bmaa\s+durga\b|\bdurga\b/iu.test(question)) {
+    return "Maa Durga Hindu parampara mein Adi Shakti aur Devi ke shaktishali, karunamay roop ke roop mein poojya hain. Shakta parampara mein unhein sarvochch Devi maana jata hai; anya paramparaon mein bhi unki Bhagwan Shiv ki ardhangini Mata Parvati se abhed ya sambandhit roop mein pooja hoti hai. Devi Mahatmya (Markandeya Purana ka ek prasiddh bhaag) mein Maa Durga Mahishasura ka vadh karke devtaon aur jagat ki raksha karti hain. Unki upasana sahas, dharma, raksha aur shakti ka prateek hai. Navratri mein unke Navadurga roopon ki vishesh pooja hoti hai.";
   }
   return answer;
 }
