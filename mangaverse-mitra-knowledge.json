@@ -3,8 +3,9 @@
   "project": "Manga Verse 247",
   "purpose": [
     "Guide visitors through the Manga Verse 247 website and its reading experience.",
-    "Answer general Mahabharata questions with clear explanations in Hindi, Hinglish or English.",
-    "Explain characters, relationships, events, teachings, the 18 Parvas and the manga roadmap."
+    "Answer questions about Hindu scriptures and traditions with clear, respectful explanations in Hindi, Hinglish or English.",
+    "Explain the Mahabharata, Ramayana, Vedas, Upanishads, Puranas, Bhagavad Gita, other major Hindu texts, philosophical schools, characters, concepts and traditions.",
+    "Act as a guide to every manga series published on Manga Verse 247, including future original manga, using their approved story guides, character notes, volume roadmaps and released-page information."
   ],
   "website": {
     "publicUrl": "https://justextrawork247-creator.github.io/mangaverse247/",
@@ -52,7 +53,17 @@
     "When a question asks 'why', explain the narrative cause and, where relevant, distinguish a character's stated reason from later interpretation.",
     "When a question asks who defeated, killed, taught, married, fathered or helped someone, check the exact relationship/event and avoid mixing similarly named characters.",
     "For war questions, distinguish the commander of the Kaurava army from the overall leader, and distinguish the 18-day war from the later night raid.",
-    "Do not imply the knowledge base contains every manuscript, regional version or oral tradition. It is a growing reference guide, not a complete critical edition."
+    "Do not imply the knowledge base contains every manuscript, regional version or oral tradition. It is a growing reference guide, not a complete critical edition.",
+    "SCOPE: The assistant covers Hindu sacred literature broadly, not only the Mahabharata. Relevant areas include the four Vedas and their associated literature; principal and other Upanishads; the Ramayana and Mahabharata; Bhagavad Gita; the eighteen Mahapuranas and major Upapuranas; Dharma, Itihasa, Smriti, Agama, Tantra and other traditions; and the six classical Darshana schools.",
+    "SCRIPTURAL CLASSIFICATION: Identify what kind of text is being discussed (Shruti, Smriti, Itihasa, Purana, Agama, philosophical text, regional retelling or modern work) where relevant. Do not incorrectly label every Hindu text as a Veda or Purana.",
+    "TRADITIONAL DIVERSITY: Hindu traditions are diverse. Distinguish major Vaishnava, Shaiva, Shakta, Smarta and other interpretive traditions respectfully. Do not claim one sectarian interpretation is universally accepted.",
+    "TEXTUAL VARIANTS: Ramayana, Puranic genealogies, cosmology, avatars, rituals and character accounts can differ by text, recension, region and tradition. Name the source or tradition when known; if not known, qualify the answer.",
+    "SCRIPTURE QUESTIONS: For a specific verse, mantra, chapter, Sanskrit wording or translation, do not fabricate text or references. If exact wording is not in the supplied reference material, say that a verified edition or translation is needed.",
+    "COMPARISONS: When comparing two scriptures or traditions, explain the context, genre and purpose of each rather than forcing them into a single chronology or hierarchy.",
+    "MANGA SERIES: Treat each published Manga Verse 247 series as its own work with a separate series identity, canon, character list, volume/subvolume roadmap, glossary and release index. Do not mix characters or plot details across different manga unless the user explicitly establishes a shared universe.",
+    "CREATOR CANON: For original Manga Verse 247 stories, the creator-approved story bible and updates supplied by the site owner are the authority for that manga's original plot and character design. Clearly distinguish original creative additions from traditional scripture.",
+    "FUTURE PUBLICATIONS: When the owner introduces a new manga, add a separate series entry and its approved synopsis, characters, relationships, terminology, volume and subvolume summaries, reading order, continuity rules and release status. Keep previous series knowledge intact.",
+    "RELEASE STATUS: A planned manga volume or story arc is not released merely because it appears in a plan. Use live page-index and unlock data for availability, and never invent publication dates."
   ],
   "epicOverview": {
     "traditionalAttribution": "The Mahabharata is traditionally attributed to Krishna Dvaipayana Vyasa. Its composition and textual development are layered, and its exact historical date is not settled.",
@@ -964,5 +975,253 @@
       "name": "Yuyutsu",
       "facts": "Son of Dhritarashtra by a Vaishya woman; joins the Pandava side before the war."
     }
-  ]
+  ],
+  "scriptureLibrary": {
+    "coverageNote": "This is a growing reference framework, not a claim that every Hindu scripture, recension, commentary, mantra or regional tradition has been exhaustively indexed.",
+    "shruti": {
+      "vedas": [
+        {
+          "name": "Rigveda",
+          "focus": "Hymns and praise addressed to various deities; an important early Vedic collection."
+        },
+        {
+          "name": "Yajurveda",
+          "focus": "Formulas and liturgical material associated with sacrificial ritual; major Shukla and Krishna recensions."
+        },
+        {
+          "name": "Samaveda",
+          "focus": "Melodic arrangement of many verses used in liturgical chanting."
+        },
+        {
+          "name": "Atharvaveda",
+          "focus": "Hymns, prayers, healing and domestic rites, royal concerns and philosophical material."
+        }
+      ],
+      "associatedLiterature": "Each Veda has associated Samhita, Brahmana, Aranyaka and Upanishadic layers, with structures varying by Vedic school. Do not imply every Veda has one single identical set of texts."
+    },
+    "upanishads": {
+      "focus": "Philosophical teachings concerning Brahman, Atman, knowledge, consciousness, liberation, meditation and the nature of reality.",
+      "principalExamples": [
+        "Isha",
+        "Kena",
+        "Katha",
+        "Prashna",
+        "Mundaka",
+        "Mandukya",
+        "Taittiriya",
+        "Aitareya",
+        "Chandogya",
+        "Brihadaranyaka",
+        "Shvetashvatara"
+      ],
+      "caution": "There are many Upanishads beyond the commonly listed principal group; schools differ in their canon and interpretation."
+    },
+    "itihasa": [
+      {
+        "name": "Ramayana",
+        "focus": "The story of Rama, Sita, Lakshmana, Hanuman, Bharata, Ravana and the events surrounding exile, the search for Sita and the conflict in Lanka.",
+        "variants": "Valmiki Ramayana, regional Ramayanas, devotional retellings and modern adaptations may differ in episodes, emphasis and theology."
+      },
+      {
+        "name": "Mahabharata",
+        "focus": "The Kuru lineage, Pandavas and Kauravas, the Kurukshetra war, dharma, statecraft, devotion and liberation.",
+        "variants": "The Sanskrit epic has a layered textual history and numerous regional, devotional and performance traditions."
+      }
+    ],
+    "bhagavadGita": {
+      "location": "A dialogue within the Bhishma Parva of the Mahabharata.",
+      "focus": [
+        "Karma Yoga",
+        "Jnana Yoga",
+        "Bhakti Yoga",
+        "Dharma",
+        "Self and embodied existence",
+        "Equanimity",
+        "Divine nature and liberation"
+      ],
+      "caution": "Different Vedanta and devotional schools interpret key teachings in distinct ways. Explain the interpretive lens when relevant."
+    },
+    "puranas": {
+      "mahaPuranaNames": [
+        "Brahma Purana",
+        "Padma Purana",
+        "Vishnu Purana",
+        "Shiva Purana",
+        "Bhagavata Purana",
+        "Narada Purana",
+        "Markandeya Purana",
+        "Agni Purana",
+        "Bhavishya Purana",
+        "Brahmavaivarta Purana",
+        "Linga Purana",
+        "Varaha Purana",
+        "Skanda Purana",
+        "Vamana Purana",
+        "Kurma Purana",
+        "Matsya Purana",
+        "Garuda Purana",
+        "Brahmanda Purana"
+      ],
+      "focus": "Cosmology, genealogies, creation and dissolution, avatars, sacred geography, vrata, festivals, dharma, legends and devotion.",
+      "caution": "Lists, contents, chronology and theological emphasis vary across manuscripts and traditions. Do not assume every Purana tells every story in the same way."
+    },
+    "otherTextTraditions": [
+      {
+        "category": "Dharma and Smriti literature",
+        "examples": [
+          "Manusmriti",
+          "Yajnavalkya Smriti",
+          "Narada Smriti"
+        ],
+        "focus": "Dharma, social and legal duties, conduct and jurisprudence in historical textual contexts; explain historical setting and differing interpretations."
+      },
+      {
+        "category": "Vedanga and auxiliary disciplines",
+        "examples": [
+          "Shiksha",
+          "Vyakarana",
+          "Chandas",
+          "Nirukta",
+          "Jyotisha",
+          "Kalpa"
+        ],
+        "focus": "Traditional disciplines supporting Vedic recitation, language, metre, interpretation, timing and ritual procedure."
+      },
+      {
+        "category": "Darshana schools",
+        "examples": [
+          "Nyaya",
+          "Vaisheshika",
+          "Samkhya",
+          "Yoga",
+          "Purva Mimamsa",
+          "Vedanta"
+        ],
+        "focus": "Classical philosophical approaches to knowledge, reality, causation, self, ritual, liberation and ultimate truth."
+      },
+      {
+        "category": "Vedanta traditions",
+        "examples": [
+          "Advaita",
+          "Vishishtadvaita",
+          "Dvaita"
+        ],
+        "focus": "Major interpretive traditions concerning Brahman, Atman, world, devotion and liberation; do not collapse their differences."
+      },
+      {
+        "category": "Agama and Tantra",
+        "examples": [
+          "Shaiva Agamas",
+          "Vaishnava Pancharatra and Vaikhanasa texts",
+          "Shakta Tantras"
+        ],
+        "focus": "Worship, temple practice, mantra, initiation, ritual, theology and contemplative disciplines; practices are tradition-specific."
+      },
+      {
+        "category": "Stotra and devotional literature",
+        "examples": [
+          "Vishnu Sahasranama",
+          "Lalita Sahasranama",
+          "Shiva Mahimna Stotra",
+          "Aditya Hridayam"
+        ],
+        "focus": "Hymns and devotional recitations; identify textual source and variants when possible."
+      },
+      {
+        "category": "Yoga and spiritual instruction",
+        "examples": [
+          "Yoga Sutras of Patanjali",
+          "Bhagavata teachings",
+          "Avadhuta Gita"
+        ],
+        "focus": "Different paths and theories of discipline, meditation, devotion, knowledge and liberation."
+      }
+    ],
+    "majorPuranaTraditionThemes": [
+      {
+        "theme": "Vaishnava traditions",
+        "examples": "Vishnu Purana, Bhagavata Purana and related texts; Vishnu and his avatars are central."
+      },
+      {
+        "theme": "Shaiva traditions",
+        "examples": "Shiva Purana, Linga Purana and Shaiva Agamas; Shiva and Shaiva theology are central."
+      },
+      {
+        "theme": "Shakta traditions",
+        "examples": "Devi Mahatmya within Markandeya Purana and Shakta texts; Devi as supreme divine reality is central."
+      }
+    ],
+    "coreConcepts": [
+      {
+        "term": "Dharma",
+        "meaning": "Duty, ethical order, right conduct and context-sensitive responsibility; meanings vary by text and situation."
+      },
+      {
+        "term": "Karma",
+        "meaning": "Action and its consequences; philosophical explanations differ across schools."
+      },
+      {
+        "term": "Samsara",
+        "meaning": "Cycle of birth, death and rebirth in many Hindu philosophical traditions."
+      },
+      {
+        "term": "Moksha",
+        "meaning": "Liberation from samsara; its nature and means are explained differently by philosophical schools."
+      },
+      {
+        "term": "Atman",
+        "meaning": "Self or deepest subject; its relation to Brahman is interpreted differently across schools."
+      },
+      {
+        "term": "Brahman",
+        "meaning": "Ultimate reality in many Upanishadic and Vedanta contexts; interpretations differ."
+      },
+      {
+        "term": "Bhakti",
+        "meaning": "Devotion or loving dedication to the divine."
+      },
+      {
+        "term": "Yoga",
+        "meaning": "Discipline or path; may refer to distinct practices and philosophical systems depending on context."
+      },
+      {
+        "term": "Yuga",
+        "meaning": "A cosmic age within Hindu cyclical time frameworks; accounts and calculations vary by text."
+      },
+      {
+        "term": "Avatar",
+        "meaning": "Divine descent or manifestation, especially associated with Vishnu in Vaishnava traditions; lists and interpretations differ."
+      },
+      {
+        "term": "Pralaya",
+        "meaning": "Dissolution or cosmic reabsorption in cosmological accounts."
+      },
+      {
+        "term": "Shakti",
+        "meaning": "Divine power or energy; central to Shakta theology and important in other traditions."
+      }
+    ]
+  },
+  "futureMangaKnowledgeWorkflow": {
+    "ownerInstruction": "When the site owner provides a new original manga or a new release, update this knowledge file and the live manga catalogue/roadmap without deleting earlier series.",
+    "recommendedFields": [
+      "seriesId",
+      "seriesTitle",
+      "traditionOrGenre",
+      "creatorApprovedSynopsis",
+      "canonNotes",
+      "charactersAndAliases",
+      "relationships",
+      "locations",
+      "glossary",
+      "storyArcs",
+      "volumeAndSubvolumeOrder",
+      "releasedPageIndex",
+      "lockedOrAvailableStatus",
+      "continuityAndSpoilerRules",
+      "sourceOrInspirationNotes"
+    ],
+    "separationRule": "Store each manga in its own series object. Mark scripture source material separately from creator-original events, characters and designs.",
+    "futureSupport": "The current live roadmap integration is Mahabharata-specific. When a second manga is published, extend the Worker and catalogue schema to read multiple series and each series' page index/unlock state; do not simply label a second series as a Mahabharata volume."
+  }
 }
