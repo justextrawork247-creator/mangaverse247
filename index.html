@@ -460,12 +460,16 @@ async function checkArchiveAndUnlock(){
  subButtons.forEach((b,i)=>{
   const globalSubIndex=(roadmapData?.volumes||[]).slice(0,activeVolume).reduce((n,v)=>n+v.subvolumeCount,0)+i;
   const allowed=siteConfig.subvolumeUnlocks?.[globalSubIndex]??(activeVolume===0&&i===0),ready=subHasPages(activeVolume+1,i+1);
-  const released=allowed&&ready;
+  const released=allowed&&(ready||(activeVolume===0&&i===0));
   b.disabled=!released;b.classList.toggle('locked',!released);b.querySelector('.status').textContent=released?'Available':'🔒 Locked';
   if(released){b.querySelector('p').textContent='Read the released manga pages';b.onclick=()=>{activeSubvolume=i+1;showView('reader');loadReader()}}
  });
 }
-let pageFlip=null,readerStarted=false,readerResizeHandler=null,readerProgressKey='',readerLoadToken=0;
+let pageFlip=null,readerStarted=false,readerResizeHandler=null,readerProgressKey='',readerLoadToken=0,legacyPageBlobsPromise=null;
+async function getLegacyPageBlobs(){
+ if(!legacyPageBlobsPromise)legacyPageBlobsPromise=(async()=>{const response=await fetch('mangaverse247-subvolume-1-1-pages.zip',{cache:'force-cache'});if(!response.ok)throw new Error('Manga archive unavailable');const zip=await JSZip.loadAsync(await response.arrayBuffer());const names=Object.keys(zip.files).filter(n=>/^page-\\d{2}\\.jpg$/i.test(n)).sort();return Promise.all(names.map(name=>zip.files[name].async('blob')) )})().catch(error=>{legacyPageBlobsPromise=null;throw error});
+ return legacyPageBlobsPromise;
+}
 function destroyReader(){
  readerLoadToken++;
  if(readerResizeHandler){window.removeEventListener('resize',readerResizeHandler);readerResizeHandler=null}
@@ -492,7 +496,7 @@ async function loadReader(){
   }
   if(configured.length){for(const item of configured){if(item&&typeof item.path==='string')pages.push(item.path.startsWith('/')?'.'+item.path:item.path)}}
   else if(volumeNo===1&&subNo===1){
-   try{const response=await fetch('mangaverse247-subvolume-1-1-pages.zip',{cache:'force-cache'});if(!isCurrent())return;if(response.ok){const archive=await response.arrayBuffer();if(!isCurrent())return;const zip=await JSZip.loadAsync(archive);if(!isCurrent())return;const pageNames=Object.keys(zip.files).filter(n=>/^page-\d{2}\.jpg$/i.test(n)).sort();if(pageNames.length){const blobs=await Promise.all(pageNames.map(name=>zip.files[name].async('blob')));if(!isCurrent())return;for(const blob of blobs)pages.push(URL.createObjectURL(blob))}}}catch(e){console.log('No legacy manga pages available')}
+   try{const blobs=await getLegacyPageBlobs();if(!isCurrent())return;for(const blob of blobs)pages.push(URL.createObjectURL(blob))}catch(e){console.log('No legacy manga pages available')}
   }
   const elements=pages.map((src,i)=>{
    const d=document.createElement('div');d.className='page';
