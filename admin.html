@@ -6,8 +6,34 @@
 /* Live site editor and responsive preview */
 .live-editor{border:1px solid #a77b42;border-radius:10px;overflow:hidden;background:#100b09;margin:18px 0 24px;box-shadow:0 18px 45px #0008}.live-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px;background:#24170f;border-bottom:1px solid #76532f}.live-toolbar strong{font:700 12px Arial,sans-serif;color:#ffe1a3}.live-toolbar button{padding:9px 12px;border:1px solid #9b713d;border-radius:5px;background:#160e09;color:#ffe2aa;font:11px Arial,sans-serif}.live-stage{height:690px;display:flex;justify-content:center;align-items:flex-start;overflow:auto;background:#090605;padding:12px}.live-frame{width:100%;height:660px;border:1px solid #74502b;border-radius:5px;background:#100b09;transition:width .2s}.live-frame.phone{width:390px;flex:0 0 390px}.live-frame.desktop{width:100%;flex:0 0 100%}.edit-tip{padding:9px 12px;color:#d8bd91;font:11px/1.5 Arial,sans-serif;background:#1a110c}.menu-toggle{display:none}.side{z-index:30}.drag-selected{outline:3px solid #ffce70!important;outline-offset:3px;cursor:move!important}.drawer-shade{display:none}
 @media(max-width:700px){.live-stage{height:570px;padding:6px}.live-frame{height:550px}.live-frame.phone{width:360px;flex-basis:360px}.menu-toggle{display:inline-flex;position:fixed;z-index:40;right:12px;bottom:16px;border:1px solid #e0b45f;border-radius:30px;background:#6d351e;color:#fff0d0;padding:13px 17px;box-shadow:0 8px 25px #0009}.layout{display:block}.side{position:fixed;left:0;top:0;bottom:0;width:min(290px,82vw);padding:70px 12px 18px;border-radius:0 12px 12px 0;display:flex;flex-direction:column;overflow:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:12px 0 35px #0009}.side.open{transform:translateX(0)}.tab{width:100%;text-align:left;white-space:normal}.drawer-shade.show{display:block;position:fixed;inset:0;background:#0009;z-index:25}.layout>div{min-width:0}}
-\n/* Smooth editor gestures: the iframe handles drag gestures while editing. */\n.live-stage{overscroll-behavior:contain}.live-frame{touch-action:pan-x pan-y}</style></head><body>
-<header class="bar"><div class="shell barin"><div class="brand">ॐ MANGAVERSE 247 · CREATOR STUDIO</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button class="btn alt" id="installAdminApp" type="button" style="padding:9px 11px">INSTALL ADMIN APP</button><a href="./">VIEW LIVE WEBSITE ↗</a></div></div></header>
+\n/* Smooth editor gestures: the iframe handles drag gestures while editing. */\n.live-stage{overscroll-behavior:contain}.live-frame{touch-action:pan-x pan-y}/* Google account protection for the Admin Studio */
+#adminAuthGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at top,#442719,#100b09 70%);color:#f7ead4;font-family:Georgia,serif}
+#adminAuthGate .auth-card{width:min(460px,94vw);padding:30px 24px;border:1px solid #d7a84c;border-radius:12px;background:#211610;box-shadow:0 22px 65px #000b;text-align:center}
+#adminAuthGate .auth-mark{font:800 12px Arial,sans-serif;letter-spacing:.2em;color:#f1d18a}
+#adminAuthGate h1{font-size:clamp(26px,6vw,36px);margin:18px 0 9px;color:#fff0d2}
+#adminAuthGate p{font:13px/1.65 Arial,sans-serif;color:#d5bb91}
+#adminAuthGate .auth-button{width:100%;margin:14px 0 8px;padding:14px;border:1px solid #f1d18a;border-radius:6px;background:linear-gradient(120deg,#71351e,#35190f);color:#fff0d0;font:700 13px Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
+#adminAuthGate .auth-button:disabled{opacity:.6;cursor:wait}
+#adminAuthGate .auth-status{min-height:22px;color:#f1d18a;font:12px/1.5 Arial,sans-serif}
+#adminAuthGate .auth-accounts{margin-top:15px;padding-top:13px;border-top:1px solid #76532f;color:#c4aa83;font:11px/1.8 Arial,sans-serif;overflow-wrap:anywhere}
+#adminAuthGate .auth-note{font:10px/1.5 Arial,sans-serif;color:#aa9473}
+body:not(.admin-authenticated)>.bar,body:not(.admin-authenticated)>main,body:not(.admin-authenticated)>.menu-toggle,body:not(.admin-authenticated)>.drawer-shade{visibility:hidden}
+body.admin-authenticated #adminAuthGate{display:none}
+#adminSignOut{display:none}
+body.admin-authenticated #adminSignOut{display:inline-flex}
+</style></head><body>
+<div id="adminAuthGate" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
+  <section class="auth-card">
+    <div class="auth-mark">ॐ MANGAVERSE 247 · ADMIN</div>
+    <h1 id="adminAuthTitle">Admin sign-in</h1>
+    <p>This studio is restricted to the two approved Google accounts.</p>
+    <button class="auth-button" id="adminGoogleSignIn" type="button">CONTINUE WITH GOOGLE</button>
+    <div class="auth-status" id="adminAuthStatus" aria-live="polite">Checking sign-in status…</div>
+    <div class="auth-accounts">Approved accounts<br>justextrawork247@gmail.com<br>lavishkhosla757@gmail.com</div>
+    <p class="auth-note">Other Google accounts will be denied. Website publishing and uploads are also checked by the secure server.</p>
+  </section>
+</div>
+<header class="bar"><div class="shell barin"><div class="brand">ॐ MANGAVERSE 247 · CREATOR STUDIO</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button class="btn alt" id="installAdminApp" type="button" style="padding:9px 11px">INSTALL ADMIN APP</button><button class="btn alt" id="adminSignOut" type="button" style="padding:9px 11px">SIGN OUT</button><a href="./">VIEW LIVE WEBSITE ↗</a></div></div></header>
 <main class="shell"><section class="intro"><h1>Website Creator Studio</h1><p>Edit the look of your website visually. Add your own logo, background artwork, button image and cover images. Watch the preview change as you edit.</p></section>
 <div class="live-editor"><div class="live-toolbar"><strong>LIVE WEBSITE · REAL PREVIEW</strong><div><button type="button" id="devicePhone">PHONE</button> <button type="button" id="deviceDesktop">DESKTOP</button> <button type="button" id="editMove">MOVE ELEMENTS: OFF</button> <button type="button" id="refreshLive">REFRESH</button></div></div><div class="live-stage"><iframe id="liveFrame" class="live-frame desktop" title="Live Mangaverse website preview" src="./?adminPreview=1"></iframe></div><div class="edit-tip" id="editTip">This is your actual website preview. Switch Phone/Desktop to check both layouts. Turn on Move Elements, then drag an item to reposition it. The position is saved into Custom CSS when you publish.</div></div>
 <div class="notice"><b>Publishing:</b> Connect a narrowly scoped GitHub token in the Save &amp; Publish tab. Your token is used only in this browser session and is not saved in the settings file. Anyone can view this admin page, so only enter your own token on the official Mangaverse 247 website.</div>
@@ -413,4 +439,91 @@ if(adminInstallButton){
 window.addEventListener('appinstalled',()=>{
  if(adminInstallButton)adminInstallButton.textContent='ADMIN APP INSTALLED';
 });
+</script><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDPAc8EqqzZk_PA_29UZINaICOlNdBZSr8",
+  authDomain: "mangaverse247-admin.firebaseapp.com",
+  projectId: "mangaverse247-admin",
+  storageBucket: "mangaverse247-admin.firebasestorage.app",
+  messagingSenderId: "1091097308631",
+  appId: "1:1091097308631:web:d00357ae7bdac053edef92"
+};
+const approvedAccounts = new Set(["justextrawork247@gmail.com", "lavishkhosla757@gmail.com"]);
+const workerBase = "https://shrill-brook-b183.justextrawork247.workers.dev";
+const gateStatus = document.getElementById("adminAuthStatus");
+const signInButton = document.getElementById("adminGoogleSignIn");
+const signOutButton = document.getElementById("adminSignOut");
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
+auth.useDeviceLanguage();
+
+function setStatus(message) { if (gateStatus) gateStatus.textContent = message; }
+function setAuthenticated(user) { document.body.classList.add("admin-authenticated"); setStatus("Signed in as " + user.email); }
+function setSignedOut(message) { document.body.classList.remove("admin-authenticated"); setStatus(message || "Sign in with an approved Google account."); }
+
+const originalFetch = window.fetch.bind(window);
+window.fetch = async (input, init = {}) => {
+  const requestUrl = typeof input === "string" ? input : (input && input.url) || "";
+  if (typeof requestUrl === "string" && requestUrl.startsWith(workerBase + "/")) {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Google sign-in required. Please sign in again.");
+    const idToken = await user.getIdToken();
+    const headers = new Headers(init.headers || (input instanceof Request ? input.headers : undefined));
+    headers.set("Authorization", "Bearer " + idToken);
+    init = { ...init, headers };
+  }
+  return originalFetch(input, init);
+};
+
+signInButton?.addEventListener("click", async () => {
+  signInButton.disabled = true;
+  signInButton.textContent = "OPENING GOOGLE…";
+  setStatus("Choose one of the two approved Gmail accounts.");
+  try {
+    await setPersistence(auth, browserLocalPersistence);
+    if (window.matchMedia("(max-width: 700px)").matches) {
+      await signInWithRedirect(auth, provider);
+      return;
+    }
+    const result = await signInWithPopup(auth, provider);
+    const email = String(result.user.email || "").toLowerCase();
+    if (!approvedAccounts.has(email) || result.user.emailVerified !== true) {
+      await signOut(auth);
+      setSignedOut("Access denied. Use one of the two approved Gmail accounts.");
+    }
+  } catch (error) {
+    setStatus("Sign-in failed: " + (error.message || "Please try again."));
+  } finally {
+    signInButton.disabled = false;
+    signInButton.textContent = "CONTINUE WITH GOOGLE";
+  }
+});
+
+signOutButton?.addEventListener("click", async () => {
+  try { await signOut(auth); setSignedOut("You have signed out."); }
+  catch (error) { alert("Could not sign out: " + (error.message || "Unknown error")); }
+});
+
+try {
+  await setPersistence(auth, browserLocalPersistence);
+  await getRedirectResult(auth);
+  onAuthStateChanged(auth, async user => {
+    if (!user) { setSignedOut("Sign in with an approved Google account."); return; }
+    const email = String(user.email || "").toLowerCase();
+    if (!approvedAccounts.has(email) || user.emailVerified !== true) {
+      setSignedOut("Access denied. This Google account is not on the approved list.");
+      try { await signOut(auth); } catch (_) {}
+      return;
+    }
+    try { await user.getIdToken(); setAuthenticated(user); }
+    catch (_) { setSignedOut("Could not verify your sign-in. Please sign in again."); try { await signOut(auth); } catch (_) {} }
+  });
+} catch (error) {
+  setSignedOut("Firebase sign-in could not start: " + (error.message || "Refresh this page and try again."));
+}
 </script></body></html>
