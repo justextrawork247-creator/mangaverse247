@@ -5,12 +5,69 @@ function cors(origin) {
   return {
     "Access-Control-Allow-Origin": origin === ALLOWED_ORIGIN ? ALLOWED_ORIGIN : ALLOWED_ORIGIN,
     "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
   };
 }
 
+const FIREBASE_PROJECT_ID = "mangaverse247-admin";
+const ADMIN_EMAILS = new Set(["justextrawork247@gmail.com", "lavishkhosla757@gmail.com"]);
+const FIREBASE_JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
+
+function decodeBase64UrlJson(part) {
+  const normalized = part.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
+  const binary = atob(padded);
+  const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function decodeBase64UrlBytes(part) {
+  const normalized = part.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
+  const binary = atob(padded);
+  return Uint8Array.from(binary, char => char.charCodeAt(0));
+}
+async function verifyFirebaseIdToken(token) {
+  const parts = String(token || "").split(".");
+  if (parts.length !== 3) throw new Error("Malformed token");
+  const header = decodeBase64UrlJson(parts[0]);
+  const claims = decodeBase64UrlJson(parts[1]);
+  if (header.alg !== "RS256" || !header.kid) throw new Error("Unsupported token");
+  const now = Math.floor(Date.now() / 1000);
+  if (claims.aud !== FIREBASE_PROJECT_ID ||
+      claims.iss !== "https://securetoken.google.com/" + FIREBASE_PROJECT_ID ||
+      typeof claims.sub !== "string" || !claims.sub ||
+      typeof claims.exp !== "number" || claims.exp < now - 30 ||
+      typeof claims.iat !== "number" || claims.iat > now + 60 ||
+      typeof claims.auth_time !== "number" || claims.auth_time > now + 60) {
+    throw new Error("Invalid token claims");
+  }
+  const keyResponse = await fetch(FIREBASE_JWKS_URL, { cf: { cacheTtl: 3600, cacheEverything: true } });
+  if (!keyResponse.ok) throw new Error("Could not load signing keys");
+  const keySet = await keyResponse.json();
+  const jwk = Array.isArray(keySet.keys) ? keySet.keys.find(key => key.kid === header.kid && key.kty === "RSA") : null;
+  if (!jwk) throw new Error("Unknown signing key");
+  const publicKey = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const verified = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", publicKey, decodeBase64UrlBytes(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
+  if (!verified) throw new Error("Bad token signature");
+  if (claims.email_verified !== true || !ADMIN_EMAILS.has(String(claims.email || "").toLowerCase()) ||
+      !claims.firebase || claims.firebase.sign_in_provider !== "google.com") {
+    throw new Error("Account is not allowed");
+  }
+  return claims;
+}
+async function requireAuthorizedAdmin(request, headers) {
+  const authorization = request.headers.get("Authorization") || "";
+  const match = authorization.match(/^Bearer\\s+(.+)$/i);
+  if (!match) return Response.json({ error: "Google sign-in required. Sign in with an approved Gmail account." }, { status: 401, headers });
+  try {
+    await verifyFirebaseIdToken(match[1]);
+    return null;
+  } catch (_) {
+    return Response.json({ error: "Google sign-in expired, invalid, or not authorized. Sign in with one of the approved Gmail accounts." }, { status: 403, headers });
+  }
+}
 async function signToken(secret, token) {
   const key = await crypto.subtle.importKey(
     "raw",
@@ -53,6 +110,12 @@ export default {
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
       return Response.json({ ok: true, service: "Mangaverse 247 image upload" }, { headers });
+    }
+
+    const protectedPaths = new Set(["/publish-site", "/read-manifests", "/save-manifests", "/delete-page", "/upload"]);
+    if (request.method === "POST" && protectedPaths.has(url.pathname)) {
+      const authFailure = await requireAuthorizedAdmin(request, headers);
+      if (authFailure) return authFailure;
     }
     if (request.method === "POST" && url.pathname === "/publish-site") {
       if (origin !== ALLOWED_ORIGIN) return Response.json({ error:"Origin not allowed" }, { status:403, headers });
