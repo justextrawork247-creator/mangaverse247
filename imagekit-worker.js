@@ -113,6 +113,23 @@ export default {
       return Response.json({ ok: true, service: "Mangaverse 247 image upload", chatAvailable: !!env.AI }, { headers });
     }
 
+    if (request.method === "GET" && url.pathname === "/ai-check") {
+      if (origin !== ALLOWED_ORIGIN) return Response.json({ ok: false, error: "Origin not allowed." }, { status: 403, headers });
+      if (!env.AI || typeof env.AI.run !== "function") return Response.json({ ok: false, error: "AI binding is missing." }, { status: 503, headers });
+      try {
+        const result = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
+          messages: [{ role: "user", content: "Reply with exactly: Mitra AI is ready." }],
+          max_completion_tokens: 48,
+          temperature: 0.2,
+          stream: false
+        });
+        const answer = typeof result === "string" ? result : result && (result.response || (result.choices && result.choices[0] && result.choices[0].message && result.choices[0].message.content) || result.output_text);
+        return Response.json({ ok: true, model: "@cf/zai-org/glm-4.7-flash", responseReceived: !!answer, preview: String(answer || "").slice(0, 120) }, { headers });
+      } catch (error) {
+        console.error("Mitra AI diagnostic failed:", error && error.message || error);
+        return Response.json({ ok: false, error: String(error && error.message || error).slice(0, 240) }, { status: 503, headers });
+      }
+    }
     if (request.method === "POST" && url.pathname === "/chat") {
       if (origin !== ALLOWED_ORIGIN) return Response.json({ error: "Origin not allowed." }, { status: 403, headers });
       if (!env.AI || typeof env.AI.run !== "function") {
