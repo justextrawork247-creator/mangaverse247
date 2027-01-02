@@ -488,11 +488,11 @@ async function loadReader(){
   let configured=Array.isArray(siteConfig.mangaPages)?siteConfig.mangaPages.filter(p=>(p.book||'Mahabharat')==='Mahabharat'&&Number(p.volume)===volumeNo&&Number(p.subvolume)===subNo).sort((a,b)=>Number(a.page)-Number(b.page)):[];
   if(!configured.length){
    const manifestPath='manga-pages/mahabharat/volume-'+volumeNo+'/subvolume-'+volumeNo+'-'+subNo+'/pages.json';
-   try{const mr=await fetch(manifestPath+'?v='+Date.now(),{cache:'no-store'});if(mr.ok){const manifest=await mr.json();configured=Array.isArray(manifest.pages)?manifest.pages.sort((a,b)=>Number(a.page)-Number(b.page)):[]}}catch(e){}
+   try{const mr=await fetch(manifestPath,{cache:'force-cache'});if(!isCurrent())return;if(mr.ok){const manifest=await mr.json();if(!isCurrent())return;configured=Array.isArray(manifest.pages)?manifest.pages.sort((a,b)=>Number(a.page)-Number(b.page)):[]}}catch(e){}
   }
   if(configured.length){for(const item of configured){if(item&&typeof item.path==='string')pages.push(item.path.startsWith('/')?'.'+item.path:item.path)}}
   else if(volumeNo===1&&subNo===1){
-   try{const response=await fetch('mangaverse247-subvolume-1-1-pages.zip',{cache:'no-store'});if(response.ok){const zip=await JSZip.loadAsync(await response.arrayBuffer());const pageNames=Object.keys(zip.files).filter(n=>/^page-\d{2}\.jpg$/i.test(n)).sort();if(pageNames.length){const blobs=await Promise.all(pageNames.map(name=>zip.files[name].async('blob')));for(const blob of blobs)pages.push(URL.createObjectURL(blob))}}}catch(e){console.log('No legacy manga pages available')}
+   try{const response=await fetch('mangaverse247-subvolume-1-1-pages.zip',{cache:'force-cache'});if(!isCurrent())return;if(response.ok){const archive=await response.arrayBuffer();if(!isCurrent())return;const zip=await JSZip.loadAsync(archive);if(!isCurrent())return;const pageNames=Object.keys(zip.files).filter(n=>/^page-\d{2}\.jpg$/i.test(n)).sort();if(pageNames.length){const blobs=await Promise.all(pageNames.map(name=>zip.files[name].async('blob')));if(!isCurrent())return;for(const blob of blobs)pages.push(URL.createObjectURL(blob))}}}catch(e){console.log('No legacy manga pages available')}
   }
   const elements=pages.map((src,i)=>{
    const d=document.createElement('div');d.className='page';
