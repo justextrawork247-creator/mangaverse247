@@ -223,7 +223,8 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
  .book-carousel{width:100%!important;max-width:1040px!important;margin-left:auto!important;margin-right:auto!important;gap:clamp(16px,2vw,28px)!important}
  .carousel-track{width:min(820px,calc(100vw - 190px))!important;max-width:820px!important;min-width:0!important;justify-content:flex-start!important;overflow:hidden!important}
  #bookTrack .book-shelf-item{display:flex!important;flex:0 0 260px!important;width:260px!important;max-width:260px!important}
- #bookTrack .book-shelf-item .feature-book{flex:0 0 220px!important;width:220px!important;max-width:220px!important;aspect-ratio:2/3!important}
+ #bookTrack .book-shelf-item .feature-book,
+ #bookTrack .book-shelf-item .feature-book.coming-book{flex:0 0 min(72%,260px)!important;width:min(72%,260px)!important;max-width:260px!important;aspect-ratio:9/13!important;height:auto!important}
 }
 /* Keep the next Coming Soon book visible on phones too; carousel still animates. */
 @media(max-width:600px){
