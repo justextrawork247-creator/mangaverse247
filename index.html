@@ -370,7 +370,7 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
   });
  })();
  if('serviceWorker' in navigator && location.protocol==='https:'){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=20270102-reader-v20',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('App offline shell registration failed',err)));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=20270102-reader-v21',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('App offline shell registration failed',err)));
  }
 
 </script>
@@ -552,25 +552,7 @@ async function loadReader(){
    mount.innerHTML='<div class="book-loading"><strong>Pages coming soon</strong><span>There are no released pages for this subvolume yet.</span></div>';
    counter.textContent='Pages coming soon';prev.disabled=true;next.disabled=true;return;
   }
-  counter.textContent='Preparing your book…';
-  const imageLoadResults=await Promise.all(pageSources.map(src=>new Promise(resolve=>{
-   const image=new Image();let settled=false;
-   const finish=ok=>{if(settled)return;settled=true;resolve({src,ok})};
-   image.onload=()=>finish(true);image.onerror=()=>finish(false);
-   image.src=src;
-   if(image.complete)finish(image.naturalWidth>0);
-   setTimeout(()=>finish(false),15000);
-  })));
-  if(!isCurrent())return;
-  const failedImages=imageLoadResults.filter(result=>!result.ok).length;
-  console.info('Manga reader image check:',pageSources.length-failedImages,'of',pageSources.length,'pages loaded.');
-  if(failedImages){
-   pageSources=imageLoadResults.map((result,index)=>result.ok?result.src:
-    'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(
-     '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1180" viewBox="0 0 840 1180"><rect width="840" height="1180" fill="#eee8d9"/><rect x="30" y="30" width="780" height="1120" fill="none" stroke="#9a7446" stroke-width="3"/><text x="420" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#65472b">PAGE '+(index+1)+' UNAVAILABLE</text><text x="420" y="590" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#65472b">PLEASE CHECK YOUR CONNECTION</text></svg>'
-    )
-   );
-  }
+  counter.textContent='Cover ready';
   if(!isCurrent())return;
   const comingSoonSvg='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(
    '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1180" viewBox="0 0 840 1180"><defs><radialGradient id="g"><stop stop-color="#f8edcf"/><stop offset="1" stop-color="#d9c49b"/></radialGradient></defs><rect width="840" height="1180" fill="url(#g)"/><rect x="32" y="32" width="776" height="1116" fill="none" stroke="#9b6a2c" stroke-width="3"/><text x="420" y="500" text-anchor="middle" font-family="Georgia,serif" font-size="62" letter-spacing="8" fill="#5b3b20">COMING SOON</text><text x="420" y="580" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="5" fill="#5b3b20">THE STORY CONTINUES</text><text x="420" y="640" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="3" fill="#5b3b20">MORE PAGES WILL BE RELEASED SOON</text></svg>'
@@ -588,32 +570,42 @@ async function loadReader(){
    }catch(e){}
    prev.disabled=index<=0;next.disabled=index>=totalBookPages-1;
   };
+  const unavailablePageSvg=pageNumber=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(
+   '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1180" viewBox="0 0 840 1180"><rect width="840" height="1180" fill="#eee8d9"/><rect x="30" y="30" width="780" height="1120" fill="none" stroke="#9a7446" stroke-width="3"/><text x="420" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#65472b">PAGE '+pageNumber+' UNAVAILABLE</text><text x="420" y="590" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#65472b">PLEASE CHECK YOUR CONNECTION</text></svg>'
+  );
   const buildBook=(force=false)=>{
    if(!isCurrent())return;
    const phone=window.matchMedia('(max-width:700px)').matches;
    if(!force&&portraitMode===phone)return;
    if(pageFlip){try{savedIndex=pageFlip.getCurrentPageIndex();pageFlip.destroy()}catch(e){}pageFlip=null}
-   portraitMode=phone;
-   mount.innerHTML='';
+   portraitMode=phone;mount.innerHTML='';
    const width=phone?330:420,height=phone?465:590;
    mount.style.width=(phone?width:width*2)+'px';mount.style.height=height+'px';
    if(!window.St||typeof window.St.PageFlip!=='function')throw new Error('The page-turn engine did not load. Please refresh and try again.');
-   pageFlip=new St.PageFlip(mount,{
-    width,height,size:'fixed',
-    minWidth:phone?260:340,maxWidth:phone?390:460,
-    minHeight:phone?365:470,maxHeight:phone?550:650,
-    showCover:false,usePortrait:phone,
-    drawShadow:true,maxShadowOpacity:.28,
-    flippingTime:650,autoSize:false,mobileScrollSupport:false,
-    startPage:Math.min(savedIndex,totalBookPages-1),
-    clickEventForward:true,useMouseEvents:true,swipeDistance:25,showPageCorners:true,
-    disableFlipByClick:false
+   const pageElements=pageSources.map((src,index)=>{
+    const page=document.createElement('div');page.className='page';page.dataset.density='soft';
+    const image=document.createElement('img');image.src=src;image.alt='Manga page '+(index+1);
+    image.draggable=false;image.decoding='async';image.loading='eager';
+    image.addEventListener('error',()=>{
+     if(image.dataset.fallbackApplied)return;
+     image.dataset.fallbackApplied='1';image.src=unavailablePageSvg(index+1);
+    });
+    page.appendChild(image);return page;
    });
-   // This reader contains image-only manga pages, so use PageFlip's native image mode.
-   // It renders the supplied page images directly while retaining its real drag-to-curl engine.
-   pageFlip.loadFromImages([...pageSources,comingSoonSvg]);
-   pageFlip.on('flip',update);
-   update();
+   const comingPage=document.createElement('div');comingPage.className='page';comingPage.dataset.density='soft';
+   const comingFace=document.createElement('div');comingFace.className='coming-page';
+   comingFace.innerHTML='<div class="ornament">ॐ</div><h2>COMING SOON</h2><p>THE STORY CONTINUES</p><p>MORE PAGES WILL BE RELEASED SOON</p>';
+   comingPage.appendChild(comingFace);mount.replaceChildren(...pageElements,comingPage);
+   pageFlip=new St.PageFlip(mount,{
+    width,height,size:'fixed',minWidth:phone?260:340,maxWidth:phone?390:460,
+    minHeight:phone?365:470,maxHeight:phone?550:650,showCover:false,usePortrait:phone,
+    drawShadow:true,maxShadowOpacity:.28,flippingTime:650,autoSize:false,mobileScrollSupport:false,
+    startPage:Math.min(savedIndex,totalBookPages-1),clickEventForward:true,useMouseEvents:true,
+    swipeDistance:25,showPageCorners:true,disableFlipByClick:false
+   });
+   pageFlip.on('flip',update);pageFlip.on('init',update);pageFlip.on('changeOrientation',update);
+   pageFlip.loadFromHTML(mount.querySelectorAll('.page'));
+   setTimeout(()=>{if(isCurrent()&&pageFlip)update()},250);
    const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.disabled=false;
   };
   const renderClosedBook=()=>{
