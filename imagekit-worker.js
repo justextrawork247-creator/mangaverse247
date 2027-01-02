@@ -114,7 +114,7 @@ export default {
     }
 
     if (request.method === "GET" && url.pathname === "/ai-check") {
-      if (origin !== ALLOWED_ORIGIN) return Response.json({ ok: false, error: "Origin not allowed." }, { status: 403, headers });
+      if (origin && origin !== ALLOWED_ORIGIN) return Response.json({ ok: false, error: "Origin not allowed." }, { status: 403, headers });
       if (!env.AI || typeof env.AI.run !== "function") return Response.json({ ok: false, error: "AI binding is missing." }, { status: 503, headers });
       try {
         const result = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
