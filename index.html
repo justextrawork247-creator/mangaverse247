@@ -342,7 +342,7 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 const defaultParvas=['Adi Parva','Sabha Parva','Vana Parva','Virata Parva','Udyoga Parva','Bhishma Parva','Drona Parva','Karna Parva','Shalya Parva','Sauptika Parva','Stri Parva','Shanti Parva','Anushasana Parva','Ashvamedhika Parva','Ashramavasika Parva','Mausala Parva','Mahaprasthanika Parva','Svargarohana Parva'];
 let siteConfig={},roadmapData=null,activeVolume=0,activeSubvolume=1;
 function openVolume(i){activeVolume=i;activeSubvolume=1;const meta=roadmapData?.volumes?.[i];const title=siteConfig.volumes?.[i]?.name||meta?.name||defaultParvas[i]||('Volume '+(i+1));const head=document.querySelector('#subvolumes .heading');head.querySelector('.eyebrow').textContent='Volume '+(i+1)+' · '+(meta?.subvolumeCount||12)+' SUBVOLUMES';head.querySelector('h2').textContent=title;head.querySelector('p').textContent=(meta?.englishName||'')+' · '+(meta?.totalPages||600)+' planned pages. Select a released subvolume to read.';const entries=meta?.subvolumes||Array.from({length:12},(_,j)=>({id:(i+1)+'.'+(j+1),title:'Subvolume '+(i+1)+'.'+(j+1),description:'Story details will be added.',pageStart:j*50+1,pageEnd:(j+1)*50}));sg.innerHTML='';subButtons.length=0;entries.forEach((entry,j)=>{const b=document.createElement('button');b.className='tile subtile locked';b.disabled=true;b.innerHTML='<span class="num"></span><span class="status">🔒 Locked</span><h3></h3><p></p>';b.querySelector('.num').textContent='Pages '+entry.pageStart+'–'+entry.pageEnd+' · 50 pages';b.querySelector('h3').textContent=entry.title;b.querySelector('p').textContent=entry.description;b.onclick=()=>{activeSubvolume=j+1;showView('reader');readerStarted=false;if(pageFlip){pageFlip.destroy();pageFlip=null}loadReader()};sg.appendChild(b);subButtons.push(b)});checkArchiveAndUnlock();showView('subvolumes')}
-function showView(id){if(id!=='characters')stopCharacterSlideshow();document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');const shelf=document.getElementById('homeShelf');if(shelf)shelf.style.display=id==='home'?'block':'none';window.scrollTo({top:0,behavior:'smooth'})}
+function showView(id){if(id!=='characters')stopCharacterSlideshow();if(id!=='reader'&&document.getElementById('reader')?.classList.contains('active'))destroyReader();document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');const shelf=document.getElementById('homeShelf');if(shelf)shelf.style.display=id==='home'?'block':'none';window.scrollTo({top:0,behavior:'smooth'})}
 let characterIndex=0,characterTimer=null;
 function characterList(){const roles=siteConfig.assetRoles;const portraits=Array.isArray(roles?.characterPortraits)?roles.characterPortraits:null;return (portraits|| (Array.isArray(siteConfig.characterImages)?siteConfig.characterImages:[])).filter(x=>typeof x==='string'||(x&&x.image))}
 function characterItemName(item,i){return typeof item==='string'?'Character '+(i+1):(item.name||'Character '+(i+1))}
@@ -451,56 +451,72 @@ async function checkArchiveAndUnlock(){
   if(!b.disabled){b.querySelector('p').textContent='Read the released manga pages';b.onclick=()=>{activeSubvolume=i+1;showView('reader');readerStarted=false;if(pageFlip){pageFlip.destroy();pageFlip=null}loadReader()}}
  });
 }
-let pageFlip=null,readerStarted=false;
+let pageFlip=null,readerStarted=false,readerResizeHandler=null,readerProgressKey='';
+function destroyReader(){
+ if(readerResizeHandler){window.removeEventListener('resize',readerResizeHandler);readerResizeHandler=null}
+ if(pageFlip){try{pageFlip.destroy()}catch(e){}pageFlip=null}
+ readerStarted=false;
+ const mount=document.getElementById('bookMount');
+ if(mount){mount.innerHTML='<div class="book-loading"><strong>Reader paused</strong><span>Open this subvolume to continue reading.</span></div>';mount.style.width='';mount.style.height=''}
+}
 async function loadReader(){
- if(readerStarted)return;readerStarted=true;
+ if(readerStarted)return;
+ readerStarted=true;
  const mount=document.getElementById('bookMount'),counter=document.getElementById('pageCount');
+ const prev=document.getElementById('prevPage'),next=document.getElementById('nextPage');
  try{
+  const volumeNo=activeVolume+1,subNo=activeSubvolume;
+  readerProgressKey='mv247-progress-mahabharat-v'+volumeNo+'-s'+subNo;
   const pages=[];
-  let configured=Array.isArray(siteConfig.mangaPages)?siteConfig.mangaPages.filter(p=>(p.book||'Mahabharat')==='Mahabharat'&&Number(p.volume)===activeVolume+1&&Number(p.subvolume)===activeSubvolume).sort((a,b)=>Number(a.page)-Number(b.page)):[];
-  if(!configured.length){const manifestPath='manga-pages/mahabharat/volume-'+(activeVolume+1)+'/subvolume-'+(activeVolume+1)+'-'+activeSubvolume+'/pages.json';try{const mr=await fetch(manifestPath+'?v='+Date.now(),{cache:'no-store'});if(mr.ok){const manifest=await mr.json();configured=Array.isArray(manifest.pages)?manifest.pages.sort((a,b)=>Number(a.page)-Number(b.page)):[]}}catch(e){}}
-  if(configured.length){for(const item of configured){const url=item.path.startsWith('/')?'.'+item.path:item.path;pages.push(url)}}
-  else if(activeVolume===0&&activeSubvolume===1){try{const response=await fetch('mangaverse247-subvolume-1-1-pages.zip');if(response.ok){const zip=await JSZip.loadAsync(await response.arrayBuffer());const pageNames=Object.keys(zip.files).filter(n=>/^page-\d{2}\.jpg$/i.test(n)).sort();if(pageNames.length){const blobs=await Promise.all(pageNames.map(name=>zip.files[name].async('blob')));for(const blob of blobs)pages.push(URL.createObjectURL(blob))}}}catch(e){console.log('No legacy manga pages available yet')}}
+  let configured=Array.isArray(siteConfig.mangaPages)?siteConfig.mangaPages.filter(p=>(p.book||'Mahabharat')==='Mahabharat'&&Number(p.volume)===volumeNo&&Number(p.subvolume)===subNo).sort((a,b)=>Number(a.page)-Number(b.page)):[];
+  if(!configured.length){
+   const manifestPath='manga-pages/mahabharat/volume-'+volumeNo+'/subvolume-'+volumeNo+'-'+subNo+'/pages.json';
+   try{const mr=await fetch(manifestPath+'?v='+Date.now(),{cache:'no-store'});if(mr.ok){const manifest=await mr.json();configured=Array.isArray(manifest.pages)?manifest.pages.sort((a,b)=>Number(a.page)-Number(b.page)):[]}}catch(e){}
+  }
+  if(configured.length){for(const item of configured){if(item&&typeof item.path==='string')pages.push(item.path.startsWith('/')?'.'+item.path:item.path)}}
+  else if(volumeNo===1&&subNo===1){
+   try{const response=await fetch('mangaverse247-subvolume-1-1-pages.zip',{cache:'no-store'});if(response.ok){const zip=await JSZip.loadAsync(await response.arrayBuffer());const pageNames=Object.keys(zip.files).filter(n=>/^page-\\d{2}\\.jpg$/i.test(n)).sort();if(pageNames.length){const blobs=await Promise.all(pageNames.map(name=>zip.files[name].async('blob')));for(const blob of blobs)pages.push(URL.createObjectURL(blob))}}}catch(e){console.log('No legacy manga pages available')}
+  }
   const elements=pages.map((src,i)=>{
    const d=document.createElement('div');d.className='page';
    const im=document.createElement('img');im.src=src;im.alt='Mahabharata manga page '+(i+1);im.loading='eager';im.decoding='async';im.draggable=false;
+   im.onerror=()=>{im.classList.add('page-image-error');im.alt='Page '+(i+1)+' could not be loaded'};
    d.appendChild(im);return d;
   });
-   const makeComingPage=()=>{const el=document.createElement('div');el.className='page';el.innerHTML='<div class="coming-page"><div class="ornament">✦</div><h2>COMING SOON</h2><p>THE STORY CONTINUES</p><p>MORE PAGES WILL BE RELEASED SOON</p></div>';return el};
-   elements.push(makeComingPage());
-   if(pages.length===0)elements.push(makeComingPage());
+  const makeComingPage=()=>{const el=document.createElement('div');el.className='page';el.innerHTML='<div class="coming-page"><div class="ornament">✦</div><h2>COMING SOON</h2><p>THE STORY CONTINUES</p><p>MORE PAGES WILL BE RELEASED SOON</p></div>';return el};
+  elements.push(makeComingPage());
+  if(pages.length===0)elements.push(makeComingPage());
   mount.innerHTML='';elements.forEach(el=>mount.appendChild(el));
-  counter.textContent='Preparing pages for smooth reading…';
+  counter.textContent=pages.length?'Preparing pages for smooth reading…':'Pages coming soon';
   await Promise.all(Array.from(mount.querySelectorAll('.page img')).map(im=>im.decode().catch(()=>{})));
-  let currentIndex=0;try{const saved=JSON.parse(localStorage.getItem('mv247-reading-progress')||'null');if(saved&&saved.page)currentIndex=Math.max(0,Math.min(10,Number(saved.page)-1))}catch(e){}let portraitMode=null,resizeTimer=null;
-  const prev=document.getElementById('prevPage'),next=document.getElementById('nextPage');
+  let savedIndex=0;
+  try{const saved=JSON.parse(localStorage.getItem(readerProgressKey)||'null');if(saved&&Number.isFinite(Number(saved.pageIndex)))savedIndex=Math.max(0,Math.min(pages.length,Number(saved.pageIndex)))}catch(e){}
+  let portraitMode=null,resizeTimer=null;
   const update=()=>{
    if(!pageFlip)return;
-   const idx=pageFlip.getCurrentPageIndex();currentIndex=idx;
+   const idx=pageFlip.getCurrentPageIndex();
    const n=Math.min(idx+1,pages.length+1);
-   counter.textContent=n<=pages.length?'Page '+n+' of '+pages.length:'COMING SOON';try{localStorage.setItem('mv247-reading-progress',JSON.stringify({page:Math.min(n,10),updatedAt:Date.now()}))}catch(e){}
+   counter.textContent=n<=pages.length?'Page '+n+' of '+pages.length:'COMING SOON';
+   try{localStorage.setItem(readerProgressKey,JSON.stringify({pageIndex:idx,page:n,updatedAt:Date.now()}));localStorage.setItem('mv247-reading-progress',JSON.stringify({book:'Mahabharat',volume:volumeNo,subvolume:subNo,page:n,pageIndex:idx,updatedAt:Date.now()}))}catch(e){}
    prev.disabled=idx<=0;next.disabled=idx>=pages.length;
   };
   const buildBook=(force=false)=>{
    const phone=window.matchMedia('(max-width: 700px)').matches;
    if(!force&&portraitMode===phone)return;
-   if(pageFlip){currentIndex=pageFlip.getCurrentPageIndex();pageFlip.destroy();pageFlip=null}
+   if(pageFlip){savedIndex=pageFlip.getCurrentPageIndex();try{pageFlip.destroy()}catch(e){}pageFlip=null}
    portraitMode=phone;
    mount.innerHTML='';elements.forEach(el=>mount.appendChild(el));
-   const w=phone?330:420,h=phone?465:590;mount.style.width=(phone?w:2*w)+'px';mount.style.height=h+'px';
+   const w=phone?330:420,h=phone?465:590;
+   mount.style.width=(phone?w:2*w)+'px';mount.style.height=h+'px';
    pageFlip=new St.PageFlip(mount,{
     width:w,height:h,size:'fixed',
     minWidth:phone?260:340,maxWidth:phone?390:460,
     minHeight:phone?365:470,maxHeight:phone?550:650,
     showCover:true,usePortrait:phone,
     drawShadow:true,maxShadowOpacity:.22,
-    flippingTime:620,
-    autoSize:false,mobileScrollSupport:false,
-    startPage:Math.min(currentIndex,pages.length),
-    clickEventForward:true,
-    useMouseEvents:true,
-    swipeDistance:25,
-    showPageCorners:true
+    flippingTime:620,autoSize:false,mobileScrollSupport:false,
+    startPage:Math.min(savedIndex,pages.length),
+    clickEventForward:true,useMouseEvents:true,swipeDistance:25,showPageCorners:true
    });
    pageFlip.loadFromHTML(mount.querySelectorAll('.page'));
    pageFlip.on('flip',update);
@@ -509,14 +525,17 @@ async function loadReader(){
   prev.onclick=()=>{if(pageFlip)pageFlip.flipPrev()};
   next.onclick=()=>{if(pageFlip)pageFlip.flipNext()};
   buildBook(true);
-  window.addEventListener('resize',()=>{
+  readerResizeHandler=()=>{
    clearTimeout(resizeTimer);
-   resizeTimer=setTimeout(()=>buildBook(false),180);
-  },{passive:true});
+   resizeTimer=setTimeout(()=>{if(readerStarted&&document.getElementById('reader')?.classList.contains('active'))buildBook(false)},180);
+  };
+  window.addEventListener('resize',readerResizeHandler,{passive:true});
  }catch(err){
   readerStarted=false;
-  mount.innerHTML='<div class="book-loading"><strong>Pages not connected yet</strong><span>'+err.message+'<br><br>Upload page photos from the Admin Studio for this exact subvolume.</span></div>';
-  counter.textContent='Waiting for page archive';
+  if(pageFlip){try{pageFlip.destroy()}catch(e){}pageFlip=null}
+  mount.innerHTML='<div class="book-loading"><strong>Pages could not be opened</strong><span>Please check your connection and reopen this subvolume. If the issue continues, contact the site team.</span></div>';
+  counter.textContent='Unable to load pages';
+  console.error('Manga reader failed:',err);
  }
 }
 
@@ -526,7 +545,7 @@ async function loadReader(){
 (()=>{const key='mangaverse247-local-reviews-v1',stars=[...document.querySelectorAll('#ratingStars button')],summary=document.getElementById('ratingSummary'),list=document.getElementById('reviewList'),status=document.getElementById('reviewStatus'),input=document.getElementById('reviewText');if(!stars.length)return;let selected=0;const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}};const paint=()=>{const rows=read(),avg=rows.length?rows.reduce((s,x)=>s+x.rating,0)/rows.length:0;summary.textContent=rows.length?avg.toFixed(1)+' / 5 stars · '+rows.length+' review'+(rows.length===1?'':'s'):'No ratings yet — be the first to rate.';stars.forEach((b,i)=>{b.textContent=i<selected?'★':'☆';b.setAttribute('aria-pressed',String(i+1===selected))});list.innerHTML=rows.slice(-5).reverse().map(x=>'<div class="review-item"><strong>'+('★'.repeat(x.rating))+'</strong><br>'+escapeText(x.text)+'</div>').join('')};const escapeText=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));stars.forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.star);paint()}));document.getElementById('submitReview').addEventListener('click',()=>{const text=input.value.trim();if(!selected){status.textContent='Please select a star rating first.';return}if(!text){status.textContent='Please write a short review first.';return}const rows=read();rows.push({rating:selected,text,createdAt:Date.now()});try{localStorage.setItem(key,JSON.stringify(rows));input.value='';selected=0;status.textContent='Thank you! Your review is saved on this device.';paint()}catch(e){status.textContent='Could not save this review in this browser.'}});paint()})();
 
 // Homepage discovery and last-read shortcut (saved locally on each reader's device).
-(()=>{const input=document.getElementById('mangaSearch'),out=document.getElementById('searchResults');if(input){input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();if(!q){out.textContent='';return}const matches=[];defaultParvas.forEach((n,i)=>{const v=siteConfig.volumes?.[i]?.name||n;if(v.toLowerCase().includes(q))matches.push(v)});(siteConfig.subvolumes||[]).forEach(v=>{if((v.name||'').toLowerCase().includes(q))matches.push(v.name)});characterList().forEach((v,i)=>{const n=characterItemName(v,i);if(n.toLowerCase().includes(q))matches.push(n)});out.textContent=matches.length?'Found: '+matches.slice(0,8).join(' · '):'No matching titles found yet.'})}const c=document.getElementById('continueReading');if(c){try{const saved=JSON.parse(localStorage.getItem('mv247-reading-progress')||'null');if(saved&&saved.page){c.classList.add('show');c.textContent='CONTINUE READING · PAGE '+saved.page+' ›';c.onclick=()=>{showView('reader');if(!readerStarted)loadReader().then(()=>{});}}}catch(e){}}})();
+(()=>{const input=document.getElementById('mangaSearch'),out=document.getElementById('searchResults');if(input){input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();if(!q){out.textContent='';return}const matches=[];defaultParvas.forEach((n,i)=>{const v=siteConfig.volumes?.[i]?.name||n;if(v.toLowerCase().includes(q))matches.push(v)});(siteConfig.subvolumes||[]).forEach(v=>{if((v.name||'').toLowerCase().includes(q))matches.push(v.name)});characterList().forEach((v,i)=>{const n=characterItemName(v,i);if(n.toLowerCase().includes(q))matches.push(n)});out.textContent=matches.length?'Found: '+matches.slice(0,8).join(' · '):'No matching titles found yet.'})}const c=document.getElementById('continueReading');if(c){try{const saved=JSON.parse(localStorage.getItem('mv247-reading-progress')||'null');if(saved&&saved.page){c.classList.add('show');c.textContent='CONTINUE READING · PAGE '+saved.page+' ›';c.onclick=()=>{showView('reader');loadReader().then(()=>{});}}}catch(e){}}})();
 loadRoadmap().then(loadArtwork).then(loadConfig).then(checkArchiveAndUnlock);
 </script>
 <div id="mitraWidget" aria-live="polite">
