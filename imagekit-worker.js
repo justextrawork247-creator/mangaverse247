@@ -34,7 +34,7 @@ async function getMitraData() {
 function selectMitraKnowledge(k, question) {
   if (!k) return {};
   const q = String(question || "").toLowerCase();
-  const words = [...new Set((q.match(/[\\p{L}\\p{N}]{3,}/gu) || []))].slice(0, 14);
+  const words = [...new Set((q.match(/[\p{L}\p{N}]{3,}/gu) || []))].slice(0, 14);
   const score = value => {
     const hay = JSON.stringify(value || "").toLowerCase();
     return words.reduce((n, word) => n + (hay.includes(word) ? 1 : 0), 0);
@@ -49,7 +49,7 @@ function selectMitraKnowledge(k, question) {
   const scripture = {};
   const scriptureTerms = /veda|upanishad|gita|purana|ramayan|ramayana|shiva|shiv|vishnu|krishna|durga|devi|shakti|tantra|agama|darshan|yoga|dharma|karma|moksha|mantra|hindu|sanatan/i;
   for (const [key,value] of Object.entries(k.scriptureLibrary || {})) {
-    if (key === "coverageNote" || scriptureTerms.test(q) || score({[key]:value})>0) scripture[key]=value;
+    if (key === "coverageNote" || /[\\u0900-\\u097F]/u.test(q) || scriptureTerms.test(q) || score({[key]:value})>0) scripture[key]=value;
   }
   const out = {
     epicOverview:k.epicOverview,
