@@ -370,7 +370,7 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
   });
  })();
  if('serviceWorker' in navigator && location.protocol==='https:'){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=20270102-reader-v19',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('App offline shell registration failed',err)));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=20270102-reader-v20',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('App offline shell registration failed',err)));
  }
 
 </script>
