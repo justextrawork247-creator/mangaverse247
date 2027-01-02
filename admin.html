@@ -398,13 +398,13 @@ $('publishNow').onclick=async()=>{
   const characterRefs=new Set((payload.assetRoles.characterPortraits||[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()));const catalogRefs=[];(payload.bookCatalog||[]).forEach(book=>{if(book.image)catalogRefs.push(book.image);(book.volumes||[]).forEach(vol=>{if(vol.image)catalogRefs.push(vol.image);(vol.subvolumes||[]).forEach(sub=>{if(sub.image)catalogRefs.push(sub.image)})})});const coverRefs=[...Object.values(payload.assetRoles.volumeCovers||{}),...Object.values(payload.assetRoles.subvolumeCovers||{})].filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim());const homeRefs=Object.values(payload.assetRoles.home||{}).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim());const allBannerRefs=[...homeRefs,...coverRefs,...catalogRefs];const duplicate=allBannerRefs.find(x=>characterRefs.has(x))||allBannerRefs.find((x,i)=>allBannerRefs.indexOf(x)!==i);if(duplicate)throw new Error('Image reference conflict: homepage banners, book banners, volume banners, subvolume banners and character portraits must use separate image files. Upload a separate image for each role.');let assetNo=0;const uploadedAssets=new Map(),assets=[];
   const safeAssetPart=value=>String(value||'item').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')||'item';
   const assetLocation=parts=>{
-   if(parts[0]==='bookCatalog'&&/^\\d+$/.test(parts[1]||'')){
+   if(parts[0]==='bookCatalog'&&/^\d+$/.test(parts[1]||'')){
     const bi=Number(parts[1]),book=payload.bookCatalog?.[bi],bookId=safeAssetPart(book?.id||book?.name||('book-'+(bi+1)));
     if(parts[2]==='image')return ['book-banners',bookId];
-    if(parts[2]==='volumes'&&/^\\d+$/.test(parts[3]||'')){
+    if(parts[2]==='volumes'&&/^\d+$/.test(parts[3]||'')){
      const vi=Number(parts[3]),volume='volume-'+String(vi+1).padStart(2,'0');
      if(parts[4]==='image')return ['volume-banners',bookId,volume];
-     if(parts[4]==='subvolumes'&&/^\\d+$/.test(parts[5]||'')){
+     if(parts[4]==='subvolumes'&&/^\d+$/.test(parts[5]||'')){
       const sub='subvolume-'+String(Number(parts[5])+1).padStart(2,'0');
       if(parts[6]==='image')return ['subvolume-banners',bookId,volume,sub];
       if(parts[6]==='cover')return ['subvolume-covers',bookId,volume,sub];
