@@ -475,7 +475,7 @@ async function loadReader(){
   }
   if(configured.length){for(const item of configured){if(item&&typeof item.path==='string')pages.push(item.path.startsWith('/')?'.'+item.path:item.path)}}
   else if(volumeNo===1&&subNo===1){
-   try{const response=await fetch('mangaverse247-subvolume-1-1-pages.zip',{cache:'no-store'});if(response.ok){const zip=await JSZip.loadAsync(await response.arrayBuffer());const pageNames=Object.keys(zip.files).filter(n=>/^page-\\d{2}\\.jpg$/i.test(n)).sort();if(pageNames.length){const blobs=await Promise.all(pageNames.map(name=>zip.files[name].async('blob')));for(const blob of blobs)pages.push(URL.createObjectURL(blob))}}}catch(e){console.log('No legacy manga pages available')}
+   try{const response=await fetch('mangaverse247-subvolume-1-1-pages.zip',{cache:'no-store'});if(response.ok){const zip=await JSZip.loadAsync(await response.arrayBuffer());const pageNames=Object.keys(zip.files).filter(n=>/^page-\d{2}\.jpg$/i.test(n)).sort();if(pageNames.length){const blobs=await Promise.all(pageNames.map(name=>zip.files[name].async('blob')));for(const blob of blobs)pages.push(URL.createObjectURL(blob))}}}catch(e){console.log('No legacy manga pages available')}
   }
   const elements=pages.map((src,i)=>{
    const d=document.createElement('div');d.className='page';
