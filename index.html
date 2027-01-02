@@ -618,6 +618,7 @@ async function loadReader(){
    });
    const pageNodes=Array.from(mount.querySelectorAll('.page'));
    if(pageNodes.length!==bookPages.length)throw new Error('The reader did not prepare every manga page.');
+   // page-flip 2.x expects a real HTMLElement array, not a live NodeList.
    pageFlip.loadFromHTML(pageNodes);
    pageFlip.on('flip',update);
    update();
