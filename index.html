@@ -291,6 +291,15 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 
 
 /* Real interactive drag-to-turn page curl is handled by the PageFlip engine. */
+
+/* Closed reader: display the supplied subvolume cover artwork as the actual book cover. */
+.reader-closed-book{position:relative;display:block;width:min(390px,76vw);height:min(540px,calc(100% - 34px));min-height:300px;margin:auto;padding:0;border:0;border-radius:3px;background:#24150e;cursor:pointer;perspective:1600px;transform:rotateY(-7deg);filter:drop-shadow(15px 20px 18px #0009);overflow:visible}
+.reader-closed-book:before{content:"";position:absolute;z-index:0;top:5px;bottom:5px;left:-12px;width:16px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#3b2415,#b38a52 24%,#5a351e 48%,#d2b27a 76%,#3c2415);box-shadow:inset -3px 0 5px #160c08}
+.closed-book-cover{position:absolute;inset:0;display:block;border:2px solid #a77b45;border-radius:2px 5px 5px 2px;background-color:#24150e;background-position:center;background-repeat:no-repeat;background-size:100% 100%;box-shadow:inset 4px 0 8px #0005,inset -3px 0 8px #0005,5px 5px 0 #4b2b18,8px 8px 0 #24150e;transform-origin:left center}
+.closed-book-cover.cover-image-missing{background:linear-gradient(145deg,#2d1a10,#76502a);display:grid;place-items:center}
+.reader-closed-book:focus-visible{outline:3px solid #d9b46c;outline-offset:12px}
+.reader-closed-book:hover{transform:rotateY(-3deg) translateY(-4px)}
+@media(max-width:700px){.reader-closed-book{width:min(330px,82vw);height:calc(100% - 22px);min-height:300px}}
 </style>
 </head>
 <body>
@@ -606,16 +615,13 @@ async function loadReader(){
    mount.innerHTML='';
    const cover=document.createElement('button');cover.type='button';cover.className='reader-closed-book';
    cover.setAttribute('aria-label','Open Subvolume '+volumeNo+'.'+subNo);
-   const spine=document.createElement('span');spine.className='closed-book-spine';
    const face=document.createElement('span');face.className='closed-book-cover';
-   if(readerCoverUrl)face.style.backgroundImage='linear-gradient(180deg,#130a0870,#130a0840 48%,#130a08b8),url("'+readerCoverUrl+'")';
-   const title=document.createElement('span');title.className='closed-book-title';title.textContent='ADI PARVA';
-   const subtitle=document.createElement('span');subtitle.className='closed-book-subtitle';subtitle.textContent='SUBVOLUME '+volumeNo+'.'+subNo;
-   const hint=document.createElement('span');hint.className='closed-book-open-hint';hint.textContent='OPEN BOOK  ›';
-   face.append(title,subtitle,hint);cover.append(spine,face);mount.appendChild(cover);
+   if(readerCoverUrl)face.style.backgroundImage='url("'+readerCoverUrl+'")';
+   else face.classList.add('cover-image-missing');
+   cover.appendChild(face);
    const phone=window.matchMedia('(max-width:700px)').matches;
    mount.style.width=phone?'min(420px,100%)':'min(860px,100%)';mount.style.height=phone?'465px':'590px';
-   counter.textContent='Book cover · '+pageSources.length+' pages';prev.disabled=true;next.disabled=true;
+   counter.textContent='Cover page · '+pageSources.length+' pages';prev.disabled=true;next.disabled=true;
    const closeBook=document.getElementById('closeBook');if(closeBook)closeBook.disabled=true;
    cover.addEventListener('click',()=>{if(!isCurrent())return;savedIndex=0;buildBook(true)});
   };
