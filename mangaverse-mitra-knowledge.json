@@ -45,7 +45,14 @@
     "When explaining family relationships, distinguish birth parentage, social upbringing, marriage and divine genealogy.",
     "For a question about a specific manga subvolume, use the live roadmap title and description; do not claim the manga has depicted an episode unless page-index data confirms pages are released.",
     "For moral debates (dice game, Draupadi's question, Karna's loyalty, Bhishma's vows, Drona and Ekalavya), explain the narrative context and competing interpretations rather than giving simplistic verdicts.",
-    "Do not fabricate dialogue or quote a character unless the wording is a verified quotation supplied in the knowledge base."
+    "Do not fabricate dialogue or quote a character unless the wording is a verified quotation supplied in the knowledge base.",
+    "For broad or open-ended questions, first identify the exact person, event, place, weapon, teaching or Parva being asked about; answer the direct question before giving context.",
+    "Use the maintained topic guides, character index, event index, glossary and Parva guide as reference material. Cross-connect related people and events when that helps explain the answer.",
+    "For obscure or highly specific questions not covered by the notes, answer from reliable, widely known Mahabharata narrative knowledge only when confident; otherwise say the detail is uncertain or not available in the reference notes. Never bluff.",
+    "When a question asks 'why', explain the narrative cause and, where relevant, distinguish a character's stated reason from later interpretation.",
+    "When a question asks who defeated, killed, taught, married, fathered or helped someone, check the exact relationship/event and avoid mixing similarly named characters.",
+    "For war questions, distinguish the commander of the Kaurava army from the overall leader, and distinguish the 18-day war from the later night raid.",
+    "Do not imply the knowledge base contains every manuscript, regional version or oral tradition. It is a growing reference guide, not a complete critical edition."
   ],
   "epicOverview": {
     "traditionalAttribution": "The Mahabharata is traditionally attributed to Krishna Dvaipayana Vyasa. Its composition and textual development are layered, and its exact historical date is not settled.",
@@ -223,6 +230,62 @@
     {
       "q": "When will the next volume release?",
       "a": "Use the live website's release status. Do not give a date unless the website has announced one."
+    },
+    {
+      "q": "Who commanded the Kaurava army?",
+      "a": "The Kaurava command passed from Bhishma to Drona, then Karna and finally Shalya. Ashwatthama led the post-war night raid with Kripa and Kritavarma."
+    },
+    {
+      "q": "Who was the commander of the Pandava army?",
+      "a": "Dhrishtadyumna is named as commander of the Pandava forces."
+    },
+    {
+      "q": "Who killed Drona?",
+      "a": "Dhrishtadyumna kills Drona after Drona lays down his weapons on hearing that Ashwatthama is dead; the report refers to an elephant named Ashwatthama."
+    },
+    {
+      "q": "Who killed Shakuni?",
+      "a": "Sahadeva kills Shakuni in the Shalya Parva."
+    },
+    {
+      "q": "Who killed Jayadratha?",
+      "a": "Arjuna kills Jayadratha in the Drona Parva after vowing to avenge Abhimanyu."
+    },
+    {
+      "q": "Who killed Shishupala?",
+      "a": "Krishna kills Shishupala during Yudhishthira's Rajasuya sacrifice."
+    },
+    {
+      "q": "What happened to the Yadavas?",
+      "a": "The destruction of the Yadava clan is narrated in the Mausala Parva, followed by Krishna's departure from the earthly world in the traditional account."
+    },
+    {
+      "q": "What is the story of Nala and Damayanti?",
+      "a": "It is an embedded story in the Vana Parva about love, loss, gambling, separation and reunion."
+    },
+    {
+      "q": "What is Yaksha Prashna?",
+      "a": "In the Vana Parva, Yudhishthira answers a mysterious Yaksha's questions about life, wisdom and dharma, leading to his brothers' restoration."
+    },
+    {
+      "q": "Who was Abhimanyu's wife and son?",
+      "a": "Abhimanyu's wife is Uttara; their son is Parikshit."
+    },
+    {
+      "q": "Who was Bhima's son?",
+      "a": "Bhima and Hidimba are parents of Ghatotkacha; other traditions and later retellings may include additional descendants."
+    },
+    {
+      "q": "Which Parva contains the Bhagavad Gita?",
+      "a": "The Bhagavad Gita appears in the Bhishma Parva, the sixth Parva."
+    },
+    {
+      "q": "Which Parva contains the dice game?",
+      "a": "The dice game and Draupadi's humiliation are narrated in the Sabha Parva, the second Parva."
+    },
+    {
+      "q": "Which Parva tells the forest exile?",
+      "a": "The Vana Parva, the third Parva, narrates the forest exile and many embedded stories."
     }
   ],
   "parvas": [
@@ -509,6 +572,397 @@
     {
       "term": "Moksha",
       "meaning": "Liberation; a major philosophical concern in the epic, especially in teachings of the Shanti Parva."
+    }
+  ],
+  "topicGuides": {
+    "warAndCommanders": {
+      "overview": "The Kurukshetra war is traditionally narrated as an 18-day battle. The Kaurava command changes from Bhishma to Drona, then Karna, then Shalya. The Pandavas fight under a coalition of leaders; Dhrishtadyumna is their commander.",
+      "commandSequence": [
+        "Bhishma leads the Kaurava army during the opening ten days; he falls on a bed of arrows.",
+        "Drona takes command after Bhishma falls; Abhimanyu's death and other decisive battles occur in this phase.",
+        "Karna commands after Drona's death; Karna and Arjuna's final duel occurs in Karna Parva.",
+        "Shalya commands the remaining Kaurava army; Yudhishthira kills him.",
+        "After Duryodhana is mortally wounded, Ashwatthama, Kripa and Kritavarma conduct a night raid narrated in Sauptika Parva; it is not one of the ordinary daytime battle formations."
+      ],
+      "importantAllies": [
+        "Pandava side includes Krishna as Arjuna's charioteer, Dhrishtadyumna, Shikhandi, Satyaki, the sons of Draupadi, Abhimanyu, Ghatotkacha and many allied kings.",
+        "Kaurava side includes Bhishma, Drona, Kripa, Karna, Ashwatthama, Shalya, Jayadratha, Bhurishrava, Kritavarma, Shakuni and the Trigarta forces."
+      ],
+      "notableEvents": [
+        {
+          "event": "Bhishma's fall",
+          "parva": "Bhishma Parva",
+          "detail": "Shikhandi stands before Bhishma while Arjuna shoots; the narrative connects this with Bhishma's earlier history involving Amba."
+        },
+        {
+          "event": "Abhimanyu in Chakravyuha",
+          "parva": "Drona Parva",
+          "detail": "Abhimanyu enters the formation but cannot get out; several warriors participate in his killing, a major breach of battle ethics in the narrative."
+        },
+        {
+          "event": "Jayadratha's death",
+          "parva": "Drona Parva",
+          "detail": "Arjuna fulfils his vow after Abhimanyu's death; Krishna's strategic role is central."
+        },
+        {
+          "event": "Ghatotkacha's death",
+          "parva": "Drona Parva",
+          "detail": "Karna uses the one-use Vasavi Shakti granted by Indra, which he had preserved for Arjuna."
+        },
+        {
+          "event": "Drona's death",
+          "parva": "Drona Parva",
+          "detail": "Drona lays down his weapons after hearing that Ashwatthama is dead; the statement concerns an elephant named Ashwatthama, and Dhrishtadyumna kills Drona."
+        },
+        {
+          "event": "Karna's death",
+          "parva": "Karna Parva",
+          "detail": "During the duel with Arjuna, Karna's chariot wheel becomes stuck; Krishna reminds Arjuna of Karna's earlier actions and the unequal circumstances of Abhimanyu's death. Retellings vary in emphasis."
+        },
+        {
+          "event": "Duryodhana's defeat",
+          "parva": "Shalya Parva",
+          "detail": "Bhima strikes Duryodhana on the thigh in the mace duel, violating the conventional rules of mace combat; the vow and Draupadi episode form part of the narrative context."
+        }
+      ]
+    },
+    "weaponsAndDivineGifts": [
+      {
+        "name": "Gandiva",
+        "associatedWith": "Arjuna",
+        "detail": "Arjuna's famous bow, obtained in the Khandava forest episode with divine assistance."
+      },
+      {
+        "name": "Vijaya",
+        "associatedWith": "Karna",
+        "detail": "Karna's celebrated bow, associated with Parashurama in epic traditions."
+      },
+      {
+        "name": "Brahmastra",
+        "associatedWith": "Several epic warriors",
+        "detail": "A powerful divine weapon in epic literature; stories and rules differ by episode. Do not conflate every Brahmastra reference with Brahmashiras."
+      },
+      {
+        "name": "Brahmashiras",
+        "associatedWith": "Ashwatthama and Arjuna",
+        "detail": "A formidable weapon invoked in the post-war confrontation; Krishna intervenes to avert catastrophe."
+      },
+      {
+        "name": "Pashupatastra",
+        "associatedWith": "Arjuna",
+        "detail": "A powerful weapon granted by Shiva after Arjuna's encounter with Shiva disguised as a hunter in the Vana Parva."
+      },
+      {
+        "name": "Vasavi Shakti",
+        "associatedWith": "Karna",
+        "detail": "A one-use divine weapon obtained from Indra in exchange for Karna's natural armour and earrings; used against Ghatotkacha."
+      },
+      {
+        "name": "Narayanastra",
+        "associatedWith": "Ashwatthama",
+        "detail": "A formidable weapon used in the war; the Pandavas survive by following Krishna's instruction to lay down arms and show humility."
+      },
+      {
+        "name": "Sudarshana Chakra",
+        "associatedWith": "Krishna",
+        "detail": "Krishna's divine discus, prominent in wider Krishna traditions and invoked in Mahabharata narratives."
+      },
+      {
+        "name": "Vajra",
+        "associatedWith": "Indra",
+        "detail": "Indra's thunderbolt, a major divine weapon in Hindu sacred literature."
+      },
+      {
+        "name": "Sharanga",
+        "associatedWith": "Vishnu/Krishna traditions",
+        "detail": "A divine bow associated with Vishnu in broader tradition; do not confuse it with Arjuna's Gandiva."
+      }
+    ],
+    "importantPlaces": [
+      {
+        "name": "Hastinapura",
+        "detail": "The Kuru royal capital and central seat of the Kaurava-Pandava succession conflict."
+      },
+      {
+        "name": "Indraprastha",
+        "detail": "The city established by the Pandavas; its magnificent Maya Sabha becomes a setting for Duryodhana's envy and the dice-game crisis."
+      },
+      {
+        "name": "Kurukshetra",
+        "detail": "The battlefield where the great war is fought; also the setting of Krishna's teaching to Arjuna."
+      },
+      {
+        "name": "Panchala",
+        "detail": "Kingdom ruled by Drupada; associated with Draupadi, Dhrishtadyumna and Shikhandi."
+      },
+      {
+        "name": "Matsya / Virata kingdom",
+        "detail": "Kingdom where the Pandavas spend their incognito year."
+      },
+      {
+        "name": "Dwaraka",
+        "detail": "Krishna's city and the Yadava centre in the epic's wider political world."
+      },
+      {
+        "name": "Gandhara",
+        "detail": "Region associated with Gandhari and her brother Shakuni."
+      },
+      {
+        "name": "Khandavaprastha",
+        "detail": "The region transformed into Indraprastha; the Khandava forest episode involves Arjuna and Krishna."
+      },
+      {
+        "name": "Naimisharanya",
+        "detail": "Forest setting for the sages' gathering and the narrative frame in which Sauti recounts the epic."
+      },
+      {
+        "name": "Prabhasa",
+        "detail": "Sacred place associated with the destruction of the Yadava clan in the Mausala Parva."
+      }
+    ],
+    "embeddedStoriesAndTeachings": [
+      {
+        "name": "Nala and Damayanti",
+        "parva": "Vana Parva",
+        "detail": "A story of love, loss, gambling, exile and recovery, narrated during the Pandavas' forest exile."
+      },
+      {
+        "name": "Savitri and Satyavan",
+        "parva": "Vana Parva",
+        "detail": "Savitri's devotion, intelligence and determination lead her to win back Satyavan from Yama."
+      },
+      {
+        "name": "Yaksha Prashna",
+        "parva": "Vana Parva",
+        "detail": "Yudhishthira answers a mysterious being's questions on wisdom, conduct and life; his answers lead to the revival of his brothers."
+      },
+      {
+        "name": "Bhima and Hanuman",
+        "parva": "Vana Parva",
+        "detail": "Hanuman, Bhima's elder brother through Vayu, humbles Bhima and teaches him humility."
+      },
+      {
+        "name": "Rama story",
+        "parva": "Vana Parva",
+        "detail": "The Ramopakhyana recounts the story of Rama within the Mahabharata."
+      },
+      {
+        "name": "Vidura Niti",
+        "parva": "Udyoga Parva",
+        "detail": "Vidura gives Dhritarashtra ethical and political counsel."
+      },
+      {
+        "name": "Bhagavad Gita",
+        "parva": "Bhishma Parva",
+        "detail": "Krishna teaches Arjuna about duty, disciplined action, knowledge, devotion and liberation as Arjuna faces a moral crisis."
+      },
+      {
+        "name": "Anugita",
+        "parva": "Ashvamedhika Parva",
+        "detail": "A later teaching dialogue in which Krishna revisits spiritual instruction to Arjuna."
+      },
+      {
+        "name": "Vishnu Sahasranama",
+        "parva": "Anushasana Parva",
+        "detail": "The thousand names of Vishnu are taught in the well-known Bhishma-Yudhishthira dialogue."
+      },
+      {
+        "name": "Mokshadharma",
+        "parva": "Shanti Parva",
+        "detail": "A large body of teachings on liberation, self-knowledge, renunciation and spiritual discipline."
+      }
+    ],
+    "ethicalQuestions": [
+      {
+        "question": "Was Yudhishthira right to gamble?",
+        "context": "His participation in the dice game and continued play have grave consequences. The epic invites debate about duty, royal responsibility, attachment to rules and manipulation."
+      },
+      {
+        "question": "Was Draupadi's question in the dice hall valid?",
+        "context": "She asks whether Yudhishthira had the right to stake her after losing himself. The elders fail to give a decisive answer; the episode exposes a crisis of law and dharma."
+      },
+      {
+        "question": "Was Karna good or bad?",
+        "context": "Karna is generous, brave and loyal, but also supports Duryodhana and participates in grave wrongs, including the humiliation of Draupadi and the events surrounding Abhimanyu. Explain competing loyalties without excusing harm."
+      },
+      {
+        "question": "Why did Bhishma fight for the Kauravas?",
+        "context": "His vow and obligation to the Kuru throne bind him to the ruling house, even when he recognises serious wrongdoing."
+      },
+      {
+        "question": "Why did Krishna allow the war?",
+        "context": "The narrative presents repeated peace efforts before war and frames Krishna's role through dharma, political strategy and divine purpose. Avoid reducing the episode to a single simplistic reason."
+      },
+      {
+        "question": "Was the war fought fairly?",
+        "context": "The epic depicts rules of warfare as well as repeated violations by both sides. Discuss each incident specifically rather than claiming one side always followed the rules."
+      }
+    ]
+  },
+  "characterIndex": [
+    {
+      "name": "Kripa",
+      "facts": "Teacher and elder warrior; survives the war and is counted among the Chiranjeevis in later traditions."
+    },
+    {
+      "name": "Kritavarma",
+      "facts": "Yadava warrior who fights for the Kauravas and joins Ashwatthama's night raid."
+    },
+    {
+      "name": "Dhrishtadyumna",
+      "facts": "Son of Drupada, brother of Draupadi and commander of the Pandava army; destined to kill Drona."
+    },
+    {
+      "name": "Satyaki",
+      "facts": "Yadava warrior and ally of the Pandavas; also known as Yuyudhana."
+    },
+    {
+      "name": "Jayadratha",
+      "facts": "King of Sindhu, husband of Dushala; his role in Abhimanyu's death leads to Arjuna's vow."
+    },
+    {
+      "name": "Shalya",
+      "facts": "King of Madra and maternal uncle of Nakula and Sahadeva; becomes Kaurava commander after Karna."
+    },
+    {
+      "name": "Shakuntala",
+      "facts": "Daughter of Vishvamitra and Menaka in the well-known account; mother of Bharata by King Dushyanta."
+    },
+    {
+      "name": "Dushyanta",
+      "facts": "King who marries Shakuntala; father of Bharata in the celebrated lineage story."
+    },
+    {
+      "name": "Bharata",
+      "facts": "Eponymous ancestor associated with the name Bharata; the epic's dynastic frame connects the Kuru lineage to Bharata."
+    },
+    {
+      "name": "Parashurama",
+      "facts": "Brahmin warrior-sage who teaches Karna in a major episode; Karna conceals his identity to receive instruction."
+    },
+    {
+      "name": "Hidimba",
+      "facts": "Rakshasi whom Bhima marries; mother of Ghatotkacha."
+    },
+    {
+      "name": "Uttara",
+      "facts": "Princess of Matsya, later wife of Abhimanyu and mother of Parikshit."
+    },
+    {
+      "name": "Uttara Kumara",
+      "facts": "Prince of Matsya who accompanies Brihannala/Arjuna during the cattle raid."
+    },
+    {
+      "name": "Dushala",
+      "facts": "Daughter of Dhritarashtra and Gandhari; wife of Jayadratha."
+    },
+    {
+      "name": "Amba",
+      "facts": "Princess whose story is central to Bhishma's fate and to the later story of Shikhandi."
+    },
+    {
+      "name": "Ambika",
+      "facts": "Vichitravirya's widow and mother of Dhritarashtra through Vyasa in the niyoga episode."
+    },
+    {
+      "name": "Ambalika",
+      "facts": "Vichitravirya's widow and mother of Pandu through Vyasa in the niyoga episode."
+    },
+    {
+      "name": "Parashara",
+      "facts": "Sage and father of Vyasa with Satyavati."
+    },
+    {
+      "name": "Astika",
+      "facts": "Sage who persuades Janamejaya to stop the serpent sacrifice."
+    },
+    {
+      "name": "Takshaka",
+      "facts": "Naga king whose bite causes Parikshit's death in the narrative leading to Janamejaya's sacrifice."
+    },
+    {
+      "name": "Janamejaya",
+      "facts": "Son of Parikshit; his serpent sacrifice frames the narration of the epic."
+    },
+    {
+      "name": "Bharadwaja",
+      "facts": "Sage and father of Drona in the epic genealogy."
+    },
+    {
+      "name": "Kripi",
+      "facts": "Daughter of Sharadvan and wife of Drona; mother of Ashwatthama."
+    },
+    {
+      "name": "Drupada",
+      "facts": "King of Panchala, father of Draupadi, Dhrishtadyumna and Shikhandi in the epic account."
+    },
+    {
+      "name": "Virata",
+      "facts": "King of Matsya who shelters the Pandavas during their incognito year."
+    },
+    {
+      "name": "Kichaka",
+      "facts": "Matsya commander whose harassment of Draupadi leads Bhima to kill him."
+    },
+    {
+      "name": "Shikhandini / Shikhandi",
+      "facts": "Connected with Amba's story and Bhishma's fall; details vary across textual and retelling traditions."
+    },
+    {
+      "name": "Ekalavya",
+      "facts": "Nishada archer whose thumb-gift episode raises questions about access, hierarchy and the teacher-student relationship."
+    },
+    {
+      "name": "Bhurishrava",
+      "facts": "Kaurava-aligned warrior whose duel with Satyaki becomes a disputed episode in the war."
+    },
+    {
+      "name": "Somadatta",
+      "facts": "Father of Bhurishrava and a Kuru-aligned warrior."
+    },
+    {
+      "name": "Gandharvas",
+      "facts": "Celestial beings; Chitrasena captures Duryodhana during the forest exile episode."
+    },
+    {
+      "name": "Chitrasena",
+      "facts": "Gandharva who captures Duryodhana; the Pandavas later rescue him."
+    },
+    {
+      "name": "Maya / Mayasura",
+      "facts": "Danava architect who builds the extraordinary assembly hall for the Pandavas."
+    },
+    {
+      "name": "Jarāsandha",
+      "facts": "Powerful king of Magadha defeated by Bhima with Krishna and Arjuna's assistance before the Rajasuya."
+    },
+    {
+      "name": "Shishupala",
+      "facts": "King of Chedi whose repeated insults to Krishna end with Krishna killing him at the Rajasuya."
+    },
+    {
+      "name": "Ghatotkacha",
+      "facts": "Son of Bhima and Hidimba; his death forces Karna to expend the Vasavi Shakti."
+    },
+    {
+      "name": "Iravan / Aravan",
+      "facts": "Son of Arjuna in a strand of the epic tradition; his story is especially elaborated in some regional traditions."
+    },
+    {
+      "name": "Babruvahana",
+      "facts": "Son of Arjuna and Chitrangada; fights Arjuna in the Ashvamedhika Parva narrative."
+    },
+    {
+      "name": "Chitrangada",
+      "facts": "Princess of Manipura and mother of Babruvahana by Arjuna."
+    },
+    {
+      "name": "Ulupi",
+      "facts": "Naga princess who marries Arjuna and is mother of Iravan in the epic tradition."
+    },
+    {
+      "name": "Yuyutsu",
+      "facts": "Son of Dhritarashtra by a Vaishya woman; joins the Pandava side before the war."
     }
   ]
 }
