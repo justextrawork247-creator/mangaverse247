@@ -293,7 +293,7 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 /* Realistic lightweight page-turn overlay for the custom reader. */
 #bookMount{position:relative;perspective:1800px;isolation:isolate}
 .reader-spread{position:relative;z-index:1;transform-style:preserve-3d}
-.reader-flip-overlay{position:absolute;z-index:5;top:10px;bottom:10px;width:min(860px,calc(100% - 20px));max-width:860px;pointer-events:none;transform-style:preserve-3d;backface-visibility:hidden;box-shadow:0 12px 26px #0005}
+.reader-flip-overlay{position:absolute;z-index:5;top:10px;bottom:10px;width:min(860px,calc(100% - 20px));max-width:860px;pointer-events:none;transform-style:preserve-3d;will-change:transform;box-shadow:0 12px 26px #0005}
 .reader-flip-overlay.desktop-flip{width:min(430px,calc((100% - 20px)/2))}
 .reader-flip-overlay.desktop-flip.flip-next{left:50%;transform-origin:left center;animation:mvPageTurnNext .68s cubic-bezier(.22,.72,.2,1) both}
 .reader-flip-overlay.desktop-flip.flip-prev{left:10px;transform-origin:right center;animation:mvPageTurnPrev .68s cubic-bezier(.22,.72,.2,1) both}
