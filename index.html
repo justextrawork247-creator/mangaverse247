@@ -263,6 +263,13 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 #mitraDisclaimer{margin-top:7px;color:#9e8969;font:9px/1.4 Arial,sans-serif;text-align:center}
 @media(max-width:600px){#mitraLauncher{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:59px;height:59px}#mitraPanel{right:8px;bottom:calc(82px + env(safe-area-inset-bottom));width:calc(100vw - 16px);height:min(72dvh,620px);min-height:360px;max-height:calc(100dvh - 105px);border-radius:11px}}
 @media(prefers-reduced-motion:reduce){#mitraLauncher{transition:none}#mitraMessages{scroll-behavior:auto}}
+
+/* Keep Mitra above page content, browser zoom layers and reader overlays. */
+#mitraWidget{position:relative;z-index:2147483000}
+#mitraLauncher{position:fixed!important;z-index:2147483000!important;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;will-change:left,top}
+#mitraLauncher.dragging{cursor:grabbing;transform:scale(1.04);box-shadow:0 12px 36px #000c,0 0 0 8px #d7a84c35}
+#mitraPanel{position:fixed!important;z-index:2147483001!important}
+@media(max-width:600px){#mitraLauncher{z-index:2147483000!important}#mitraPanel{z-index:2147483001!important}}
 </style>
 </head>
 <body>
@@ -571,8 +578,46 @@ loadRoadmap().then(loadArtwork).then(loadConfig).then(checkArchiveAndUnlock);
  if(!launcher||!panel||!form||!input||!send||!messages)return;
  let history=[];let busy=false;
  const addMessage=(text,kind='assistant')=>{const node=document.createElement('div');node.className='mitra-message '+kind;node.textContent=String(text||'');messages.appendChild(node);messages.scrollTop=messages.scrollHeight;return node;};
- const toggle=open=>{panel.classList.toggle('open',open);launcher.setAttribute('aria-expanded',String(open));if(open)setTimeout(()=>input.focus(),60);};
- launcher.addEventListener('click',()=>toggle(!panel.classList.contains('open')));
+ const toggle=open=>{panel.classList.toggle('open',open);launcher.setAttribute('aria-expanded',String(open));if(open){placePanel();setTimeout(()=>input.focus(),60);}};
+ let movedLauncher=false,drag=null;
+ const viewport=()=>({w:window.visualViewport?.width||window.innerWidth,h:window.visualViewport?.height||window.innerHeight,ox:window.visualViewport?.offsetLeft||0,oy:window.visualViewport?.offsetTop||0});
+ const clampLauncher=()=>{
+  const v=viewport(),r=launcher.getBoundingClientRect(),w=r.width||64,h=r.height||64;
+  let x=Number.parseFloat(launcher.style.left),y=Number.parseFloat(launcher.style.top);
+  if(!Number.isFinite(x)||!Number.isFinite(y)){x=v.ox+v.w-w-18;y=v.oy+v.h-h-18}
+  x=Math.max(v.ox+6,Math.min(x,v.ox+v.w-w-6));y=Math.max(v.oy+6,Math.min(y,v.oy+v.h-h-6));
+  launcher.style.left=x+'px';launcher.style.top=y+'px';launcher.style.right='auto';launcher.style.bottom='auto';
+ };
+ const placePanel=()=>{
+  const v=viewport(),r=launcher.getBoundingClientRect(),pw=Math.min(390,v.w-16),ph=Math.min(590,v.h-24);
+  let left=Math.max(v.ox+8,Math.min(r.left+r.width-pw,v.ox+v.w-pw-8));
+  let top=r.top-ph-12;if(top<v.oy+8)top=Math.min(v.oy+v.h-ph-8,r.bottom+12);
+  panel.style.left=left+'px';panel.style.top=Math.max(v.oy+8,top)+'px';panel.style.right='auto';panel.style.bottom='auto';
+ };
+ try{const saved=JSON.parse(localStorage.getItem('mv247-mitra-position')||'null');if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){launcher.style.left=saved.x+'px';launcher.style.top=saved.y+'px';launcher.style.right='auto';launcher.style.bottom='auto'}}catch(e){}
+ clampLauncher();
+ launcher.addEventListener('pointerdown',event=>{
+  if(event.button!==undefined&&event.button!==0)return;
+  const r=launcher.getBoundingClientRect();drag={id:event.pointerId,dx:event.clientX-r.left,dy:event.clientY-r.top,startX:event.clientX,startY:event.clientY};
+  movedLauncher=false;launcher.setPointerCapture?.(event.pointerId);launcher.classList.add('dragging');event.preventDefault();
+ });
+ launcher.addEventListener('pointermove',event=>{
+  if(!drag||drag.id!==event.pointerId)return;
+  if(Math.abs(event.clientX-drag.startX)+Math.abs(event.clientY-drag.startY)>5)movedLauncher=true;
+  if(!movedLauncher)return;
+  const v=viewport(),w=launcher.offsetWidth,h=launcher.offsetHeight;
+  const x=Math.max(v.ox+6,Math.min(event.clientX-drag.dx,v.ox+v.w-w-6));
+  const y=Math.max(v.oy+6,Math.min(event.clientY-drag.dy,v.oy+v.h-h-6));
+  launcher.style.left=x+'px';launcher.style.top=y+'px';launcher.style.right='auto';launcher.style.bottom='auto';
+  if(panel.classList.contains('open'))placePanel();
+ });
+ const finishDrag=event=>{
+  if(!drag||drag.id!==event.pointerId)return;
+  drag=null;launcher.classList.remove('dragging');
+  if(movedLauncher){try{const r=launcher.getBoundingClientRect();localStorage.setItem('mv247-mitra-position',JSON.stringify({x:r.left,y:r.top}))}catch(e){}}
+ };
+ launcher.addEventListener('pointerup',finishDrag);launcher.addEventListener('pointercancel',finishDrag);
+ launcher.addEventListener('click',()=>{if(movedLauncher){movedLauncher=false;return}toggle(!panel.classList.contains('open'))});
  close.addEventListener('click',()=>toggle(false));
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&panel.classList.contains('open'))toggle(false);});
  const sendQuestion=async raw=>{
