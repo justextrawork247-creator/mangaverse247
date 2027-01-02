@@ -412,7 +412,7 @@ export default {
         if (!configBlobRes.ok) throw new Error("Could not prepare website settings ("+configBlobRes.status+").");
         treeItems.push({path:"site-config.json",mode:"100644",type:"blob",sha:(await configBlobRes.json()).sha});
         for (const asset of body.assets) {
-          if (!asset || typeof asset.path !== "string" || !/^site-assets\/admin\/[a-zA-Z0-9._-]+$/.test(asset.path) || typeof asset.content !== "string" || !/^[A-Za-z0-9+/=]+$/.test(asset.content)) throw new Error("An image asset is invalid.");
+          if (!asset || typeof asset.path !== "string" || !/^site-assets\/(?:admin|book-banners|volume-banners|subvolume-banners|subvolume-covers|brand-assets|home-assets|character-portraits|other-assets)(?:\/[A-Za-z0-9_-]+)*\/[A-Za-z0-9_-]+\.(?:webp|png|jpe?g)$/i.test(asset.path) || typeof asset.content !== "string" || !/^[A-Za-z0-9+/=]+$/.test(asset.content)) throw new Error("An image asset is invalid.");
           const blobRes = await fetch(api+"/git/blobs", { method:"POST", headers:ghHeaders, body:JSON.stringify({content:asset.content,encoding:"base64"}) });
           if (!blobRes.ok) throw new Error("Could not upload an image asset ("+blobRes.status+").");
           treeItems.push({path:asset.path,mode:"100644",type:"blob",sha:(await blobRes.json()).sha});
