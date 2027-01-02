@@ -1206,7 +1206,27 @@
         "term": "Shakti",
         "meaning": "Divine power or energy; central to Shakta theology and important in other traditions."
       }
-    ]
+    ],
+    "deviDurga": {
+      "title": "Maa Durga and the Shakta tradition",
+      "identity": "Maa Durga is revered as the Divine Mother and a form of Devi/Adi Shakti. In Shakta traditions she is worshipped as the supreme Divine; in other Hindu traditions her relationship with Mata Parvati and the wider forms of Devi is explained in different theological ways.",
+      "deviMahatmya": "The Devi Mahatmya, also known as Durga Saptashati or Chandi Path, is included in the Markandeya Purana. It narrates the Goddess's victories over Madhu-Kaitabha, Mahishasura and Shumbha-Nishumbha in its three major caritas. The Mahishasura episode celebrates the Goddess as the protector of the worlds and destroyer of adharma.",
+      "symbolism": "Maa Durga's lion or tiger signifies courage and power; her many arms bearing divine weapons signify the combined strength of the gods and the protection of dharma. Explain iconography as symbolism, noting regional and textual variations.",
+      "navadurga": [
+        "Shailaputri",
+        "Brahmacharini",
+        "Chandraghanta",
+        "Kushmanda",
+        "Skandamata",
+        "Katyayani",
+        "Kalaratri",
+        "Mahagauri",
+        "Siddhidatri"
+      ],
+      "worship": "Navratri and Durga Puja are major celebrations. Practices, regional forms, ritual details and theological interpretations vary across communities.",
+      "responseGuidance": "When asked who Maa Durga is, answer respectfully and directly: she is the Divine Mother and a revered form of Devi/Adi Shakti; in Shakta traditions she is the supreme Goddess. Mention Devi Mahatmya and Mahishasura Mardini only when relevant. Do not reduce her to a mythological character or claim all Hindu schools describe her theology identically.",
+      "accuracyCaution": "Do not invent exact Sanskrit quotations, mantras, chapter/verse references or claims about a specific ritual. Distinguish Devi Mahatmya's narrative from later regional and devotional retellings."
+    }
   },
   "futureMangaKnowledgeWorkflow": {
     "ownerInstruction": "When the site owner provides a new original manga or a new release, update this knowledge file and the live manga catalogue/roadmap without deleting earlier series.",
@@ -1242,6 +1262,10 @@
     "followUpFather": {
       "question": "Aur unke bapu?",
       "answer": "Bhagwan Shri Ram ke pitashri Maharaj Dasharatha the. Unki mata Rani Kaushalya thi."
+    },
+    "whoIsMaaDurga": {
+      "question": "Maa Durga kaun hain?",
+      "answer": "Maa Durga Hindu parampara mein Adi Shakti aur Jagat Janani ke roop mein poojya hain. Shakta parampara mein unhein sarvોચ्च Devi maana jata hai. Devi Mahatmya mein Maa Durga Mahishasura ka vadh karke devtaon aur jagat ki raksha karti hain; isi karan ve Mahishasura Mardini ke naam se bhi prasiddh hain. Unki upasana shakti, sahas, karuna aur dharma ki raksha ka prateek hai."
     }
   }
 }
