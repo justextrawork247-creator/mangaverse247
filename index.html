@@ -289,6 +289,26 @@ body{background-color:#100b09;background-image:radial-gradient(circle at 12% 18%
 #mitraPanel{position:absolute!important;z-index:3!important;pointer-events:auto!important;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
 @media(max-width:600px){#mitraLauncher{z-index:2!important}#mitraPanel{z-index:3!important}}
 
+
+/* Realistic lightweight page-turn overlay for the custom reader. */
+#bookMount{position:relative;perspective:1800px;isolation:isolate}
+.reader-spread{position:relative;z-index:1;transform-style:preserve-3d}
+.reader-flip-overlay{position:absolute;z-index:5;top:10px;bottom:10px;width:min(860px,calc(100% - 20px));max-width:860px;pointer-events:none;transform-style:preserve-3d;backface-visibility:hidden;box-shadow:0 12px 26px #0005}
+.reader-flip-overlay.desktop-flip{width:min(430px,calc((100% - 20px)/2))}
+.reader-flip-overlay.desktop-flip.flip-next{left:50%;transform-origin:left center;animation:mvPageTurnNext .68s cubic-bezier(.22,.72,.2,1) both}
+.reader-flip-overlay.desktop-flip.flip-prev{left:10px;transform-origin:right center;animation:mvPageTurnPrev .68s cubic-bezier(.22,.72,.2,1) both}
+.reader-flip-overlay.phone-flip{left:0;right:0;width:min(420px,100%);top:0;bottom:0}
+.reader-flip-overlay.phone-flip.flip-next{transform-origin:left center;animation:mvPageTurnNext .62s cubic-bezier(.22,.72,.2,1) both}
+.reader-flip-overlay.phone-flip.flip-prev{transform-origin:right center;animation:mvPageTurnPrev .62s cubic-bezier(.22,.72,.2,1) both}
+.reader-flip-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;background:#eee8d9;border:1px solid #9a7446}
+.reader-flip-face> .reader-page{width:100%;height:100%}
+.reader-flip-back{transform:rotateY(180deg)}
+.reader-flip-overlay.flip-next .reader-flip-front{box-shadow:inset -16px 0 20px -18px #160d08}
+.reader-flip-overlay.flip-prev .reader-flip-front{box-shadow:inset 16px 0 20px -18px #160d08}
+@keyframes mvPageTurnNext{0%{transform:rotateY(0deg);filter:brightness(1)}45%{filter:brightness(.82)}100%{transform:rotateY(-180deg);filter:brightness(1)}}
+@keyframes mvPageTurnPrev{0%{transform:rotateY(0deg);filter:brightness(1)}45%{filter:brightness(.82)}100%{transform:rotateY(180deg);filter:brightness(1)}}
+@media(max-width:700px){.reader-flip-overlay.desktop-flip{display:none}.reader-flip-overlay.phone-flip{top:0;bottom:0}}
+@media(prefers-reduced-motion:reduce){.reader-flip-overlay{animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -575,7 +595,8 @@ async function loadReader(){
    }
    return page;
   };
-  const renderBook=(animate=false)=>{
+  let flipBusy=false;
+  const renderBook=(animate=false,direction='next')=>{
    if(!isCurrent())return;
    const phone=window.matchMedia('(max-width: 700px)').matches;
    const perView=phone?1:2;
@@ -588,7 +609,22 @@ async function loadReader(){
     const second=secondIndex<bookPages.length?makePage(bookPages[secondIndex],secondIndex):makePage({coming:true},secondIndex);
     spread.appendChild(second);
    }
+   const previous=animate?mount.querySelector('.reader-spread'):null;
+   let flipOverlay=null;
+   if(animate&&previous){
+    const oldIndex=direction==='next'?(phone?currentPage-1:currentPage-2):(phone?currentPage+1:currentPage+2);
+    const oldPage=previous.children[phone?0:(direction==='next'?1:0)];
+    const newPage=spread.children[phone?0:(direction==='next'?0:1)];
+    if(oldPage&&newPage){
+     flipOverlay=document.createElement('div');
+     flipOverlay.className='reader-flip-overlay '+(phone?'phone-flip ':'desktop-flip ')+(direction==='next'?'flip-next':'flip-prev');
+     const front=document.createElement('div');front.className='reader-flip-face reader-flip-front';front.appendChild(oldPage.cloneNode(true));
+     const back=document.createElement('div');back.className='reader-flip-face reader-flip-back';back.appendChild(newPage.cloneNode(true));
+     flipOverlay.append(front,back);
+    }
+   }
    mount.innerHTML='';mount.appendChild(spread);
+   if(flipOverlay){mount.appendChild(flipOverlay);flipBusy=true;flipOverlay.addEventListener('animationend',()=>{flipOverlay.remove();flipBusy=false;prev.disabled=currentPage<=0;next.disabled=currentPage+(portraitMode?1:2)>=bookPages.length},{once:true});}
    mount.style.width=phone?'min(420px,100%)':'min(860px,100%)';
    mount.style.height=phone?'465px':'590px';
    counter.textContent='Page '+(currentPage+1)+'–'+Math.min(currentPage+perView,bookPages.length-1+1)+' of '+pageSources.length;
@@ -596,14 +632,16 @@ async function loadReader(){
    saveProgress();
   };
   prev.onclick=()=>{
+   if(flipBusy)return;
    const step=portraitMode?1:2;
    if(currentPage<=0)return;
-   currentPage=Math.max(0,currentPage-step);renderBook(true);
+   currentPage=Math.max(0,currentPage-step);renderBook(true,'prev');
   };
   next.onclick=()=>{
+   if(flipBusy)return;
    const step=portraitMode?1:2;
    if(currentPage+step>=bookPages.length)return;
-   currentPage=Math.min(bookPages.length-1,currentPage+step);renderBook(true);
+   currentPage=Math.min(bookPages.length-1,currentPage+step);renderBook(true,'next');
   };
   renderBook(false);
   readerResizeHandler=()=>{
