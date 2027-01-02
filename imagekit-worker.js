@@ -140,8 +140,9 @@ export default {
       try {
         const result = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
           messages: [{ role: "user", content: "Reply with exactly: Mitra AI is ready." }],
-          max_completion_tokens: 48,
+          max_completion_tokens: 128,
           temperature: 0.2,
+          chat_template_kwargs: { enable_thinking: false },
           stream: false
         });
         const answer = extractMitraText(result);
@@ -223,7 +224,7 @@ export default {
           "LIVE ROADMAP AND RELEASE STATUS:\n" + JSON.stringify(roadmapSummary)
         ].join("\n\n");
         const messages = [{ role: "system", content: systemPrompt }, ...history, { role: "user", content: question }];
-        const generated = await env.AI.run("@cf/zai-org/glm-4.7-flash", { messages, max_completion_tokens: 420, temperature: 0.35, stream: false });
+        const generated = await env.AI.run("@cf/zai-org/glm-4.7-flash", { messages, max_completion_tokens: 1200, temperature: 0.35, chat_template_kwargs: { enable_thinking: false }, stream: false });
         let answer = extractMitraText(generated);
         if (!answer) throw new Error("The AI model returned an empty answer.");
         return Response.json({ answer: answer.slice(0, 7000), assistant: "MangaVerse Mitra" }, { headers });
