@@ -467,7 +467,7 @@ async function checkArchiveAndUnlock(){
 }
 let pageFlip=null,readerStarted=false,readerResizeHandler=null,readerProgressKey='',readerLoadToken=0,legacyPageBlobsPromise=null;
 async function getLegacyPageBlobs(){
- if(!legacyPageBlobsPromise)legacyPageBlobsPromise=(async()=>{const response=await fetch('mangaverse247-subvolume-1-1-pages.zip',{cache:'force-cache'});if(!response.ok)throw new Error('Manga archive unavailable');const zip=await JSZip.loadAsync(await response.arrayBuffer());const names=Object.keys(zip.files).filter(n=>/^page-\\d{2}\\.jpg$/i.test(n)).sort();return Promise.all(names.map(name=>zip.files[name].async('blob')) )})().catch(error=>{legacyPageBlobsPromise=null;throw error});
+ if(!legacyPageBlobsPromise)legacyPageBlobsPromise=(async()=>{const response=await fetch('mangaverse247-subvolume-1-1-pages.zip',{cache:'force-cache'});if(!response.ok)throw new Error('Manga archive unavailable');const zip=await JSZip.loadAsync(await response.arrayBuffer());const names=Object.keys(zip.files).filter(n=>/^page-\d{2}\.jpg$/i.test(n)).sort();return Promise.all(names.map(name=>zip.files[name].async('blob')) )})().catch(error=>{legacyPageBlobsPromise=null;throw error});
  return legacyPageBlobsPromise;
 }
 function destroyReader(){
