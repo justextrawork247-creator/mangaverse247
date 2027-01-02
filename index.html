@@ -564,6 +564,13 @@ async function loadReader(){
   if(!isCurrent())return;
   const failedImages=imageLoadResults.filter(result=>!result.ok).length;
   console.info('Manga reader image check:',pageSources.length-failedImages,'of',pageSources.length,'pages loaded.');
+  if(failedImages){
+   pageSources=imageLoadResults.map((result,index)=>result.ok?result.src:
+    'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(
+     '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1180" viewBox="0 0 840 1180"><rect width="840" height="1180" fill="#eee8d9"/><rect x="30" y="30" width="780" height="1120" fill="none" stroke="#9a7446" stroke-width="3"/><text x="420" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#65472b">PAGE '+(index+1)+' UNAVAILABLE</text><text x="420" y="590" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#65472b">PLEASE CHECK YOUR CONNECTION</text></svg>'
+    )
+   );
+  }
   if(!isCurrent())return;
   const comingSoonSvg='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(
    '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1180" viewBox="0 0 840 1180"><defs><radialGradient id="g"><stop stop-color="#f8edcf"/><stop offset="1" stop-color="#d9c49b"/></radialGradient></defs><rect width="840" height="1180" fill="url(#g)"/><rect x="32" y="32" width="776" height="1116" fill="none" stroke="#9b6a2c" stroke-width="3"/><text x="420" y="500" text-anchor="middle" font-family="Georgia,serif" font-size="62" letter-spacing="8" fill="#5b3b20">COMING SOON</text><text x="420" y="580" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="5" fill="#5b3b20">THE STORY CONTINUES</text><text x="420" y="640" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="3" fill="#5b3b20">MORE PAGES WILL BE RELEASED SOON</text></svg>'
