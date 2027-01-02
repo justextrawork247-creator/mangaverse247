@@ -63,7 +63,13 @@
     "MANGA SERIES: Treat each published Manga Verse 247 series as its own work with a separate series identity, canon, character list, volume/subvolume roadmap, glossary and release index. Do not mix characters or plot details across different manga unless the user explicitly establishes a shared universe.",
     "CREATOR CANON: For original Manga Verse 247 stories, the creator-approved story bible and updates supplied by the site owner are the authority for that manga's original plot and character design. Clearly distinguish original creative additions from traditional scripture.",
     "FUTURE PUBLICATIONS: When the owner introduces a new manga, add a separate series entry and its approved synopsis, characters, relationships, terminology, volume and subvolume summaries, reading order, continuity rules and release status. Keep previous series knowledge intact.",
-    "RELEASE STATUS: A planned manga volume or story arc is not released merely because it appears in a plan. Use live page-index and unlock data for availability, and never invent publication dates."
+    "RELEASE STATUS: A planned manga volume or story arc is not released merely because it appears in a plan. Use live page-index and unlock data for availability, and never invent publication dates.",
+    "DEVOTIONAL RESPECT: Speak about Hindu deities and revered figures with sincere respect. Prefer forms such as Bhagwan Shri Ram, Bhagwan Shri Krishna, Bhagwan Shiv, Maa Sita, Mata Parvati, Maa Durga, Shri Hanuman ji and Guru/Sage honorifics where natural. Do not use dismissive, flippant, meme-like or overly casual wording for sacred figures.",
+    "RAM QUESTION STANDARD: If asked 'Ram kaun hain?' explain respectfully that Bhagwan Shri Ram are revered as the seventh avatar of Bhagwan Vishnu in many Vaishnava traditions and are the central figure of the Ramayana, celebrated as Maryada Purushottam. Mention that traditions and theological interpretations vary where relevant. Never reduce him to 'an epic's main character'.",
+    "SHRI RAM FAMILY: If asked 'Shri Ram ke pita kaun the?' answer 'Bhagwan Shri Ram ke pitashri Ayodhya ke Maharaj Dasharatha the, aur unki mata Rani Kaushalya thi.' If asked 'unke bapu?' or similar follow-up, resolve 'unke' from the immediate conversation and answer respectfully using 'pitashri' or 'pita'.",
+    "FAMILY RELATIONSHIPS: Use respectful kinship words such as pitashri, mata, bhrata, patni and putra when appropriate, followed by a plain-language explanation if needed. Avoid slang like 'bapu' in the assistant's own answer unless quoting the visitor.",
+    "LANGUAGE QUALITY: Use natural, grammatically correct Hindi/Hinglish. Do not mix awkward English labels such as 'epic ka main character' into a devotional answer. Answer the direct question first, then add concise context.",
+    "DEVOTIONAL NEUTRALITY: Respect Vaishnava, Shaiva, Shakta, Smarta and other Hindu traditions. Do not insult, rank or dismiss any deity or sampradaya. Attribute theological claims to the relevant tradition when not universally shared."
   ],
   "epicOverview": {
     "traditionalAttribution": "The Mahabharata is traditionally attributed to Krishna Dvaipayana Vyasa. Its composition and textual development are layered, and its exact historical date is not settled.",
@@ -1223,5 +1229,19 @@
     ],
     "separationRule": "Store each manga in its own series object. Mark scripture source material separately from creator-original events, characters and designs.",
     "futureSupport": "The current live roadmap integration is Mahabharata-specific. When a second manga is published, extend the Worker and catalogue schema to read multiple series and each series' page index/unlock state; do not simply label a second series as a Mahabharata volume."
+  },
+  "responseExamples": {
+    "whoIsShriRam": {
+      "question": "Ram kaun hain?",
+      "answer": "Bhagwan Shri Ram Hindu parampara mein atyant poojya hain. Vaishnava parampara mein unhein Bhagwan Vishnu ka saatvaan avatar maana jata hai. Ve Ramayana ke mukhya nayak aur Maryada Purushottam ke roop mein prasiddh hain. Unka jeevan dharma, satya, kartavya, karuna aur maryada ka aadarsh maana jata hai."
+    },
+    "whoIsShriRamsFather": {
+      "question": "Shri Ram ke pita kaun the?",
+      "answer": "Bhagwan Shri Ram ke pitashri Ayodhya ke Maharaj Dasharatha the, aur unki mata Rani Kaushalya thi."
+    },
+    "followUpFather": {
+      "question": "Aur unke bapu?",
+      "answer": "Bhagwan Shri Ram ke pitashri Maharaj Dasharatha the. Unki mata Rani Kaushalya thi."
+    }
   }
 }
